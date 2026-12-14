@@ -74,7 +74,8 @@
       "sameAs": [
         "https://orcid.org/0009-0002-1330-8664",
         "https://www.linkedin.com/in/tirth-kapadia-a223b0417",
-        "https://independent.academia.edu/KaushikKapadia2"
+        "https://independent.academia.edu/KaushikKapadia2",
+        "https://www.youtube.com/@TirthKapadia07"
       ],
       "knowsAbout": [
         "Neuroscience",
@@ -1417,6 +1418,9 @@ footer {
           <div class="sidebar-item">
             <a href="https://independent.academia.edu/KaushikKapadia2" target="_blank" rel="noopener me">Academia.edu: Tirth Kapadia</a>
           </div>
+          <div class="sidebar-item">
+            <a href="https://www.youtube.com/@TirthKapadia07" target="_blank" rel="noopener me">YouTube: @TirthKapadia07</a>
+          </div>
         </div>
         <div class="sidebar-block">
           <p class="sidebar-title">License</p>
@@ -1436,40 +1440,9 @@ footer {
     </div>
     <p class="feedback-desc">If you've read my work and have something to say — critical, supportive, or somewhere in between — I want to hear it. Honest feedback only.</p>
     <div class="form-wrap reveal">
-      <form id="feedbackForm">
-        <div class="form-grid">
-          <div class="form-field">
-            <label for="name">Name</label>
-            <input type="text" id="name" name="name" placeholder="Your name" required>
-          </div>
-          <div class="form-field">
-            <label for="email">Email <span style="font-size:0.65rem;text-transform:none;letter-spacing:0;">(optional)</span></label>
-            <input type="email" id="email" name="email" placeholder="your@email.com">
-          </div>
-          <div class="form-field full">
-            <label for="work">Regarding</label>
-            <select id="work" name="work">
-              <option value="">Select a work</option>
-              <option value="hypothesis">Anomalous Presence Perception Hypothesis</option>
-              <option value="essay">Consciousness Essay</option>
-              <option value="resonance">Resonance Essay</option>
-              <option value="research">Research Directions Framework</option>
-              <option value="anthropogenic">Anthropogenic Evolution</option>
-              <option value="metacognition">Metacognition</option>
-              <option value="general">General</option>
-            </select>
-          </div>
-          <div class="form-field full">
-            <label for="message">Feedback</label>
-            <textarea id="message" name="message" placeholder="What did you think?" required></textarea>
-          </div>
-        </div>
-        <div class="submit-row">
-          <button type="submit" class="submit-btn">Send Feedback</button>
-          <p class="form-note">Goes directly to me. I read everything.</p>
-        </div>
-        <div class="success-msg" id="successMsg">Thank you. I'll read this carefully.</div>
-      </form>
+      <p class="sidebar-title">Email</p>
+      <p><a href="mailto:tirthkapadia.research@gmail.com" style="color:var(--blue);text-decoration:none;font-size:1.05rem;font-weight:500;">tirthkapadia.research@gmail.com</a></p>
+      <p style="font-size:0.85rem;color:var(--muted);margin-top:0.75rem;">Mention which paper you're writing about. I read everything.</p>
     </div>
   </div>
 </section>
@@ -1524,46 +1497,6 @@ footer {
     else bottomNav.classList.remove('hidden');
     lastScrollY = y;
   }, { passive: true });
-
-  // ===== Feedback Form (Web3Forms) =====
-  document.getElementById('feedbackForm').addEventListener('submit', async function(e) {
-    e.preventDefault();
-    const btn = document.querySelector('.submit-btn');
-    btn.textContent = 'Sending...';
-    btn.disabled = true;
-
-    const formData = {
-      access_key: "8c467182-8954-4820-ad7b-6a8122a4fdf2",
-      to_email: "tirthkapadia07@gmail.com",
-      name: document.getElementById('name').value,
-      email: document.getElementById('email').value,
-      subject: 'Feedback — ' + (document.getElementById('work').value || 'General'),
-      message: 'Regarding: ' + (document.getElementById('work').value || 'General') + '\n\n' + document.getElementById('message').value
-    };
-
-    try {
-      const response = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData)
-      });
-      const result = await response.json();
-      if (result.success) {
-        document.getElementById('successMsg').style.display = 'block';
-        document.getElementById('feedbackForm').reset();
-        btn.textContent = 'Send Feedback';
-        btn.disabled = false;
-      } else {
-        alert('Something went wrong. Please try again.');
-        btn.textContent = 'Send Feedback';
-        btn.disabled = false;
-      }
-    } catch (error) {
-      alert('Network error. Please check your connection.');
-      btn.textContent = 'Send Feedback';
-      btn.disabled = false;
-    }
-  });
 </script>
 
 </body>
