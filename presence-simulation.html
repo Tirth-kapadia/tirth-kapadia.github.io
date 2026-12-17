@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07070b">
+<title>Why Does It Feel Like Someone Is There? An Interactive Simulation — Tirth Kapadia</title>
+<meta name="description" content="Why do you feel like someone is in the room when no one is there? Explore grief, memory, predictive processing and more in an interactive simulation of Tirth Kapadia's presence perception hypothesis.">
+<meta name="keywords" content="Tirth Kapadia, why do I feel like someone is in the room, feeling a presence, sensing a deceased loved one, grief hallucinations, anomalous presence perception, sensed presence, haunted house feeling, predictive processing, default mode network">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tirth-kapadia.github.io/presence-simulation.html">
+<meta property="og:site_name" content="Tirth Kapadia">
+<meta property="og:title" content="Why Does It Feel Like Someone Is There? An Interactive Simulation">
+<meta property="og:description" content="Switch each ingredient on and see how grief, memory and a predicting brain could combine into the feeling that someone is in the room.">
+<meta property="og:image" content="https://tirth-kapadia.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why Does It Feel Like Someone Is There? An Interactive Simulation">
+<meta name="twitter:description" content="Switch each ingredient on and see how grief, memory and a predicting brain could combine into the feeling that someone is in the room.">
+<meta name="twitter:image" content="https://tirth-kapadia.github.io/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://tirth-kapadia.github.io/presence-simulation.html",
+  "url": "https://tirth-kapadia.github.io/presence-simulation.html",
+  "name": "Why Does It Feel Like Someone Is There? An Interactive Simulation",
+  "description": "An illustrative, interactive simulation of Tirth Kapadia's Anomalous Presence Perception hypothesis.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-17",
+  "isAccessibleForFree": true,
+  "isPartOf": { "@id": "https://tirth-kapadia.github.io/#website" },
+  "isBasedOn": "https://doi.org/10.5281/zenodo.21517057",
+  "author": { "@type": "Person", "@id": "https://tirth-kapadia.github.io/#person", "name": "Tirth Kapadia", "url": "https://tirth-kapadia.github.io/" }
+}
+</script>
+<meta name="author" content="Tirth Kapadia">
+<link rel="canonical" href="https://tirth-kapadia.github.io/presence-simulation.html">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07070b;--panel:#0f0f16;--line:#22222e;--text:#F0F0F0;--muted:#969696;--teal:#40C9B6;--amber:#F0AA46;--violet:#A07DFF}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--text);font:16px/1.65 'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 18px 60px}
+a{color:var(--teal)}
+.back{display:inline-block;color:var(--muted);text-decoration:none;font-size:13px;padding:10px 0}
+h1{font:600 clamp(1.8rem,4.5vw,2.8rem)/1.15 'EB Garamond',serif;margin:10px 0}
+.intro{color:var(--muted);max-width:680px}
+.ack{margin:16px 0 24px;border-left:2px solid var(--amber);padding:12px 16px;font-size:13.5px;color:#d8d8d8;background:#14110b;border-radius:0 8px 8px 0;max-width:860px}
+.ack strong{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);font-weight:500;margin-bottom:4px}
+.ack p+p{margin-top:6px}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:20px;align-items:start}
+.stage{position:sticky;top:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.scene{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000}
+canvas{display:block;width:100%;aspect-ratio:4/3}
+.views{position:absolute;top:10px;right:10px;display:flex;gap:6px}
+button{font:inherit;color:var(--text);background:#15151f;border:1px solid #2d2d3c;border-radius:999px;cursor:pointer;min-height:40px;padding:6px 14px;font-size:13.5px;transition:border-color .2s,background .2s}
+button:hover{border-color:var(--teal)}
+button[aria-pressed=true]{background:#10302d;border-color:var(--teal)}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.meter{margin-top:12px}
+.verdict{font:600 1.45rem 'EB Garamond',serif}
+.row{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center;margin-top:9px;font-size:13px;color:var(--muted)}
+.track{height:9px;background:#1b1b26;border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;border-radius:99px;transition:width .6s ease}
+.note{font-size:12px;color:var(--muted);margin-top:10px}
+h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:500;margin:20px 0 8px}
+h2:first-child{margin-top:0}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.t{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:4px 6px 4px 12px;margin-top:8px}
+.t.spec{border-style:dashed}
+.t label{display:flex;align-items:center;gap:11px;flex:1;min-height:48px;cursor:pointer;font-size:14.5px;line-height:1.35}
+.t input{width:21px;height:21px;accent-color:var(--teal);flex-shrink:0}
+.t.amber input{accent-color:var(--amber)}
+.badge{display:block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-top:2px}
+.amber .badge{color:var(--amber)}
+.i{min-width:40px;padding:0;font-style:italic;color:var(--muted)}
+.slider{margin-top:16px;font-size:13px;color:var(--muted);display:block}
+.slider b{color:var(--text);font-weight:500}
+.slider input,.slider select{width:100%;accent-color:var(--amber);height:36px}
+.slider select{background:#15151f;color:var(--text);border:1px solid #2d2d3c;border-radius:10px;padding:0 10px;margin-top:6px}
+.slider small{display:block;font-size:11.5px;line-height:1.5}
+.explain{margin-top:14px;background:#0b0b11}
+.explain h3{font:600 1.15rem 'EB Garamond',serif}
+.explain p{font-size:14px;color:#cfcfcf;margin-top:6px}
+.explain small{display:block;color:var(--muted);margin-top:8px}
+.pop{position:fixed;z-index:50;width:min(320px,calc(100vw - 24px));max-height:60vh;overflow:auto;background:#16161f;border:1px solid #34344a;border-radius:12px;padding:14px;box-shadow:0 12px 34px rgba(0,0,0,.6)}
+.pop h3{font:600 1.1rem 'EB Garamond',serif}
+.pop p{font-size:13.5px;line-height:1.6;color:#cfcfcf;margin-top:6px}
+.pop small{display:block;color:var(--muted);font-size:11.5px;margin-top:8px}
+.care{margin-top:28px;font-size:13.5px;color:var(--muted);max-width:720px}
+footer{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px}
+footer em{margin-left:auto;color:var(--muted);font-family:'EB Garamond',serif}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.stage{position:static}footer em{margin-left:0}.row{grid-template-columns:118px 1fr}}
+@media(prefers-reduced-motion:reduce){.fill{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="/anomalous-presence-perception.html">&larr; Back to the paper</a>
+  <h1>Presence Perception: a simulation</h1>
+  <p class="intro">Why can a room feel like someone is in it? Switch each ingredient on and watch what happens when they come together.</p>
+  <div class="ack">
+    <strong>Acknowledgement</strong>
+    <p>This is for illustrative purposes only. A real experience is far more specific than anything a simulation can show. Every tiny detail matters: who the person was, the place, the moment, your history, your state of mind. Each felt presence has its own specific reasons behind it.</p>
+    <p>This simulates my hypothesis. It is not a diagnostic tool, not measured data, and not peer reviewed.</p>
+  </div>
+
+  <div class="grid">
+    <div class="stage">
+      <div class="scene">
+        <canvas id="c" role="img" aria-describedby="alt"></canvas>
+        <div class="views">
+          <button type="button" data-view="room" aria-pressed="true">Room</button>
+          <button type="button" data-view="brain" aria-pressed="false">Brain</button>
+        </div>
+      </div>
+      <p class="sr" id="alt" aria-live="polite"></p>
+      <div class="card meter">
+        <div class="verdict" id="verdict"></div>
+        <div class="row"><span>Conscious context</span><div class="track"><div class="fill" id="bC" style="background:var(--violet)"></div></div></div>
+        <div class="row"><span>Subconscious detection</span><div class="track"><div class="fill" id="bD" style="background:var(--teal)"></div></div></div>
+        <div class="row"><span>Felt presence</span><div class="track"><div class="fill" id="bP" style="background:var(--amber)"></div></div></div>
+        <p class="note">Illustrative. Context &times; detection: both are needed for a presence to appear.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Scenarios</h2>
+      <div class="presets" id="presets"></div>
+      <label class="slider">Time since the loss: <b id="timeLabel"></b>
+        <input type="range" id="time" min="0" max="4" value="1" step="1">
+        <small>Changes every ingredient tied to the person you lost. How it fades here is only an illustration; my paper does not yet make a claim about time.</small>
+      </label>
+      <label class="slider" id="ageBox" hidden>Who is in the room?
+        <select id="age">
+          <option value="infant">An infant</option>
+          <option value="child">A child</option>
+          <option value="adult" selected>An adult</option>
+          <option value="elderly">An elderly person</option>
+        </select>
+      </label>
+      <div id="toggles"></div>
+
+    </div>
+  </div>
+
+  <p class="care">These experiences can be comforting, strange or painful. If you are grieving and they feel distressing, talking to someone you trust or to a professional can help.</p>
+  <footer>
+    <a href="https://doi.org/10.5281/zenodo.21517057" target="_blank" rel="noopener">Read the paper</a>
+    <a href="https://www.youtube.com/@TirthKapadia07/playlists" target="_blank" rel="noopener">Want an explanation? Here it is &rarr;</a>
+    <a href="/">tirth-kapadia.github.io</a>
+    <em>Dare to imagine the unimaginable</em>
+  </footer>
+</div>
+
+<div class="pop" id="pop" role="tooltip" hidden></div>
+<script>
+// ALL WEIGHTS ARE ILLUSTRATIVE, not measured. Tune them freely.
+// c = how much it adds to conscious context, d = how much it adds to subconscious detection.
+const CONFIG = {
+  threshold: 0.18,
+  time: [ // multiplier on every ingredient tied to the loss (t:1)
+    ["First days", 1], ["Weeks", .88], ["Months", .74], ["About a year", .62], ["Many years", .5]
+  ],
+  age: { infant: 1.3, child: 1.18, adult: .85, elderly: 1.3 } // multiplier on detection
+};
+const GROUPS = [
+  { title: "Established science", badge: "Established science" },
+  { title: "Some studies suggest", badge: "Debated" },
+  { title: "My hypotheses, built on science", badge: "My hypothesis", amber: true },
+  { title: "Speculative", badge: "Speculative, untested", amber: true, spec: true }
+];
+const M = [
+  {id:"predictive",locked:1,grp:0,c:.35,name:"Predictive processing",ref:"5.4",text:"Your brain constantly guesses what is out there before the evidence is in. When there is little to go on, the guess does more of the work. Stories and expectations can lower the bar for reading something ambiguous as a person."},
+  {id:"limits",grp:0,d:.25,name:"Sensory limits",ref:"4",text:"We sense only a thin slice of what is physically around us. Human hearing runs from about 20 Hz to 20,000 Hz, and vision covers only visible light. Being outside that range does not by itself mean something is perceived another way."},
+  {id:"dmn",t:1,grp:0,c:.22,name:"Default Mode Network",ref:"5.1",text:"When you are not focused on a task, a network called the Default Mode Network takes over: it replays memories, imagines other people and thinks about you. My paper argues that in grief, this is where detailed simulations of the person can be rebuilt."},
+  {id:"grief",t:1,grp:0,c:.30,name:"Grief experiences",ref:"5.1, 9",text:"Sensing a loved one after they die is common, including in people with no history of hallucination. In a study by Rees (1971), 46.7% of 293 widowed people reported experiences of their dead spouse."},
+  {id:"stimulus",t:1,grp:0,d:.55,name:"Stimulus and memory (e.g. smell)",ref:"9",text:"Anything tied to them can bring them back: their clothes, their things, a habit of theirs, a song, a sound, a place at the table. Smell is an especially strong one among the senses, because it has unusually direct connections to the brain's memory and emotion regions."},
+  {id:"gaze",grp:0,d:.45,name:"Gaze detection (STS)",ref:"4",text:"A brain region called the superior temporal sulcus helps track where other people are looking. Under uncertainty, the safer guess can be \"someone is looking at me\". This does not mean people can feel a stare from behind."},
+
+  {id:"infrasound",grp:1,d:.40,name:"Infrasound",ref:"4",text:"Sound below 20 Hz, from wind or machinery, cannot be heard. Some studies suggest it can cause unease or a sense that someone is there (Tandy & Lawrence, 1998). This is still debated."},
+  {id:"temporal",grp:1,d:.30,name:"Temporal lobe stimulation",ref:"5.3",text:"Persinger's \"God Helmet\" experiments reported a sensed presence when weak magnetic fields were applied near the temporal lobes. Other labs did not reproduce these results, and suggestion may explain them."},
+
+  {id:"neural",t:1,grp:2,c:.45,name:"Neural persistence",ref:"9",text:"My hypothesis: years with someone build pathways shaped around them. When they die, the input stops but the pathways do not. They keep firing, expecting and searching, and the brain can generate the missing signal itself."},
+  {id:"setting",grp:2,c:.30,d:.10,name:"Conscious context + subconscious detection",ref:"7",text:"The core of my model. The physical stimulus can be identical in two places. A wave of warmth beside a bonfire is just warmth. The same warmth in a graveyard at night can become a presence, because the conscious frame around it is different."},
+  {id:"threat",grp:2,d:.25,name:"Actionable vs unactionable threat",ref:"10",text:"A real intruder gives your alarm a target: run, or fight. A felt presence gives it nothing to act on. My hypothesis is that this missing target is what produces the disorientation, and the blurred line between what is real and what is not."},
+  {id:"relational",t:1,grp:2,c:.30,name:"The relational self",ref:"9",text:"Part of who you are only exists with a particular person. When they are gone, the input that kept that version of you running is gone too, and the brain may reconstruct their presence to hold it together."},
+  {id:"age",grp:2,c:.10,name:"Developmental arc",ref:"5.2",text:"My hypothesis is that sensitivity changes across a life: highest in infancy, strong in childhood, suppressed in adults whose conscious mind dominates, and high again in old age, when conscious control weakens and the stored maps are at their richest. Use the menu to change who is in the room."},
+  {id:"twofail",grp:2,c:.45,d:.50,name:"Two failure model",ref:"5.2.1",text:"In Alzheimer's and Lewy body dementia, I propose two things fail at once: maps of people fire with no stimulus, and the part of the brain that should flag \"this came from inside\" no longer does. The signal is made, and nothing catches it."},
+  {id:"habitation",grp:2,c:.30,name:"Haunted places follow habitation",ref:"6",text:"My hypothesis: what makes a place feel haunted is less how many people died there and more how long people lived there, building deep maps of each other in those rooms."},
+
+  {id:"residual",grp:3,d:.30,name:"Residual energy",ref:"3",text:"Speculative and untested: bodies leave thermal and chemical traces in rooms they use for years. I ask whether a sensitive subconscious could register such traces as familiar. Physics says these traces disperse, and there is no evidence yet that people detect them."},
+  {id:"em",grp:3,d:.25,name:"Electromagnetic traces",ref:"3, 6",text:"Speculative and untested: the idea that the body's electrical activity could leave a lasting trace in a room that the brain might register. There is currently no good evidence that it does."},
+  {id:"cardiac",t:1,grp:3,c:.25,d:.15,name:"Cardiac neural persistence",ref:"9",text:"Speculative: the heart has its own small nervous system. I propose it might also hold patterns conditioned by a loved one, so the presence is felt first in the chest. The HeartMath evidence behind parts of this is not accepted in mainstream neuroscience."},
+  {id:"methane",grp:3,d:.25,name:"Methane and NMDA",ref:"7",text:"Speculative and untested: the idea that gas from decomposition could weaken the brain's ability to tag its own simulations as imaginary. There is no good evidence that methane acts on NMDA receptors this way."},
+  {id:"negativity",grp:3,d:.35,name:"Negativity threshold",ref:"10",text:"An early stage proposal: a place marked by someone's sustained self-hate, regret or stress might carry a signature that a visitor's subconscious reads as a mismatch with safety, raising the alarm even in a stranger."},
+  {id:"friend",grp:3,c:.45,name:"Imaginary friends",ref:"5.2",text:"Speculative: in an isolated child, an imaginary friend may be the subconscious actively seeking the social connection the real world has not provided."}
+];
+const PRESETS = [
+  {name:"Loss of a loved one", on:["predictive","dmn","grief","stimulus","neural","relational"], time:2},
+  {name:"A “haunted” building, as a stranger", on:["limits","infrasound","predictive","gaze","threat","setting"]},
+  {name:"Old age", on:["age","dmn","neural","stimulus"], age:"elderly", time:4},
+  {name:"Dementia (two failures)", on:["twofail"]},
+  {name:"Child", on:["age","gaze","predictive","friend"], age:"child"},
+  {name:"An ordinary day", on:[]}
+];
+
+const on = new Set(["predictive"]);
+const tf = m => m.t ? CONFIG.time[time][1] : 1;
+let view = "room", shown = {c:0,d:0,p:0}, time = 1, age = "adult";
+const $ = id => document.getElementById(id);
+const fade = {}; M.forEach(m => fade[m.id] = 0);
+
+function score(){
+  let c = 0, d = 0;
+  M.forEach(m => { if(!on.has(m.id)) return; c = 1-(1-c)*(1-(m.c||0)*tf(m)); d = 1-(1-d)*(1-(m.d||0)*tf(m)); });
+  if(on.has("age")) d *= CONFIG.age[age];
+  c = Math.min(c,1); d = Math.min(d,1);
+  return { c, d, p: c*d };
+}
+function verdictFor(s){
+  if(on.size < 2) return "An ordinary room: your brain predicts, and nothing unusual turns up";
+  if(s.p >= CONFIG.threshold) return "It feels like someone is here";
+  if(s.c && s.d) return "Something feels slightly off";
+  if(s.c) return "Just a memory: there is nothing to detect";
+  if(s.d) return "Just a sensation: nothing gives it a meaning";
+  return "An empty room";
+}
+const pop = $("pop"); let tipBtn = null, tipPinned = false, tipTimer = 0;
+function showTip(btn, m){
+  clearTimeout(tipTimer); tipBtn = btn; pop.textContent = "";
+  [["h3",m.name],["p",m.text],["small",GROUPS[m.grp].badge+" · Paper section "+m.ref]].forEach(([t,x]) => {
+    const n = document.createElement(t); n.textContent = x; pop.appendChild(n);
+  });
+  pop.hidden = false;
+  const r = btn.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
+  pop.style.left = Math.max(12, Math.min(r.right - w, innerWidth - w - 12)) + "px";
+  pop.style.top = Math.max(12, r.bottom + 6 + h < innerHeight ? r.bottom + 6 : r.top - h - 6) + "px";
+}
+function hideTip(){ clearTimeout(tipTimer); pop.hidden = true; tipBtn = null; tipPinned = false; }
+function laterTip(e){ if(e.pointerType !== "mouse") return; clearTimeout(tipTimer); tipTimer = setTimeout(hideTip, 220); }
+function bindTip(b, m){
+  b.addEventListener("pointerenter", e => { if(e.pointerType === "mouse"){ if(tipBtn !== b) tipPinned = false; showTip(b, m); } });
+  b.addEventListener("pointerleave", laterTip);
+  b.addEventListener("click", () => { if(tipBtn === b && tipPinned) return hideTip(); showTip(b, m); tipPinned = true; });
+}
+pop.addEventListener("pointerenter", () => clearTimeout(tipTimer));
+pop.addEventListener("pointerleave", laterTip);
+document.addEventListener("pointerdown", e => { if(!pop.hidden && !pop.contains(e.target) && !e.target.closest(".i")) hideTip(); });
+document.addEventListener("keydown", e => { if(e.key === "Escape") hideTip(); });
+function update(){
+  const s = score();
+  $("bC").style.width = s.c*100+"%"; $("bD").style.width = s.d*100+"%"; $("bP").style.width = s.p*100+"%";
+  $("verdict").textContent = verdictFor(s);
+  $("timeLabel").textContent = CONFIG.time[time][0];
+  $("time").value = time; $("age").value = age; $("ageBox").hidden = !on.has("age");
+  const names = M.filter(m => on.has(m.id)).map(m => m.name);
+  $("alt").textContent = verdictFor(s) + ". " + (names.length ? "Switched on: "+names.join(", ")+"." : "Nothing is switched on.")
+    + (s.p >= CONFIG.threshold ? " A faint grey, unfinished figure appears in the doorway." : "");
+  M.forEach(m => $("in-"+m.id).checked = on.has(m.id));
+  if(reduced) requestAnimationFrame(frame);
+}
+
+GROUPS.forEach((grp,gi) => {
+  const h = document.createElement("h2"); h.textContent = grp.title; $("toggles").appendChild(h);
+  M.filter(m => m.grp===gi).forEach(m => {
+    const row = document.createElement("div"); row.className = "t" + (grp.amber ? " amber" : "") + (grp.spec ? " spec" : "");
+    row.innerHTML = '<label><input type="checkbox" id="in-'+m.id+'"'+(m.locked?' disabled':'')+'><span>'+m.name+'<span class="badge">'+grp.badge+' · Section '+m.ref+(m.locked?' · Always on':'')+'</span></span></label><button type="button" class="i">i</button>';
+    row.querySelector("input").addEventListener("change", e => { e.target.checked ? on.add(m.id) : on.delete(m.id); update(); });
+    const b = row.querySelector("button"); b.setAttribute("aria-label","About "+m.name); bindTip(b,m);
+    $("toggles").appendChild(row);
+  });
+});
+PRESETS.forEach(p => {
+  const b = document.createElement("button"); b.type = "button"; b.textContent = p.name;
+  b.onclick = () => { on.clear(); on.add("predictive"); p.on.forEach(id => on.add(id)); time = p.time ?? 1; age = p.age || "adult"; update(); };
+  $("presets").appendChild(b);
+});
+$("time").addEventListener("input", e => { time = +e.target.value; update(); });
+$("age").addEventListener("change", e => { age = e.target.value; update(); });
+document.querySelectorAll("[data-view]").forEach(b => b.onclick = () => {
+  view = b.dataset.view;
+  document.querySelectorAll("[data-view]").forEach(x => x.setAttribute("aria-pressed", x===b));
+  if(reduced) requestAnimationFrame(frame);
+});
+
+/* ---------- drawing (virtual 800 x 600) ---------- */
+const cv = $("c"), main = cv.getContext("2d");
+let g = main;
+const bg = document.createElement("canvas");
+const ghost = document.createElement("canvas"); ghost.width = 120; ghost.height = 210;
+const mq = matchMedia("(prefers-reduced-motion: reduce)"); let reduced = mq.matches;
+function size(){
+  const r = Math.min(devicePixelRatio||1, 2), w = cv.clientWidth || 400;
+  cv.width = bg.width = w*r; cv.height = bg.height = w*.75*r;
+  main.setTransform(cv.width/800,0,0,cv.height/600,0,0);
+  g = bg.getContext("2d"); g.setTransform(cv.width/800,0,0,cv.height/600,0,0); paintRoom(); g = main;
+  if(reduced) requestAnimationFrame(frame);
+}
+
+function glow(x,y,r,rgb,a){
+  const q = g.createRadialGradient(x,y,0,x,y,r);
+  q.addColorStop(0,"rgba("+rgb+","+a+")"); q.addColorStop(1,"rgba("+rgb+",0)");
+  g.fillStyle = q; g.beginPath(); g.arc(x,y,r,0,7); g.fill();
+}
+function label(txt,x,y,rgb,a){
+  if(a<.02) return;
+  g.fillStyle = "rgba("+rgb+","+a+")"; g.font = "15px 'DM Sans',sans-serif"; g.textAlign = "center"; g.fillText(txt,x,y);
+}
+function poly(pts,fill){
+  g.beginPath(); pts.forEach((p,i) => i ? g.lineTo(p[0],p[1]) : g.moveTo(p[0],p[1])); g.closePath();
+  g.fillStyle = fill; g.fill();
+}
+function lin(x0,y0,x1,y1,stops){
+  const q = g.createLinearGradient(x0,y0,x1,y1); stops.forEach((s,i) => q.addColorStop(i/(stops.length-1),s)); return q;
+}
+
+// The static room is painted once and cached.
+function paintRoom(){
+  poly([[0,0],[800,0],[650,70],[150,70]],"#0b0a0c");                                   // ceiling
+  poly([[0,0],[150,70],[150,410],[0,600]],lin(0,0,150,0,["#0e0c0d","#1d1917"]));          // left wall
+  poly([[800,0],[650,70],[650,410],[800,600]],lin(800,0,650,0,["#0a090a","#171412"]));    // right wall
+  poly([[150,70],[650,70],[650,410],[150,410]],lin(150,0,650,0,["#2b241f","#221d1a","#141112"])); // back wall
+  poly([[150,410],[650,410],[800,600],[0,600]],lin(0,410,0,600,["#1c140e","#35251a"]));   // floor
+  g.strokeStyle = "rgba(0,0,0,.45)"; g.lineWidth = 1.2;                                   // floorboards
+  for(let i=0;i<=14;i++){ g.beginPath(); g.moveTo(150+i*500/14,410); g.lineTo(i*800/14,600); g.stroke(); }
+  [425,448,483,535].forEach(y => { g.beginPath(); g.moveTo(150-(y-410)*.79,y); g.lineTo(650+(y-410)*.79,y); g.strokeStyle="rgba(0,0,0,.18)"; g.stroke(); });
+  poly([[150,400],[650,400],[650,410],[150,410]],"#100d0b");                              // skirting
+
+  // window with night sky + moonlight on the floor
+  g.fillStyle = "#0c0a09"; g.fillRect(12,120,0,0);
+  poly([[32,110],[118,140],[118,315],[32,345]],"#14110f");
+  poly([[41,123],[110,148],[110,305],[41,330]],lin(41,123,110,330,["#1b2740","#0c1220"]));
+  g.strokeStyle = "#14110f"; g.lineWidth = 5;
+  g.beginPath(); g.moveTo(75,136); g.lineTo(75,317); g.moveTo(41,226); g.lineTo(110,226); g.stroke();
+  glow(88,178,46,"190,210,245",.28); g.beginPath(); g.arc(88,178,9,0,7); g.fillStyle="rgba(220,230,250,.8)"; g.fill();
+  poly([[150,455],[310,452],[360,590],[120,598]],lin(150,450,330,590,["rgba(150,175,225,.10)","rgba(150,175,225,0)"]));
+
+  // rug
+  poly([[205,450],[600,450],[672,568],[135,568]],"#2a1519");
+  poly([[228,462],[578,462],[636,552],[174,552]],"#351b1f");
+
+  // framed photo
+  g.fillStyle = "#3b3025"; g.fillRect(345,140,88,112);
+  g.fillStyle = "#171310"; g.fillRect(354,149,70,94);
+  g.fillStyle = "#4a4038"; g.beginPath(); g.arc(389,183,17,0,7); g.fill();
+  g.beginPath(); g.ellipse(389,239,32,34,0,Math.PI,0); g.fill();
+
+  // doorway into a dark hall
+  g.fillStyle = "#3a302a"; g.fillRect(478,128,139,282);
+  g.fillStyle = lin(490,0,605,0,["#000","#030304","#08080a"]); g.fillRect(490,140,115,270);
+  poly([[605,140],[642,122],[642,428],[605,410]],lin(605,0,642,0,["#2c241e","#17120f"]));
+  g.fillStyle = "#8b7a58"; g.beginPath(); g.arc(634,286,4,0,7); g.fill();
+
+  // floor lamp
+  g.fillStyle = "#0b0909";
+  g.beginPath(); g.ellipse(195,430,30,7,0,0,7); g.fill(); g.fillRect(192,190,6,240);
+  glow(195,205,340,"255,190,120",.20); glow(195,425,190,"255,185,110",.12);
+  poly([[168,148],[222,148],[244,208],[146,208]],lin(146,148,244,208,["#c99b62","#8d6437"]));
+
+  // armchair with a jacket over it
+  g.fillStyle = "rgba(0,0,0,.45)"; g.beginPath(); g.ellipse(290,462,112,17,0,0,7); g.fill();
+  g.fillStyle = lin(210,270,360,450,["#4a3b33","#1f1815"]);
+  g.beginPath(); g.roundRect(228,268,124,135,[38,38,8,8]); g.fill();
+  g.beginPath(); g.roundRect(196,342,42,112,18); g.fill();
+  g.beginPath(); g.roundRect(342,342,42,112,18); g.fill();
+  g.fillStyle = lin(230,365,350,450,["#3d302a","#1a1411"]);
+  g.beginPath(); g.roundRect(230,372,120,78,12); g.fill();
+  poly([[242,277],[335,277],[356,318],[351,394],[318,399],[311,332],[270,332],[258,402],[226,390],[222,316]],lin(222,277,356,400,["#5f6773","#2b3038"]));
+  g.strokeStyle = "rgba(0,0,0,.4)"; g.lineWidth = 2;
+  g.beginPath(); g.moveTo(265,286); g.quadraticCurveTo(289,310,313,286); g.moveTo(290,300); g.lineTo(290,330); g.stroke();
+
+  // vignette
+  const v = g.createRadialGradient(330,310,190,400,320,610);
+  v.addColorStop(0,"rgba(0,0,0,0)"); v.addColorStop(1,"rgba(0,0,0,.72)");
+  g.fillStyle = v; g.fillRect(0,0,800,600);
+}
+
+// "You": a person seen from behind, lit by the lamp on the left.
+function you(t){
+  const b = Math.sin(t*1.5)*2;
+  g.save(); g.translate(430,0);
+  g.fillStyle = "rgba(0,0,0,.5)"; g.beginPath(); g.ellipse(25,590,150,26,0,0,7); g.fill();
+  g.fillStyle = lin(-130,0,130,0,["#4d5a6c","#2b333f","#161a21"]);
+  g.beginPath(); g.moveTo(-135,610);
+  g.bezierCurveTo(-138,520,-125,478+b,-78,458+b); g.bezierCurveTo(-52,447+b,-34,440+b,-28,426+b);
+  g.lineTo(28,426+b); g.bezierCurveTo(34,440+b,52,447+b,78,458+b);
+  g.bezierCurveTo(125,478+b,138,520,135,610); g.closePath(); g.fill();
+  g.strokeStyle = "rgba(0,0,0,.35)"; g.lineWidth = 2.5;
+  g.beginPath(); g.moveTo(-80,500); g.quadraticCurveTo(-92,550,-88,600); g.moveTo(80,500); g.quadraticCurveTo(92,550,88,600); g.moveTo(0,475+b); g.quadraticCurveTo(6,530,0,590); g.stroke();
+  g.strokeStyle = "rgba(255,196,130,.38)"; g.lineWidth = 3;
+  g.beginPath(); g.moveTo(-131,585); g.bezierCurveTo(-134,510,-120,478+b,-76,460+b); g.stroke();
+  g.fillStyle = lin(-25,0,25,0,["#b98a6b","#5f4132"]); g.fillRect(-24,388+b,48,48);                 // neck
+  g.fillStyle = lin(-58,0,58,0,["#c99775","#5b3d2e"]);                                             // ears
+  g.beginPath(); g.ellipse(-55,366+b,10,19,.15,0,7); g.ellipse(55,366+b,10,19,-.15,0,7); g.fill();
+  g.fillStyle = lin(-55,300,55,410,["#3b2c22","#15100d","#070505"]);                               // hair
+  g.beginPath(); g.moveTo(-55,372+b);
+  g.bezierCurveTo(-70,272+b,70,272+b,55,372+b); g.bezierCurveTo(52,402+b,32,416+b,0,419+b);
+  g.bezierCurveTo(-32,416+b,-52,402+b,-55,372+b); g.fill();
+  g.strokeStyle = "rgba(255,200,140,.16)"; g.lineWidth = 1.6;
+  for(let i=0;i<6;i++){ g.beginPath(); g.moveTo(-6,308+b); g.quadraticCurveTo(-30-i*4,335+b,-44+i*7,398+b); g.stroke(); }
+  g.strokeStyle = "rgba(255,196,130,.45)"; g.lineWidth = 2.5;
+  g.beginPath(); g.moveTo(-53,368+b); g.bezierCurveTo(-60,320+b,-36,298+b,-4,297+b); g.stroke();
+  g.restore();
+}
+
+// The felt presence: grey, soft and unfinished. Drawn tiny and scaled up, which blurs it on every browser.
+function presence(t,k){
+  const q = ghost.getContext("2d"), W = 120, H = 210;
+  q.clearRect(0,0,W,H);
+  const s = lin(0,0,0,H,["rgba(178,178,184,1)","rgba(128,128,136,.85)","rgba(95,95,104,0)"]);
+  q.fillStyle = s;
+  q.beginPath(); q.ellipse(60,36,18,23,0,0,7); q.fill();
+  q.beginPath(); q.moveTo(50,52); q.lineTo(70,52);
+  q.bezierCurveTo(74,66,108,62,104,100); q.lineTo(100,160); q.lineTo(86,160); q.lineTo(83,108);
+  q.lineTo(82,205); q.lineTo(38,205); q.lineTo(37,108); q.lineTo(34,160); q.lineTo(20,160); q.lineTo(16,100);
+  q.bezierCurveTo(12,62,46,66,50,52); q.fill();
+  q.globalCompositeOperation = "destination-out";   // parts that never quite form
+  for(let i=0;i<5;i++){
+    const y = (i*47+t*14)%H;
+    q.fillStyle = "rgba(0,0,0,"+(.55-.4*k)+")"; q.fillRect(0,y,W,7+i*2);
+  }
+  q.globalCompositeOperation = "source-over";
+  const fl = .75 + .15*Math.sin(t*1.05) + .10*Math.sin(t*2.6+1);
+  g.save(); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "high";
+  glow(548,270,150,"150,150,160",.10*k*fl);
+  g.globalAlpha = (.08+k*.58)*fl;
+  const dx = Math.sin(t*.45)*5;
+  g.drawImage(ghost,491+dx,160,115,252);
+  g.globalAlpha *= .35;
+  g.drawImage(ghost,484-dx,156,129,258);
+  g.restore();
+}
+
+function room(t){
+  const F = {}; M.forEach(m => F[m.id] = fade[m.id]*tf(m));
+  g.drawImage(bg,0,0,800,600);
+  if(F.habitation>.01){ glow(389,196,120,"240,170,70",.20*F.habitation); glow(290,350,190,"240,170,70",.10*F.habitation); glow(410,500,260,"240,170,70",.08*F.habitation); }
+  if(F.setting>.01){ g.fillStyle = "rgba(20,28,55,"+.28*F.setting+")"; g.fillRect(0,0,800,600); }
+  if(F.residual>.01) for(let i=0;i<9;i++) glow(190+i*52,455+Math.sin(i*2+t*.3)*38,34,"240,120,70",.13*F.residual*(.6+.4*Math.sin(t*.7+i)));
+  if(F.methane>.01) for(let i=0;i<7;i++){ const u=(t*.04+i/7)%1; glow(120+i*95+Math.sin(t*.5+i)*25,570-u*230,75,"150,175,110",.13*F.methane*Math.sin(u*Math.PI)); }
+  if(F.em>.01){ g.lineWidth = 1.3; for(let i=0;i<5;i++){ g.strokeStyle = "rgba(240,170,70,"+.22*F.em*(.6+.4*Math.sin(t+i))+")"; g.beginPath(); g.ellipse(290,370,110+i*48,65+i*30,-.1,0,7); g.stroke(); } }
+  if(F.infrasound>.01) for(let i=0;i<4;i++){ const u=(t*.09+i/4)%1; g.strokeStyle = "rgba(64,201,182,"+.4*F.infrasound*(1-u)+")"; g.lineWidth = 2; g.beginPath(); g.arc(76,226,30+u*520,-1.2,1.2); g.stroke(); }
+  if(F.limits>.01){
+    const a = F.limits;
+    [["a",70,90,.12],["b",170,52,.75],["c",232,498,.12]].forEach(b => { g.fillStyle = "rgba(64,201,182,"+b[3]*a+")"; g.fillRect(b[1],24,b[2],7); });
+    label("what you can sense",196,52,"64,201,182",.85*a); label("not sensed",540,52,"225,90,90",.75*a);
+  }
+  if(F.predictive>.01){
+    g.save(); g.setLineDash([3,7]); g.lineWidth = 1.3; g.strokeStyle = "rgba(64,201,182,"+.28*F.predictive+")";
+    [[548,285,62,135],[395,330,38,82],[705,330,32,75]].forEach((e,i) => { g.beginPath(); g.ellipse(e[0]+Math.sin(t*.6+i*2)*5,e[1],e[2],e[3],0,0,7); g.stroke(); });
+    g.restore();
+  }
+  if(F.grief>.01) glow(290,340,190,"64,201,182",.12*F.grief*(.85+.15*Math.sin(t)));
+  if(F.stimulus>.01) for(let i=0;i<22;i++){ const u=(t*.07+i/22)%1; glow(295+u*130,330+Math.sin(u*7+i)*28*(1-u)+u*50,9,"64,201,182",.55*F.stimulus*Math.sin(u*Math.PI)); }
+  if(F.gaze>.01){ const b = F.gaze*.6*(.7+.3*Math.sin(t*.9)); glow(534,194,12,"64,201,182",b); glow(562,194,12,"64,201,182",b); }
+  if(F.temporal>.01) for(let i=0;i<6;i++){ const q=t*.8+i; glow(430+Math.cos(q)*(i%2?78:-78),355+Math.sin(q*1.3)*30,16,"64,201,182",.45*F.temporal); }
+  if(F.friend>.01){
+    g.save(); g.setLineDash([4,6]); g.lineWidth = 1.8; g.strokeStyle = "rgba(240,170,70,"+.55*F.friend+")";
+    g.beginPath(); g.arc(655,385,25,0,7); g.stroke(); g.beginPath(); g.ellipse(655,465,42,55,0,Math.PI,0); g.stroke(); g.restore();
+  }
+  if(F.negativity>.01) glow(720,210,300,"225,90,90",.17*F.negativity*(.7+.3*Math.sin(t*.8)));
+  if(shown.p > CONFIG.threshold*.55) presence(t,Math.min(1,(shown.p-CONFIG.threshold*.55)/.42));
+  if(F.relational>.01){
+    g.save(); g.setLineDash([4,7]); g.lineWidth = 2; g.strokeStyle = "rgba(240,170,70,"+F.relational*(.28+.18*Math.sin(t*.7))+")";
+    g.beginPath(); g.ellipse(300,365,50,62,0,0,7); g.stroke();
+    g.beginPath(); g.ellipse(300,590,128,150,0,Math.PI,0); g.stroke(); g.restore();
+  }
+  if(F.twofail>.01){
+    const a = F.twofail;
+    glow(130,300,110,"240,170,70",.20*a*Math.max(0,Math.sin(t*1.7))); glow(705,290,110,"240,170,70",.20*a*Math.max(0,Math.sin(t*1.3+2)));
+    label("signal: firing on its own",210,58+F.limits*28,"240,170,70",.9*a); label("reality check: failing",575,58+F.limits*28,"225,90,90",.9*a);
+  }
+  you(t);
+  if(F.neural>.01) for(let i=0;i<10;i++) glow(430+Math.cos(i*2.4)*44,355+Math.sin(i*1.7)*48,9,"240,170,70",.6*F.neural*(.5+.5*Math.sin(t*1.3+i*1.9)));
+  if(F.dmn>.01) for(let i=0;i<5;i++){ const q = t*.5+i*1.256; glow(430+Math.cos(q)*98,330+Math.sin(q)*30,12,"160,125,255",.65*F.dmn); }
+  if(F.cardiac>.01){
+    g.strokeStyle = "rgba(240,170,70,"+.85*F.cardiac+")"; g.lineWidth = 2; g.beginPath();
+    for(let x=0;x<=190;x+=2){ const u=((x+t*55)%95)/95, y = u<.08?-u*280: u<.16?(u-.12)*520:0; x?g.lineTo(335+x,530+y):g.moveTo(335+x,530+y); }
+    g.stroke();
+  }
+  if(F.threat>.01){
+    const v = g.createRadialGradient(400,300,150,400,300,520);
+    v.addColorStop(0,"rgba(60,60,70,0)"); v.addColorStop(1,"rgba(60,60,70,"+.6*F.threat*(.85+.15*Math.sin(t*1.2))+")");
+    g.fillStyle = v; g.fillRect(0,0,800,600);
+  }
+}
+
+// 18 neurons in the shape of a head and shoulders
+const N = [[0,-205],[-48,-180],[48,-180],[-62,-128],[62,-128],[-42,-78],[42,-78],[0,-58],[0,-135],
+  [-95,-10],[95,-10],[-160,35],[160,35],[-190,115],[190,115],[-75,95],[75,95],[0,55]];
+const E = [[0,1],[0,2],[1,3],[2,4],[3,5],[4,6],[5,7],[6,7],[8,0],[8,3],[8,4],[8,7],[7,17],[17,9],[17,10],[9,11],[10,12],[11,13],[12,14],[17,15],[17,16],[15,13],[16,14],[9,15],[10,16]];
+function network(cx,cy,s,rgb,a,t,dashed,upto){
+  g.save(); g.lineWidth = 1.3; if(dashed) g.setLineDash([3,6]);
+  E.forEach((e,i) => {
+    if(e[0]>=upto||e[1]>=upto) return;
+    g.strokeStyle = "rgba("+rgb+","+a*(.3+.25*Math.sin(t*1.4+i*1.7))+")";
+    g.beginPath(); g.moveTo(cx+N[e[0]][0]*s,cy+N[e[0]][1]*s); g.lineTo(cx+N[e[1]][0]*s,cy+N[e[1]][1]*s); g.stroke();
+  });
+  g.restore();
+  N.slice(0,upto).forEach((n,i) => {
+    glow(cx+n[0]*s,cy+n[1]*s,19*s+5,rgb,a*(.45+.3*Math.sin(t*1.2+i*2.1)));
+    glow(cx+n[0]*s,cy+n[1]*s,6,rgb,a);
+  });
+}
+function brain(t){
+  const F = {}; M.forEach(m => F[m.id] = fade[m.id]*tf(m));
+  g.fillStyle = "#050508"; g.fillRect(0,0,800,600);
+  // the whole brain, side view
+  g.save();
+  g.beginPath();
+  g.moveTo(70,330); g.bezierCurveTo(30,210,120,105,235,112); g.bezierCurveTo(350,105,425,190,405,295);
+  g.bezierCurveTo(400,345,360,372,305,370); g.bezierCurveTo(255,405,175,400,150,365); g.bezierCurveTo(110,375,80,360,70,330);
+  g.closePath();
+  g.fillStyle = lin(60,110,400,390,["#241d27","#100d13"]); g.fill();
+  g.strokeStyle = "rgba(200,185,205,.4)"; g.lineWidth = 1.6; g.stroke();
+  g.clip();
+  g.strokeStyle = "rgba(200,185,205,.13)"; g.lineWidth = 2;
+  for(let i=0;i<9;i++){ g.beginPath(); for(let x=40;x<=420;x+=8){ const y = 130+i*31+Math.sin(x*.038+i*1.7)*15; x>40?g.lineTo(x,y):g.moveTo(x,y); } g.stroke(); }
+  g.restore();
+  g.strokeStyle = "rgba(200,185,205,.3)"; g.lineWidth = 1.4;
+  g.beginPath(); g.ellipse(345,392,58,34,-.15,0,7); g.stroke();
+  g.beginPath(); g.moveTo(262,388); g.quadraticCurveTo(272,440,258,478); g.moveTo(298,392); g.quadraticCurveTo(302,440,288,480); g.stroke();
+  // predictive processing: always running
+  const pa = .55+.25*Math.sin(t*1.1);
+  glow(122,235,58,"64,201,182",.22*pa);
+  for(let i=0;i<4;i++){ const u=(t*.16+i/4)%1; glow(105+u*255,235-Math.sin(u*Math.PI)*70,9,"64,201,182",.75*Math.sin(u*Math.PI)); }
+  label("prediction, running 24/7",215,86,"64,201,182",.9);
+  // DMN
+  const D = [[135,285],[320,215],[325,305]], da = .14 + .8*F.dmn;
+  g.strokeStyle = "rgba(160,125,255,"+da*.6+")"; g.lineWidth = 1.5;
+  g.beginPath(); D.forEach((p,i) => i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])); g.closePath(); g.stroke();
+  D.forEach((p,i) => { glow(p[0],p[1],38,"160,125,255",da*(.5+.2*Math.sin(t*1.3+i*2))); glow(p[0],p[1],8,"160,125,255",da); });
+  if(F.dmn>.01) for(let i=0;i<3;i++){ const u=(t*.3+i/3)%1, A=D[i], B=D[(i+1)%3]; glow(A[0]+(B[0]-A[0])*u,A[1]+(B[1]-A[1])*u,15,"190,165,255",.9*F.dmn); }
+  label(F.dmn>.01 ? "Default Mode Network: replaying" : "Default Mode Network",228,512,"160,125,255",.35+.6*F.dmn);
+  // zoom into one section of neurons
+  const cx = 612, cy = 295, R = 176;
+  g.strokeStyle = "rgba(200,200,215,.35)"; g.lineWidth = 1;
+  g.beginPath(); g.arc(262,262,30,0,7); g.moveTo(268,233); g.lineTo(540,134); g.moveTo(276,289); g.lineTo(540,456); g.stroke();
+  g.save();
+  g.beginPath(); g.arc(cx,cy,R,0,7); g.fillStyle = "#08080d"; g.fill(); g.clip();
+  g.lineWidth = 1;
+  for(let i=0;i<34;i++){
+    const x = cx+Math.cos(i*2.4)*R*Math.sqrt(i/34), y = cy+Math.sin(i*2.4)*R*Math.sqrt(i/34);
+    g.strokeStyle = "rgba(140,140,165,.13)"; g.beginPath(); g.moveTo(x,y); g.quadraticCurveTo(cx,y,cx+Math.cos(i*3.1)*R*.75,cy+Math.sin(i*3.1)*R*.75); g.stroke();
+    glow(x,y,10,"140,140,165",.18+.12*Math.sin(t+i));
+  }
+  const na = F.neural;
+  if(na>.01){
+    const s = .62, ny = cy+22;
+    g.lineWidth = 1.4;
+    E.forEach((e,i) => {
+      const A = N[e[0]], B = N[e[1]], u = (t*.22+i*.11)%1;
+      g.strokeStyle = "rgba(64,201,182,"+na*(.35+.25*Math.sin(t*1.4+i*1.7))+")";
+      g.beginPath(); g.moveTo(cx+A[0]*s,ny+A[1]*s); g.lineTo(cx+B[0]*s,ny+B[1]*s); g.stroke();
+      if(i%2) glow(cx+(A[0]+(B[0]-A[0])*u)*s,ny+(A[1]+(B[1]-A[1])*u)*s,8,"150,240,228",na*.8);
+    });
+    N.forEach((n,i) => { glow(cx+n[0]*s,ny+n[1]*s,17,"64,201,182",na*(.5+.3*Math.sin(t*1.2+i*2.1))); glow(cx+n[0]*s,ny+n[1]*s,5,"64,201,182",na); });
+  }
+  // prediction fills the image in as the presence gets stronger
+  const fill = Math.min(1,shown.p*2);
+  N.forEach((n,i) => { if(i/18 < fill) glow(cx+n[0]*.62+9,cy+22+n[1]*.62-7,12,"240,170,70",.55+.2*Math.sin(t*1.5+i)); });
+  g.restore();
+  g.strokeStyle = "rgba(200,200,215,.45)"; g.lineWidth = 1.5; g.beginPath(); g.arc(cx,cy,R,0,7); g.stroke();
+  if(na>.01){
+    [["their voice",-112,-62],["their laugh",110,-78],["how they sat",-108,62],["their footsteps",104,72],["morning tea",0,158]].forEach((h,i) =>
+      label(h[0],cx+h[1],cy+h[2]+Math.sin(t*.8+i)*4,"190,240,233",na*(.65+.25*Math.sin(t*.9+i*1.6))));
+  }
+  label(na>.01 ? "the image of them, built into neural paths" : "a section of neurons",cx,96,"200,200,215",.9);
+  label(na>.01 ? "and their habits" : "switch on neural persistence",cx,512,"150,150,150",.8);
+  g.save(); g.setLineDash([8,8]); g.strokeStyle = "rgba(150,150,150,.4)";
+  g.beginPath(); g.moveTo(40,547); g.lineTo(760,547); g.stroke(); g.restore();
+  label(shown.p >= CONFIG.threshold ? "some of it leaks into awareness, as a feeling" : "awareness threshold",400,576,"150,150,150",.85);
+}
+function frame(ms){
+  const t = reduced ? 1 : ms/1000, k = reduced ? 1 : .045, s = score();
+  for(const x of ["c","d","p"]) shown[x] += (s[x]-shown[x])*k;
+  M.forEach(m => fade[m.id] += ((on.has(m.id)?1:0)-fade[m.id])*k);
+  view === "room" ? room(t) : brain(t);
+  if(!reduced) requestAnimationFrame(frame);
+}
+mq.addEventListener("change", e => { reduced = e.matches; requestAnimationFrame(frame); });
+size();
+new ResizeObserver(size).observe(cv);
+update();
+if(!reduced) requestAnimationFrame(frame);
+</script>
+</body>
+</html>
