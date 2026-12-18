@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#07070b">
+<meta name="theme-color" content="#F1E9D8">
 <title>Why Does It Feel Like Someone Is There? An Interactive Simulation — Tirth Kapadia</title>
 <meta name="description" content="Why do you feel like someone is in the room when no one is there? Explore grief, memory, predictive processing and more in an interactive simulation of Tirth Kapadia's presence perception hypothesis.">
 <meta name="keywords" content="Tirth Kapadia, why do I feel like someone is in the room, feeling a presence, sensing a deceased loved one, grief hallucinations, anomalous presence perception, sensed presence, haunted house feeling, predictive processing, default mode network">
@@ -39,7 +39,7 @@
 <link rel="canonical" href="https://tirth-kapadia.github.io/presence-simulation.html">
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#07070b;--panel:#0f0f16;--line:#22222e;--text:#F0F0F0;--muted:#969696;--teal:#40C9B6;--amber:#F0AA46;--violet:#A07DFF}
+:root{--bg:#F1E9D8;--panel:#F8F2E4;--line:#D6C9AE;--text:#231F1B;--muted:#6B655C;--teal:#2C3E5E;--amber:#C2432B;--violet:#6A3E62;--ochre:#B58A2B}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
 body{background:var(--bg);color:var(--text);font:16px/1.65 'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -48,30 +48,30 @@ a{color:var(--teal)}
 .back{display:inline-block;color:var(--muted);text-decoration:none;font-size:13px;padding:10px 0}
 h1{font:600 clamp(1.8rem,4.5vw,2.8rem)/1.15 'EB Garamond',serif;margin:10px 0}
 .intro{color:var(--muted);max-width:680px}
-.ack{margin:16px 0 24px;border-left:2px solid var(--amber);padding:12px 16px;font-size:13.5px;color:#d8d8d8;background:#14110b;border-radius:0 8px 8px 0;max-width:860px}
+.ack{margin:16px 0 24px;border-left:2px solid var(--amber);padding:12px 16px;font-size:13.5px;color:#3a342d;background:#EADFC6;border-radius:0 8px 8px 0;max-width:860px}
 .ack strong{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);font-weight:500;margin-bottom:4px}
 .ack p+p{margin-top:6px}
 .grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:20px;align-items:start}
 .stage{position:sticky;top:12px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
-.scene{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000}
+.scene{position:relative;border:1px solid #3a2f2a;border-radius:12px;overflow:hidden;background:#0E0B0A}
 canvas{display:block;width:100%;aspect-ratio:4/3}
 .views{position:absolute;top:10px;right:10px;display:flex;gap:6px}
-button{font:inherit;color:var(--text);background:#15151f;border:1px solid #2d2d3c;border-radius:999px;cursor:pointer;min-height:40px;padding:6px 14px;font-size:13.5px;transition:border-color .2s,background .2s}
+button{font:inherit;color:var(--text);background:var(--bg);border:1px solid #CDBF9F;border-radius:999px;cursor:pointer;min-height:40px;padding:6px 14px;font-size:13.5px;transition:border-color .2s,background .2s}
 button:hover{border-color:var(--teal)}
-button[aria-pressed=true]{background:#10302d;border-color:var(--teal)}
+button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#F8F2E4}
 :focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 .meter{margin-top:12px}
 .verdict{font:600 1.45rem 'EB Garamond',serif}
 .row{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center;margin-top:9px;font-size:13px;color:var(--muted)}
-.track{height:9px;background:#1b1b26;border-radius:99px;overflow:hidden}
+.track{height:9px;background:#DED2B6;border-radius:99px;overflow:hidden}
 .fill{height:100%;width:0;border-radius:99px;transition:width .6s ease}
 .note{font-size:12px;color:var(--muted);margin-top:10px}
 h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:500;margin:20px 0 8px}
 h2:first-child{margin-top:0}
 .presets{display:flex;flex-wrap:wrap;gap:8px}
 .t{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:4px 6px 4px 12px;margin-top:8px}
-.t.spec{border-style:dashed}
+.t.spec{border-style:dashed;border-color:var(--ochre)}.t.spec input{accent-color:var(--ochre)}.spec .badge{color:#8A6516}
 .t label{display:flex;align-items:center;gap:11px;flex:1;min-height:48px;cursor:pointer;font-size:14.5px;line-height:1.35}
 .t input{width:21px;height:21px;accent-color:var(--teal);flex-shrink:0}
 .t.amber input{accent-color:var(--amber)}
@@ -81,15 +81,15 @@ h2:first-child{margin-top:0}
 .slider{margin-top:16px;font-size:13px;color:var(--muted);display:block}
 .slider b{color:var(--text);font-weight:500}
 .slider input,.slider select{width:100%;accent-color:var(--amber);height:36px}
-.slider select{background:#15151f;color:var(--text);border:1px solid #2d2d3c;border-radius:10px;padding:0 10px;margin-top:6px}
+.slider select{background:var(--bg);color:var(--text);border:1px solid #CDBF9F;border-radius:10px;padding:0 10px;margin-top:6px}
 .slider small{display:block;font-size:11.5px;line-height:1.5}
-.explain{margin-top:14px;background:#0b0b11}
+.explain{margin-top:14px;background:var(--panel)}
 .explain h3{font:600 1.15rem 'EB Garamond',serif}
-.explain p{font-size:14px;color:#cfcfcf;margin-top:6px}
+.explain p{font-size:14px;color:#3a342d;margin-top:6px}
 .explain small{display:block;color:var(--muted);margin-top:8px}
-.pop{position:fixed;z-index:50;width:min(320px,calc(100vw - 24px));max-height:60vh;overflow:auto;background:#16161f;border:1px solid #34344a;border-radius:12px;padding:14px;box-shadow:0 12px 34px rgba(0,0,0,.6)}
+.pop{position:fixed;z-index:50;width:min(320px,calc(100vw - 24px));max-height:60vh;overflow:auto;background:#FBF7EC;border:1px solid #CDBF9F;border-radius:12px;padding:14px;box-shadow:0 12px 34px rgba(60,40,20,.25)}
 .pop h3{font:600 1.1rem 'EB Garamond',serif}
-.pop p{font-size:13.5px;line-height:1.6;color:#cfcfcf;margin-top:6px}
+.pop p{font-size:13.5px;line-height:1.6;color:#3a342d;margin-top:6px}
 .pop small{display:block;color:var(--muted);font-size:11.5px;margin-top:8px}
 .care{margin-top:28px;font-size:13.5px;color:var(--muted);max-width:720px}
 footer{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px}
@@ -160,6 +160,13 @@ footer em{margin-left:auto;color:var(--muted);font-family:'EB Garamond',serif}
 
 <div class="pop" id="pop" role="tooltip" hidden></div>
 <script>
+// Older browsers (Safari < 16, Firefox < 112) lack roundRect: draw it with arcs instead.
+if(!CanvasRenderingContext2D.prototype.roundRect){
+  CanvasRenderingContext2D.prototype.roundRect = function(x,y,w,h,r){
+    r = Math.min(Array.isArray(r) ? r[0] : (r||0), w/2, h/2);
+    this.moveTo(x+r,y); this.arcTo(x+w,y,x+w,y+h,r); this.arcTo(x+w,y+h,x,y+h,r); this.arcTo(x,y+h,x,y,r); this.arcTo(x,y,x+w,y,r); this.closePath(); return this;
+  };
+}
 // ALL WEIGHTS ARE ILLUSTRATIVE, not measured. Tune them freely.
 // c = how much it adds to conscious context, d = how much it adds to subconscious detection.
 const CONFIG = {
@@ -167,7 +174,7 @@ const CONFIG = {
   time: [ // multiplier on every ingredient tied to the loss (t:1)
     ["First days", 1], ["Weeks", .88], ["Months", .74], ["About a year", .62], ["Many years", .5]
   ],
-  age: { infant: 1.3, child: 1.18, adult: .85, elderly: 1.3 } // multiplier on detection
+  age: { infant: 1.3, child: 1.18, adult: .85, elderly: 1.22 } // multiplier on detection
 };
 const GROUPS = [
   { title: "Established science", badge: "Established science" },
@@ -178,7 +185,7 @@ const GROUPS = [
 const M = [
   {id:"predictive",locked:1,grp:0,c:.35,name:"Predictive processing",ref:"5.4",text:"Your brain constantly guesses what is out there before the evidence is in. When there is little to go on, the guess does more of the work. Stories and expectations can lower the bar for reading something ambiguous as a person."},
   {id:"limits",grp:0,d:.25,name:"Sensory limits",ref:"4",text:"We sense only a thin slice of what is physically around us. Human hearing runs from about 20 Hz to 20,000 Hz, and vision covers only visible light. Being outside that range does not by itself mean something is perceived another way."},
-  {id:"dmn",t:1,grp:0,c:.22,name:"Default Mode Network",ref:"5.1",text:"When you are not focused on a task, a network called the Default Mode Network takes over: it replays memories, imagines other people and thinks about you. My paper argues that in grief, this is where detailed simulations of the person can be rebuilt."},
+  {id:"dmn",t:1,grp:0,c:.22,name:"Default Mode Network",ref:"5.1",text:"When you are not focused on a task, a network called the Default Mode Network takes over: it replays memories, imagines other people and thinks about you. That much is established. What follows is my hypothesis, not established science: in grief, this is where detailed simulations of the person can be rebuilt."},
   {id:"grief",t:1,grp:0,c:.30,name:"Grief experiences",ref:"5.1, 9",text:"Sensing a loved one after they die is common, including in people with no history of hallucination. In a study by Rees (1971), 46.7% of 293 widowed people reported experiences of their dead spouse."},
   {id:"stimulus",t:1,grp:0,d:.55,name:"Stimulus and memory (e.g. smell)",ref:"9",text:"Anything tied to them can bring them back: their clothes, their things, a habit of theirs, a song, a sound, a place at the table. Smell is an especially strong one among the senses, because it has unusually direct connections to the brain's memory and emotion regions."},
   {id:"gaze",grp:0,d:.45,name:"Gaze detection (STS)",ref:"4",text:"A brain region called the superior temporal sulcus helps track where other people are looking. Under uncertainty, the safer guess can be \"someone is looking at me\". This does not mean people can feel a stare from behind."},
@@ -440,47 +447,47 @@ function presence(t,k){
 function room(t){
   const F = {}; M.forEach(m => F[m.id] = fade[m.id]*tf(m));
   g.drawImage(bg,0,0,800,600);
-  if(F.habitation>.01){ glow(389,196,120,"240,170,70",.20*F.habitation); glow(290,350,190,"240,170,70",.10*F.habitation); glow(410,500,260,"240,170,70",.08*F.habitation); }
+  if(F.habitation>.01){ glow(389,196,120,"255,122,69",.20*F.habitation); glow(290,350,190,"255,122,69",.10*F.habitation); glow(410,500,260,"255,122,69",.08*F.habitation); }
   if(F.setting>.01){ g.fillStyle = "rgba(20,28,55,"+.28*F.setting+")"; g.fillRect(0,0,800,600); }
   if(F.residual>.01) for(let i=0;i<9;i++) glow(190+i*52,455+Math.sin(i*2+t*.3)*38,34,"240,120,70",.13*F.residual*(.6+.4*Math.sin(t*.7+i)));
   if(F.methane>.01) for(let i=0;i<7;i++){ const u=(t*.04+i/7)%1; glow(120+i*95+Math.sin(t*.5+i)*25,570-u*230,75,"150,175,110",.13*F.methane*Math.sin(u*Math.PI)); }
-  if(F.em>.01){ g.lineWidth = 1.3; for(let i=0;i<5;i++){ g.strokeStyle = "rgba(240,170,70,"+.22*F.em*(.6+.4*Math.sin(t+i))+")"; g.beginPath(); g.ellipse(290,370,110+i*48,65+i*30,-.1,0,7); g.stroke(); } }
-  if(F.infrasound>.01) for(let i=0;i<4;i++){ const u=(t*.09+i/4)%1; g.strokeStyle = "rgba(64,201,182,"+.4*F.infrasound*(1-u)+")"; g.lineWidth = 2; g.beginPath(); g.arc(76,226,30+u*520,-1.2,1.2); g.stroke(); }
+  if(F.em>.01){ g.lineWidth = 1.3; for(let i=0;i<5;i++){ g.strokeStyle = "rgba(255,122,69,"+.22*F.em*(.6+.4*Math.sin(t+i))+")"; g.beginPath(); g.ellipse(290,370,110+i*48,65+i*30,-.1,0,7); g.stroke(); } }
+  if(F.infrasound>.01) for(let i=0;i<4;i++){ const u=(t*.09+i/4)%1; g.strokeStyle = "rgba(132,160,214,"+.4*F.infrasound*(1-u)+")"; g.lineWidth = 2; g.beginPath(); g.arc(76,226,30+u*520,-1.2,1.2); g.stroke(); }
   if(F.limits>.01){
     const a = F.limits;
-    [["a",70,90,.12],["b",170,52,.75],["c",232,498,.12]].forEach(b => { g.fillStyle = "rgba(64,201,182,"+b[3]*a+")"; g.fillRect(b[1],24,b[2],7); });
-    label("what you can sense",196,52,"64,201,182",.85*a); label("not sensed",540,52,"225,90,90",.75*a);
+    [["a",70,90,.12],["b",170,52,.75],["c",232,498,.12]].forEach(b => { g.fillStyle = "rgba(132,160,214,"+b[3]*a+")"; g.fillRect(b[1],24,b[2],7); });
+    label("what you can sense",196,52,"132,160,214",.85*a); label("not sensed",540,52,"170,160,150",.75*a);
   }
   if(F.predictive>.01){
-    g.save(); g.setLineDash([3,7]); g.lineWidth = 1.3; g.strokeStyle = "rgba(64,201,182,"+.28*F.predictive+")";
+    g.save(); g.setLineDash([3,7]); g.lineWidth = 1.3; g.strokeStyle = "rgba(132,160,214,"+.28*F.predictive+")";
     [[548,285,62,135],[395,330,38,82],[705,330,32,75]].forEach((e,i) => { g.beginPath(); g.ellipse(e[0]+Math.sin(t*.6+i*2)*5,e[1],e[2],e[3],0,0,7); g.stroke(); });
     g.restore();
   }
-  if(F.grief>.01) glow(290,340,190,"64,201,182",.12*F.grief*(.85+.15*Math.sin(t)));
-  if(F.stimulus>.01) for(let i=0;i<22;i++){ const u=(t*.07+i/22)%1; glow(295+u*130,330+Math.sin(u*7+i)*28*(1-u)+u*50,9,"64,201,182",.55*F.stimulus*Math.sin(u*Math.PI)); }
-  if(F.gaze>.01){ const b = F.gaze*.6*(.7+.3*Math.sin(t*.9)); glow(534,194,12,"64,201,182",b); glow(562,194,12,"64,201,182",b); }
-  if(F.temporal>.01) for(let i=0;i<6;i++){ const q=t*.8+i; glow(430+Math.cos(q)*(i%2?78:-78),355+Math.sin(q*1.3)*30,16,"64,201,182",.45*F.temporal); }
+  if(F.grief>.01) glow(290,340,190,"132,160,214",.12*F.grief*(.85+.15*Math.sin(t)));
+  if(F.stimulus>.01) for(let i=0;i<22;i++){ const u=(t*.07+i/22)%1; glow(295+u*130,330+Math.sin(u*7+i)*28*(1-u)+u*50,9,"132,160,214",.55*F.stimulus*Math.sin(u*Math.PI)); }
+  if(F.gaze>.01){ const b = F.gaze*.6*(.7+.3*Math.sin(t*.9)); glow(534,194,12,"132,160,214",b); glow(562,194,12,"132,160,214",b); }
+  if(F.temporal>.01) for(let i=0;i<6;i++){ const q=t*.8+i; glow(430+Math.cos(q)*(i%2?78:-78),355+Math.sin(q*1.3)*30,16,"132,160,214",.45*F.temporal); }
   if(F.friend>.01){
-    g.save(); g.setLineDash([4,6]); g.lineWidth = 1.8; g.strokeStyle = "rgba(240,170,70,"+.55*F.friend+")";
+    g.save(); g.setLineDash([4,6]); g.lineWidth = 1.8; g.strokeStyle = "rgba(255,122,69,"+.55*F.friend+")";
     g.beginPath(); g.arc(655,385,25,0,7); g.stroke(); g.beginPath(); g.ellipse(655,465,42,55,0,Math.PI,0); g.stroke(); g.restore();
   }
-  if(F.negativity>.01) glow(720,210,300,"225,90,90",.17*F.negativity*(.7+.3*Math.sin(t*.8)));
+  if(F.negativity>.01) glow(720,210,300,"214,160,60",.17*F.negativity*(.7+.3*Math.sin(t*.8)));
   if(shown.p > CONFIG.threshold*.55) presence(t,Math.min(1,(shown.p-CONFIG.threshold*.55)/.42));
   if(F.relational>.01){
-    g.save(); g.setLineDash([4,7]); g.lineWidth = 2; g.strokeStyle = "rgba(240,170,70,"+F.relational*(.28+.18*Math.sin(t*.7))+")";
+    g.save(); g.setLineDash([4,7]); g.lineWidth = 2; g.strokeStyle = "rgba(255,122,69,"+F.relational*(.28+.18*Math.sin(t*.7))+")";
     g.beginPath(); g.ellipse(300,365,50,62,0,0,7); g.stroke();
     g.beginPath(); g.ellipse(300,590,128,150,0,Math.PI,0); g.stroke(); g.restore();
   }
   if(F.twofail>.01){
     const a = F.twofail;
-    glow(130,300,110,"240,170,70",.20*a*Math.max(0,Math.sin(t*1.7))); glow(705,290,110,"240,170,70",.20*a*Math.max(0,Math.sin(t*1.3+2)));
-    label("signal: firing on its own",210,58+F.limits*28,"240,170,70",.9*a); label("reality check: failing",575,58+F.limits*28,"225,90,90",.9*a);
+    glow(130,300,110,"255,122,69",.20*a*Math.max(0,Math.sin(t*1.7))); glow(705,290,110,"255,122,69",.20*a*Math.max(0,Math.sin(t*1.3+2)));
+    label("signal: firing on its own",210,58+F.limits*28,"255,122,69",.9*a); label("reality check: failing",575,58+F.limits*28,"170,160,150",.9*a);
   }
   you(t);
-  if(F.neural>.01) for(let i=0;i<10;i++) glow(430+Math.cos(i*2.4)*44,355+Math.sin(i*1.7)*48,9,"240,170,70",.6*F.neural*(.5+.5*Math.sin(t*1.3+i*1.9)));
-  if(F.dmn>.01) for(let i=0;i<5;i++){ const q = t*.5+i*1.256; glow(430+Math.cos(q)*98,330+Math.sin(q)*30,12,"160,125,255",.65*F.dmn); }
+  if(F.neural>.01) for(let i=0;i<10;i++) glow(430+Math.cos(i*2.4)*44,355+Math.sin(i*1.7)*48,9,"255,122,69",.6*F.neural*(.5+.5*Math.sin(t*1.3+i*1.9)));
+  if(F.dmn>.01) for(let i=0;i<5;i++){ const q = t*.5+i*1.256; glow(430+Math.cos(q)*98,330+Math.sin(q)*30,12,"190,120,185",.65*F.dmn); }
   if(F.cardiac>.01){
-    g.strokeStyle = "rgba(240,170,70,"+.85*F.cardiac+")"; g.lineWidth = 2; g.beginPath();
+    g.strokeStyle = "rgba(255,122,69,"+.85*F.cardiac+")"; g.lineWidth = 2; g.beginPath();
     for(let x=0;x<=190;x+=2){ const u=((x+t*55)%95)/95, y = u<.08?-u*280: u<.16?(u-.12)*520:0; x?g.lineTo(335+x,530+y):g.moveTo(335+x,530+y); }
     g.stroke();
   }
@@ -490,6 +497,131 @@ function room(t){
     g.fillStyle = v; g.fillRect(0,0,800,600);
   }
 }
+
+/* ---- a realistic brain as white line-art on black: lateral view, front at left. Built once. ---- */
+function buildBrain(){
+  const P=new Path2D();
+  P.moveTo(50,245);P.bezierCurveTo(45,180,85,130,150,112);P.bezierCurveTo(200,98,260,98,320,106);
+  P.bezierCurveTo(385,114,435,190,435,262);P.bezierCurveTo(435,300,415,322,385,332);
+  P.bezierCurveTo(350,352,300,358,255,355);P.bezierCurveTo(215,358,175,352,158,334);
+  P.bezierCurveTo(146,314,128,296,112,288);P.bezierCurveTo(78,282,52,268,50,245);P.closePath();
+  const hit=document.createElement('canvas').getContext('2d');
+  /* scalloped rim: the edge of a real brain is bumpy */
+  const pts0=[];
+  for(let d=0;d<360;d+=4){
+    const a=d*Math.PI/180,dx=Math.cos(a),dy=Math.sin(a);let r=0;
+    while(r<320&&hit.isPointInPath(P,240+dx*r,228+dy*r))r+=1;
+    const off=Math.sin(a*29)*2.6+Math.sin(a*13+1)*2.4+Math.sin(a*47+2)*1.4-1.6;
+    pts0.push([240+dx*(r+off),228+dy*(r+off)]);
+  }
+  const Pn=new Path2D(),L0=pts0.length;
+  Pn.moveTo((pts0[L0-1][0]+pts0[0][0])/2,(pts0[L0-1][1]+pts0[0][1])/2);
+  for(let i=0;i<L0;i++){const q=pts0[(i+1)%L0];Pn.quadraticCurveTo(pts0[i][0],pts0[i][1],(pts0[i][0]+q[0])/2,(pts0[i][1]+q[1])/2);}
+  Pn.closePath();
+
+  let rs=777;const rnd=()=>{rs|=0;rs=rs+0x6D2B79F5|0;let t=Math.imul(rs^rs>>>15,1|rs);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const S=1.5,W=480*S,H=460*S,INK='237,227,209',BLACK='#0B0909';
+  const c=document.createElement('canvas');c.width=W;c.height=H;
+  const x=c.getContext('2d');x.scale(S,S);x.lineCap='round';x.lineJoin='round';
+  const line=(ctx,pts,w)=>{
+    ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);
+    for(let i=1;i<pts.length-1;i++)ctx.quadraticCurveTo(pts[i][0],pts[i][1],(pts[i][0]+pts[i+1][0])/2,(pts[i][1]+pts[i+1][1])/2);
+    const l=pts[pts.length-1];ctx.lineTo(l[0],l[1]);ctx.stroke();
+  };
+  const smooth=(a,b,v)=>{const t=Math.max(0,Math.min(1,(v-a)/(b-a)));return t*t*(3-2*t);};
+  const bez=(p0,p1,p2,p3,n)=>{const o=[];for(let i=0;i<=n;i++){const u=i/n,v=1-u;o.push([v*v*v*p0[0]+3*v*v*u*p1[0]+3*v*u*u*p2[0]+u*u*u*p3[0],v*v*v*p0[1]+3*v*v*u*p1[1]+3*v*u*u*p2[1]+u*u*u*p3[1]]);}return o;};
+
+  /* ---- brainstem: pons bulge in front, medulla narrowing below ---- */
+  const BS=new Path2D();
+  BS.moveTo(272,338);BS.bezierCurveTo(256,356,256,392,274,404);BS.bezierCurveTo(279,422,280,440,283,454);
+  BS.lineTo(303,454);BS.bezierCurveTo(303,432,307,398,320,344);BS.closePath();
+  x.fillStyle=BLACK;x.fill(BS);
+  x.save();x.clip(BS);x.strokeStyle='rgba('+INK+',.14)';x.lineWidth=.8;
+  for(let i=0;i<6;i++){const y=356+i*8;x.beginPath();x.moveTo(250,y);x.quadraticCurveTo(285,y+5,322,y-2);x.stroke();}
+  x.strokeStyle='rgba('+INK+',.3)';x.beginPath();x.moveTo(275,406);x.quadraticCurveTo(292,412,312,404);x.stroke();
+  x.restore();
+  x.strokeStyle='rgba('+INK+',.62)';x.lineWidth=1.3;x.stroke(BS);
+
+  /* ---- cerebellum: real lateral shape, tightly packed folia running round its rim ---- */
+  const top=bez([318,340],[350,326],[400,318],[436,322],24);
+  const back=bez([436,322],[456,336],[456,372],[430,390],18);
+  const bot=bez([430,390],[400,410],[350,408],[322,392],24);
+  const front=bez([322,392],[308,382],[306,356],[318,340],14);
+  const rimPts=top.concat(back.slice(1),bot.slice(1),front.slice(1));
+  const CB=new Path2D();CB.moveTo(rimPts[0][0],rimPts[0][1]);rimPts.forEach(p=>CB.lineTo(p[0],p[1]));CB.closePath();
+  x.fillStyle=BLACK;x.fill(CB);
+  x.save();x.clip(CB);
+  /* folia: fine folds running parallel to the back and lower edge, packed tightly */
+  const outer=top.slice(Math.floor(top.length*.25)).concat(back.slice(1),bot.slice(1)),On=outer.length,C0=[378,364];
+  const nrm=outer.map((p,j)=>{
+    const a=outer[Math.max(0,j-1)],b2=outer[Math.min(On-1,j+1)];let nx=-(b2[1]-a[1]),ny=b2[0]-a[0];const l=Math.hypot(nx,ny)||1;nx/=l;ny/=l;
+    if(nx*(C0[0]-p[0])+ny*(C0[1]-p[1])<0){nx=-nx;ny=-ny;}return [nx,ny];
+  });
+  for(let k=1;k<=15;k++){
+    const d=k*2.9;
+    const pts=outer.map((p,j)=>{const w=Math.sin(j*.7+k*1.9)*.7;return [p[0]+nrm[j][0]*(d+w),p[1]+nrm[j][1]*(d+w)];});
+    x.strokeStyle='rgba('+INK+','+(k===6?.58:k===11?.44:.28)+')';
+    line(x,pts,k===6?1.3:k===11?1.05:.75);
+  }
+  /* the middle, where the folds fan in toward the stalk */
+  for(let k=0;k<5;k++){const y=356+k*5;x.strokeStyle='rgba('+INK+',.22)';x.lineWidth=.7;x.beginPath();x.moveTo(326,y);x.quadraticCurveTo(372,y-6+k*2,408,y+2);x.stroke();}
+  x.restore();
+  x.strokeStyle='rgba('+INK+',.65)';x.lineWidth=1.3;x.stroke(CB);
+
+  /* ---- cerebrum: black, with its folds traced in white ---- */
+  const N=W*H;
+  function boxPass(src,dst,w,h,r,horiz){
+    const n=horiz?w:h,m=horiz?h:w,st=horiz?1:w,ls=horiz?w:1,inv=1/(2*r+1);
+    for(let l=0;l<m;l++){
+      const o=l*ls;let s=0;
+      for(let i=-r;i<=r;i++)s+=src[o+Math.min(n-1,Math.max(0,i))*st];
+      for(let i=0;i<n;i++){dst[o+i*st]=s*inv;s+=src[o+Math.min(n-1,i+r+1)*st]-src[o+Math.max(0,i-r)*st];}
+    }
+  }
+  function blur(src,r){
+    const a=Float32Array.from(src),b=new Float32Array(N);
+    for(let p=0;p<3;p++){boxPass(a,b,W,H,r,true);boxPass(b,a,W,H,r,false);}
+    return a;
+  }
+  const mc=document.createElement('canvas');mc.width=W;mc.height=H;const mx=mc.getContext('2d');
+  mx.scale(S,S);mx.fillStyle='#fff';mx.fill(Pn);
+  const md=mx.getImageData(0,0,W,H).data,mask=new Float32Array(N);
+  for(let i=0;i<N;i++)mask[i]=md[i*4+3]/255;
+  /* the big landmark grooves */
+  const fc=document.createElement('canvas');fc.width=W;fc.height=H;const fx=fc.getContext('2d');
+  fx.scale(S,S);fx.lineCap='round';fx.lineJoin='round';fx.strokeStyle='#fff';
+  const wavy=(f,s)=>{const o=[];for(let i=0;i<f.length-1;i++){for(let k=0;k<5;k++){const u=k/5,xx=f[i][0]+(f[i+1][0]-f[i][0])*u,yy=f[i][1]+(f[i+1][1]-f[i][1])*u,w=Math.sin((i*5+k)*1.3+s)*3.4;o.push([xx+w*.7,yy+w]);}}o.push(f[f.length-1]);return o;};
+  [[[160,316],[205,292],[255,272],[305,252],[345,226],[362,198]],
+   [[262,104],[250,150],[238,195],[222,240],[212,268]],
+   [[226,104],[213,150],[199,195],[185,240],[176,262]],
+   [[297,108],[289,150],[275,195],[259,238],[249,262]],
+   [[392,128],[380,170],[372,205],[368,240]],
+   [[185,330],[235,312],[290,296],[345,283],[385,268]],
+   [[228,346],[290,338],[340,326]]
+  ].forEach((f,i)=>line(fx,wavy(f,i*2.1),i===0?2.6:i===1?2.1:1.6));
+  const fd=fx.getImageData(0,0,W,H).data;
+  /* band-pass noise: its zero-lines form a labyrinth spaced like real sulci */
+  const nz=new Float32Array(N);for(let i=0;i<N;i++)nz[i]=rnd()*2-1;
+  const b1=blur(nz,6),b2=blur(nz,13),h=new Float32Array(N);
+  let sum=0,cnt=0;for(let i=0;i<N;i++){h[i]=b1[i]-b2[i];if(mask[i]>.5){sum+=h[i]*h[i];cnt++;}}
+  const sd=Math.sqrt(sum/cnt)||1;
+  const rim=blur(mask,12);
+  const img=x.createImageData(W,H),o=img.data;
+  for(let i=0;i<N;i++){
+    const a=mask[i];if(a<.01)continue;
+    const v=Math.abs(h[i]/sd);
+    const sul=1-smooth(.08,.24,v);                 /* thin line along each groove */
+    const fis=fd[i*4+3]/255;                        /* landmark grooves, a little brighter */
+    const edge=.55+.45*smooth(.45,.9,rim[i]);
+    const k=Math.min(1,Math.max(sul*.42*edge,fis*.72));
+    o[i*4]=11+(237-11)*k;o[i*4+1]=9+(227-9)*k;o[i*4+2]=9+(209-9)*k;o[i*4+3]=a*255;
+  }
+  const cc=document.createElement('canvas');cc.width=W;cc.height=H;cc.getContext('2d').putImageData(img,0,0);
+  x.drawImage(cc,0,0,480,460);
+  x.strokeStyle='rgba('+INK+',.72)';x.lineWidth=1.5;x.stroke(Pn);
+  return {img:c,path:Pn};
+}
+let BRAIN=null; /* built the first time the Brain view is opened */
 
 // 18 neurons in the shape of a head and shoulders
 const N = [[0,-205],[-48,-180],[48,-180],[-62,-128],[62,-128],[-42,-78],[42,-78],[0,-58],[0,-135],
@@ -510,45 +642,33 @@ function network(cx,cy,s,rgb,a,t,dashed,upto){
 }
 function brain(t){
   const F = {}; M.forEach(m => F[m.id] = fade[m.id]*tf(m));
-  g.fillStyle = "#050508"; g.fillRect(0,0,800,600);
-  // the whole brain, side view
-  g.save();
-  g.beginPath();
-  g.moveTo(70,330); g.bezierCurveTo(30,210,120,105,235,112); g.bezierCurveTo(350,105,425,190,405,295);
-  g.bezierCurveTo(400,345,360,372,305,370); g.bezierCurveTo(255,405,175,400,150,365); g.bezierCurveTo(110,375,80,360,70,330);
-  g.closePath();
-  g.fillStyle = lin(60,110,400,390,["#241d27","#100d13"]); g.fill();
-  g.strokeStyle = "rgba(200,185,205,.4)"; g.lineWidth = 1.6; g.stroke();
-  g.clip();
-  g.strokeStyle = "rgba(200,185,205,.13)"; g.lineWidth = 2;
-  for(let i=0;i<9;i++){ g.beginPath(); for(let x=40;x<=420;x+=8){ const y = 130+i*31+Math.sin(x*.038+i*1.7)*15; x>40?g.lineTo(x,y):g.moveTo(x,y); } g.stroke(); }
-  g.restore();
-  g.strokeStyle = "rgba(200,185,205,.3)"; g.lineWidth = 1.4;
-  g.beginPath(); g.ellipse(345,392,58,34,-.15,0,7); g.stroke();
-  g.beginPath(); g.moveTo(262,388); g.quadraticCurveTo(272,440,258,478); g.moveTo(298,392); g.quadraticCurveTo(302,440,288,480); g.stroke();
+  g.fillStyle = "#0E0B0A"; g.fillRect(0,0,800,600);
+  // the whole brain, side view (realistic shape, painted once)
+  if(!BRAIN) BRAIN = buildBrain();
+  g.save(); g.translate(17,24); g.scale(.9,.9); g.drawImage(BRAIN.img,0,0,480,460); g.restore();
   // predictive processing: always running
   const pa = .55+.25*Math.sin(t*1.1);
-  glow(122,235,58,"64,201,182",.22*pa);
-  for(let i=0;i<4;i++){ const u=(t*.16+i/4)%1; glow(105+u*255,235-Math.sin(u*Math.PI)*70,9,"64,201,182",.75*Math.sin(u*Math.PI)); }
-  label("prediction, running 24/7",215,86,"64,201,182",.9);
+  glow(112,218,58,"132,160,214",.22*pa);
+  for(let i=0;i<4;i++){ const u=(t*.16+i/4)%1; glow(112+u*285,218-Math.sin(u*Math.PI)*60,9,"132,160,214",.75*Math.sin(u*Math.PI)); }
+  label("prediction, running 24/7",215,86,"132,160,214",.9);
   // DMN
-  const D = [[135,285],[320,215],[325,305]], da = .14 + .8*F.dmn;
-  g.strokeStyle = "rgba(160,125,255,"+da*.6+")"; g.lineWidth = 1.5;
+  const D = [[125,192],[332,178],[262,312]], da = .14 + .8*F.dmn;
+  g.strokeStyle = "rgba(190,120,185,"+da*.6+")"; g.lineWidth = 1.5;
   g.beginPath(); D.forEach((p,i) => i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])); g.closePath(); g.stroke();
-  D.forEach((p,i) => { glow(p[0],p[1],38,"160,125,255",da*(.5+.2*Math.sin(t*1.3+i*2))); glow(p[0],p[1],8,"160,125,255",da); });
-  if(F.dmn>.01) for(let i=0;i<3;i++){ const u=(t*.3+i/3)%1, A=D[i], B=D[(i+1)%3]; glow(A[0]+(B[0]-A[0])*u,A[1]+(B[1]-A[1])*u,15,"190,165,255",.9*F.dmn); }
-  label(F.dmn>.01 ? "Default Mode Network: replaying" : "Default Mode Network",228,512,"160,125,255",.35+.6*F.dmn);
+  D.forEach((p,i) => { glow(p[0],p[1],38,"190,120,185",da*(.5+.2*Math.sin(t*1.3+i*2))); glow(p[0],p[1],8,"190,120,185",da); });
+  if(F.dmn>.01) for(let i=0;i<3;i++){ const u=(t*.3+i/3)%1, A=D[i], B=D[(i+1)%3]; glow(A[0]+(B[0]-A[0])*u,A[1]+(B[1]-A[1])*u,15,"222,168,216",.9*F.dmn); }
+  label(F.dmn>.01 ? "Default Mode Network: replaying" : "Default Mode Network",228,512,"190,120,185",.35+.6*F.dmn);
   // zoom into one section of neurons
   const cx = 612, cy = 295, R = 176;
-  g.strokeStyle = "rgba(200,200,215,.35)"; g.lineWidth = 1;
+  g.strokeStyle = "rgba(237,227,209,.3)"; g.lineWidth = 1;
   g.beginPath(); g.arc(262,262,30,0,7); g.moveTo(268,233); g.lineTo(540,134); g.moveTo(276,289); g.lineTo(540,456); g.stroke();
   g.save();
-  g.beginPath(); g.arc(cx,cy,R,0,7); g.fillStyle = "#08080d"; g.fill(); g.clip();
+  g.beginPath(); g.arc(cx,cy,R,0,7); g.fillStyle = "#120d0c"; g.fill(); g.clip();
   g.lineWidth = 1;
   for(let i=0;i<34;i++){
     const x = cx+Math.cos(i*2.4)*R*Math.sqrt(i/34), y = cy+Math.sin(i*2.4)*R*Math.sqrt(i/34);
-    g.strokeStyle = "rgba(140,140,165,.13)"; g.beginPath(); g.moveTo(x,y); g.quadraticCurveTo(cx,y,cx+Math.cos(i*3.1)*R*.75,cy+Math.sin(i*3.1)*R*.75); g.stroke();
-    glow(x,y,10,"140,140,165",.18+.12*Math.sin(t+i));
+    g.strokeStyle = "rgba(170,150,135,.13)"; g.beginPath(); g.moveTo(x,y); g.quadraticCurveTo(cx,y,cx+Math.cos(i*3.1)*R*.75,cy+Math.sin(i*3.1)*R*.75); g.stroke();
+    glow(x,y,10,"170,150,135",.18+.12*Math.sin(t+i));
   }
   const na = F.neural;
   if(na>.01){
@@ -556,22 +676,22 @@ function brain(t){
     g.lineWidth = 1.4;
     E.forEach((e,i) => {
       const A = N[e[0]], B = N[e[1]], u = (t*.22+i*.11)%1;
-      g.strokeStyle = "rgba(64,201,182,"+na*(.35+.25*Math.sin(t*1.4+i*1.7))+")";
+      g.strokeStyle = "rgba(132,160,214,"+na*(.35+.25*Math.sin(t*1.4+i*1.7))+")";
       g.beginPath(); g.moveTo(cx+A[0]*s,ny+A[1]*s); g.lineTo(cx+B[0]*s,ny+B[1]*s); g.stroke();
-      if(i%2) glow(cx+(A[0]+(B[0]-A[0])*u)*s,ny+(A[1]+(B[1]-A[1])*u)*s,8,"150,240,228",na*.8);
+      if(i%2) glow(cx+(A[0]+(B[0]-A[0])*u)*s,ny+(A[1]+(B[1]-A[1])*u)*s,8,"190,205,240",na*.8);
     });
-    N.forEach((n,i) => { glow(cx+n[0]*s,ny+n[1]*s,17,"64,201,182",na*(.5+.3*Math.sin(t*1.2+i*2.1))); glow(cx+n[0]*s,ny+n[1]*s,5,"64,201,182",na); });
+    N.forEach((n,i) => { glow(cx+n[0]*s,ny+n[1]*s,17,"132,160,214",na*(.5+.3*Math.sin(t*1.2+i*2.1))); glow(cx+n[0]*s,ny+n[1]*s,5,"132,160,214",na); });
   }
   // prediction fills the image in as the presence gets stronger
   const fill = Math.min(1,shown.p*2);
-  N.forEach((n,i) => { if(i/18 < fill) glow(cx+n[0]*.62+9,cy+22+n[1]*.62-7,12,"240,170,70",.55+.2*Math.sin(t*1.5+i)); });
+  N.forEach((n,i) => { if(i/18 < fill) glow(cx+n[0]*.62+9,cy+22+n[1]*.62-7,12,"255,122,69",.55+.2*Math.sin(t*1.5+i)); });
   g.restore();
-  g.strokeStyle = "rgba(200,200,215,.45)"; g.lineWidth = 1.5; g.beginPath(); g.arc(cx,cy,R,0,7); g.stroke();
+  g.strokeStyle = "rgba(237,227,209,.4)"; g.lineWidth = 1.5; g.beginPath(); g.arc(cx,cy,R,0,7); g.stroke();
   if(na>.01){
     [["their voice",-112,-62],["their laugh",110,-78],["how they sat",-108,62],["their footsteps",104,72],["morning tea",0,158]].forEach((h,i) =>
-      label(h[0],cx+h[1],cy+h[2]+Math.sin(t*.8+i)*4,"190,240,233",na*(.65+.25*Math.sin(t*.9+i*1.6))));
+      label(h[0],cx+h[1],cy+h[2]+Math.sin(t*.8+i)*4,"237,227,209",na*(.65+.25*Math.sin(t*.9+i*1.6))));
   }
-  label(na>.01 ? "the image of them, built into neural paths" : "a section of neurons",cx,96,"200,200,215",.9);
+  label(na>.01 ? "the image of them, built into neural paths" : "a section of neurons",cx,96,"237,227,209",.9);
   label(na>.01 ? "and their habits" : "switch on neural persistence",cx,512,"150,150,150",.8);
   g.save(); g.setLineDash([8,8]); g.strokeStyle = "rgba(150,150,150,.4)";
   g.beginPath(); g.moveTo(40,547); g.lineTo(760,547); g.stroke(); g.restore();
@@ -584,7 +704,8 @@ function frame(ms){
   view === "room" ? room(t) : brain(t);
   if(!reduced) requestAnimationFrame(frame);
 }
-mq.addEventListener("change", e => { reduced = e.matches; requestAnimationFrame(frame); });
+const onReduce = e => { reduced = e.matches; requestAnimationFrame(frame); };
+if(mq.addEventListener) mq.addEventListener("change", onReduce); else if(mq.addListener) mq.addListener(onReduce);
 size();
 new ResizeObserver(size).observe(cv);
 update();
