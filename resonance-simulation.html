@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F1E9D8">
+<title>Why Do Rhythms Fall Into Step? A Resonance Simulation — Tirth Kapadia</title>
+<meta name="description" content="Watch scattered rhythms lock together, from atoms and photosynthesis to neurons and brain waves. An interactive simulation of Tirth Kapadia's essay Resonance, with the evidence for each level labelled.">
+<meta name="keywords" content="Tirth Kapadia, resonance, synchronization, Kuramoto model, brain waves, neural oscillations, quantum coherence in photosynthesis, consciousness, interactive simulation">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tirth-kapadia.github.io/resonance-simulation.html">
+<meta property="og:site_name" content="Tirth Kapadia">
+<meta property="og:title" content="Why Do Rhythms Fall Into Step? A Resonance Simulation">
+<meta property="og:description" content="Turn up the coupling, turn down the noise, and watch rhythms lock together from atoms to brain waves.">
+<meta property="og:image" content="https://tirth-kapadia.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why Do Rhythms Fall Into Step? A Resonance Simulation">
+<meta name="twitter:description" content="Turn up the coupling, turn down the noise, and watch rhythms lock together from atoms to brain waves.">
+<meta name="twitter:image" content="https://tirth-kapadia.github.io/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://tirth-kapadia.github.io/resonance-simulation.html",
+  "url": "https://tirth-kapadia.github.io/resonance-simulation.html",
+  "name": "Why Do Rhythms Fall Into Step? A Resonance Simulation",
+  "description": "An illustrative, interactive simulation of Tirth Kapadia's essay Resonance.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-21",
+  "isAccessibleForFree": true,
+  "isPartOf": { "@id": "https://tirth-kapadia.github.io/#website" },
+  "isBasedOn": "https://doi.org/10.5281/zenodo.20038959",
+  "author": { "@type": "Person", "@id": "https://tirth-kapadia.github.io/#person", "name": "Tirth Kapadia", "url": "https://tirth-kapadia.github.io/" }
+}
+</script>
+<meta name="author" content="Tirth Kapadia">
+<link rel="canonical" href="https://tirth-kapadia.github.io/resonance-simulation.html">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F1E9D8;--panel:#F8F2E4;--line:#D6C9AE;--text:#231F1B;--muted:#6B655C;--indigo:#2C3E5E;--vermilion:#C2432B;--ochre:#B58A2B;--olive:#4F6B4A}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--text);font:16px/1.65 'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 18px 60px}
+a{color:var(--indigo)}
+.back{display:inline-block;color:var(--muted);text-decoration:none;font-size:13px;padding:10px 0}
+h1{font:600 clamp(1.8rem,4.5vw,2.8rem)/1.15 'EB Garamond',serif;margin:10px 0}
+.intro{color:var(--muted);max-width:720px}
+.tag{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ochre);border:1px dashed var(--ochre);border-radius:99px;padding:3px 10px}
+.ack{margin:16px 0 24px;border-left:3px solid var(--vermilion);padding:12px 16px;font-size:13.5px;color:#3a342d;background:#EADFC6;border-radius:0 8px 8px 0;max-width:860px}
+.ack strong{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--vermilion);font-weight:500;margin-bottom:4px}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:20px;align-items:start}
+.stage{position:sticky;top:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.scene{border:1px solid #3a2f2a;border-radius:12px;overflow:hidden;background:#0E0B0A}
+canvas{display:block;width:100%;aspect-ratio:4/3}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.steps button{flex:1 1 auto;font:inherit;font-size:13px;color:var(--text);background:var(--bg);border:1px solid #CDBF9F;border-radius:8px;padding:7px 10px;cursor:pointer;min-height:38px}
+.steps button[aria-pressed=true]{background:var(--indigo);border-color:var(--indigo);color:#F8F2E4}
+.steps small{display:block;font-size:10.5px;opacity:.75}
+.cap{margin-top:12px}
+.chip{display:inline-block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;border-radius:99px;padding:2px 9px;border:1px solid}
+.chip.est{color:var(--indigo);border-color:var(--indigo)}
+.chip.deb{color:var(--olive);border-color:var(--olive)}
+.chip.spec{color:#8A6516;border-color:var(--ochre);border-style:dashed}
+.cap h3{font:600 1.3rem/1.3 'EB Garamond',serif;margin:8px 0 4px}
+.cap p{font-size:14.5px;color:#3a342d}
+h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:500;margin:0 0 8px}
+.read{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+.read strong{font:600 2rem 'EB Garamond',serif;color:var(--vermilion)}
+.verdict{font:600 1.15rem/1.35 'EB Garamond',serif;margin-bottom:14px;min-height:1.4em}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+button.pre{font:inherit;color:var(--text);background:var(--bg);border:1px solid #CDBF9F;border-radius:999px;cursor:pointer;min-height:36px;padding:5px 13px;font-size:13.5px}
+button.pre:hover,button.pre:focus-visible{border-color:var(--vermilion);outline:none}
+button.pre[aria-pressed=true]{background:var(--indigo);border-color:var(--indigo);color:#F8F2E4}
+.ctl{margin:0 0 14px}
+.ctl label{display:flex;align-items:center;gap:8px;font-size:14px;margin-bottom:2px}
+.ctl .val{margin-left:auto;color:var(--muted);font-size:12px}
+input[type=range]{width:100%;accent-color:var(--vermilion);height:30px}
+.i{width:24px;height:24px;border-radius:50%;border:1px solid var(--muted);background:none;color:var(--muted);font:italic 600 13px 'EB Garamond',serif;cursor:pointer;padding:0;flex:none}
+.i:hover,.i:focus-visible,.i.on{border-color:var(--vermilion);color:var(--vermilion);outline:none}
+#pop{position:absolute;z-index:20;max-width:310px;background:#FBF7EC;border:1px solid #CDBF9F;color:var(--text);font-size:13.5px;line-height:1.55;padding:11px 13px;border-radius:10px;box-shadow:0 10px 28px rgba(60,40,20,.22)}
+.tiers{margin-top:18px;font-size:13px;color:var(--muted)}
+.tiers div{margin-top:6px}
+footer{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.stage{position:static}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="/resonance.html">&larr; Back to the essay</a><br>
+  <span class="tag">A speculative essay · illustrated</span>
+  <h1>Why do rhythms fall into step?</h1>
+  <p class="intro">In my essay <em>Resonance</em>, I ask why minds made of atoms can describe the universe so well, and suggest that resonance, things at matching frequencies falling into step, runs through everything from atoms to brains. Turn up the coupling and watch scattered rhythms lock together. Turn the outside noise down, as the essay does with the lights off. Then follow the same rule up through the scales, and see where the evidence ends and the speculation begins.</p>
+  <div class="ack"><strong>Acknowledgement</strong>This is for illustrative purposes only. The synchrony shown is a simple, well known model, used here as an analogy at every level. The essay is speculative and untested, and each level is labelled with how strong the evidence for it is.</div>
+
+  <div class="grid">
+    <div class="stage">
+      <div class="scene"><canvas id="c" aria-label="Pulsing oscillators that fall into sync as coupling increases"></canvas></div>
+      <div class="steps" id="steps"></div>
+      <div class="card cap">
+        <span class="chip" id="chip"></span>
+        <h3 id="capT"></h3>
+        <p id="capP"></p>
+        <p id="capQ" style="font-family:'EB Garamond',serif;font-style:italic;font-size:1.1rem;margin-top:8px" hidden></p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>How in step are they?</h2>
+      <div class="read"><strong id="rV">0%</strong><span style="color:var(--muted);font-size:13px">in sync</span></div>
+      <p class="verdict" id="verdict"></p>
+      <h2>Try a scenario</h2>
+      <div class="presets" id="presets" style="margin-bottom:10px"></div>
+      <p id="preD" aria-live="polite" style="font-size:14px;color:#3a342d;background:#EFE5CF;border-radius:8px;padding:10px 12px;margin-bottom:16px"></p>
+
+      <div class="ctl"><label for="k"><span>Coupling</span><button class="i" type="button" data-tip="How strongly each one is pulled toward the group's average rhythm. Below a certain strength nothing happens; past it, the group suddenly locks. That sudden switch is a real, well studied effect.">i</button><span class="val" id="kV"></span></label>
+        <input id="k" type="range" min="0" max="100" value="20"></div>
+
+      <div class="ctl"><label for="w"><span>Differences in natural rhythm</span><button class="i" type="button" data-tip="How different each one's own speed is. The more they differ, the stronger the coupling has to be before they lock. My essay puts it this way: things that resonate at matching frequencies couple and synchronise.">i</button><span class="val" id="wV"></span></label>
+        <input id="w" type="range" min="0" max="100" value="60"></div>
+
+      <div class="ctl"><label for="nz"><span>Outside noise (light, sound, movement)</span><button class="i" type="button" data-tip="Noise jostles every rhythm at random, so stronger coupling is needed before they lock. That physics is well established. My essay&#39;s section The Dark Condition argues that removing competing input, with the lights off and no sound, lets the brain&#39;s own resonance come through more cleanly. Applying it that way is the essay&#39;s idea.">i</button><span class="val" id="nzV"></span></label>
+        <input id="nz" type="range" min="0" max="100" value="30"></div>
+
+      <div class="presets">
+        <button class="pre" type="button" id="scr">Scramble them</button>
+        <button class="pre" type="button" id="pz">Pause animation</button>
+      </div>
+
+      <div class="tiers">
+        <h2 style="margin-top:6px">How strong is the evidence?</h2>
+        <div><span class="chip est">Established</span> measured and widely accepted</div>
+        <div><span class="chip deb">Debated</span> observed, but what it means is argued over</div>
+        <div><span class="chip spec">Speculative</span> the essay's idea, not tested</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <a href="https://doi.org/10.5281/zenodo.20038959" target="_blank" rel="noopener">Read the essay</a>
+    <a href="/">tirth-kapadia.github.io</a>
+  </footer>
+</div>
+<div id="pop" role="tooltip" hidden></div>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+
+/* ---- a realistic brain as white line-art on black: lateral view, front at left. Built once. ---- */
+function buildBrain(){
+  const P=new Path2D();
+  P.moveTo(50,245);P.bezierCurveTo(45,180,85,130,150,112);P.bezierCurveTo(200,98,260,98,320,106);
+  P.bezierCurveTo(385,114,435,190,435,262);P.bezierCurveTo(435,300,415,322,385,332);
+  P.bezierCurveTo(350,352,300,358,255,355);P.bezierCurveTo(215,358,175,352,158,334);
+  P.bezierCurveTo(146,314,128,296,112,288);P.bezierCurveTo(78,282,52,268,50,245);P.closePath();
+  const hit=document.createElement('canvas').getContext('2d');
+  /* scalloped rim: the edge of a real brain is bumpy */
+  const pts0=[];
+  for(let d=0;d<360;d+=4){
+    const a=d*Math.PI/180,dx=Math.cos(a),dy=Math.sin(a);let r=0;
+    while(r<320&&hit.isPointInPath(P,240+dx*r,228+dy*r))r+=1;
+    const off=Math.sin(a*29)*2.6+Math.sin(a*13+1)*2.4+Math.sin(a*47+2)*1.4-1.6;
+    pts0.push([240+dx*(r+off),228+dy*(r+off)]);
+  }
+  const Pn=new Path2D(),L0=pts0.length;
+  Pn.moveTo((pts0[L0-1][0]+pts0[0][0])/2,(pts0[L0-1][1]+pts0[0][1])/2);
+  for(let i=0;i<L0;i++){const q=pts0[(i+1)%L0];Pn.quadraticCurveTo(pts0[i][0],pts0[i][1],(pts0[i][0]+q[0])/2,(pts0[i][1]+q[1])/2);}
+  Pn.closePath();
+
+  let rs=777;const rnd=()=>{rs|=0;rs=rs+0x6D2B79F5|0;let t=Math.imul(rs^rs>>>15,1|rs);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const S=1.5,W=480*S,H=460*S,INK='237,227,209',BLACK='#0B0909';
+  const c=document.createElement('canvas');c.width=W;c.height=H;
+  const x=c.getContext('2d');x.scale(S,S);x.lineCap='round';x.lineJoin='round';
+  const line=(ctx,pts,w)=>{
+    ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);
+    for(let i=1;i<pts.length-1;i++)ctx.quadraticCurveTo(pts[i][0],pts[i][1],(pts[i][0]+pts[i+1][0])/2,(pts[i][1]+pts[i+1][1])/2);
+    const l=pts[pts.length-1];ctx.lineTo(l[0],l[1]);ctx.stroke();
+  };
+  const smooth=(a,b,v)=>{const t=Math.max(0,Math.min(1,(v-a)/(b-a)));return t*t*(3-2*t);};
+  const bez=(p0,p1,p2,p3,n)=>{const o=[];for(let i=0;i<=n;i++){const u=i/n,v=1-u;o.push([v*v*v*p0[0]+3*v*v*u*p1[0]+3*v*u*u*p2[0]+u*u*u*p3[0],v*v*v*p0[1]+3*v*v*u*p1[1]+3*v*u*u*p2[1]+u*u*u*p3[1]]);}return o;};
+
+  /* ---- brainstem: pons bulge in front, medulla narrowing below ---- */
+  const BS=new Path2D();
+  BS.moveTo(272,338);BS.bezierCurveTo(256,356,256,392,274,404);BS.bezierCurveTo(279,422,280,440,283,454);
+  BS.lineTo(303,454);BS.bezierCurveTo(303,432,307,398,320,344);BS.closePath();
+  x.fillStyle=BLACK;x.fill(BS);
+  x.save();x.clip(BS);x.strokeStyle='rgba('+INK+',.14)';x.lineWidth=.8;
+  for(let i=0;i<6;i++){const y=356+i*8;x.beginPath();x.moveTo(250,y);x.quadraticCurveTo(285,y+5,322,y-2);x.stroke();}
+  x.strokeStyle='rgba('+INK+',.3)';x.beginPath();x.moveTo(275,406);x.quadraticCurveTo(292,412,312,404);x.stroke();
+  x.restore();
+  x.strokeStyle='rgba('+INK+',.62)';x.lineWidth=1.3;x.stroke(BS);
+
+  /* ---- cerebellum: real lateral shape, tightly packed folia running round its rim ---- */
+  const top=bez([318,340],[350,326],[400,318],[436,322],24);
+  const back=bez([436,322],[456,336],[456,372],[430,390],18);
+  const bot=bez([430,390],[400,410],[350,408],[322,392],24);
+  const front=bez([322,392],[308,382],[306,356],[318,340],14);
+  const rimPts=top.concat(back.slice(1),bot.slice(1),front.slice(1));
+  const CB=new Path2D();CB.moveTo(rimPts[0][0],rimPts[0][1]);rimPts.forEach(p=>CB.lineTo(p[0],p[1]));CB.closePath();
+  x.fillStyle=BLACK;x.fill(CB);
+  x.save();x.clip(CB);
+  /* folia: fine folds running parallel to the back and lower edge, packed tightly */
+  const outer=top.slice(Math.floor(top.length*.25)).concat(back.slice(1),bot.slice(1)),On=outer.length,C0=[378,364];
+  const nrm=outer.map((p,j)=>{
+    const a=outer[Math.max(0,j-1)],b2=outer[Math.min(On-1,j+1)];let nx=-(b2[1]-a[1]),ny=b2[0]-a[0];const l=Math.hypot(nx,ny)||1;nx/=l;ny/=l;
+    if(nx*(C0[0]-p[0])+ny*(C0[1]-p[1])<0){nx=-nx;ny=-ny;}return [nx,ny];
+  });
+  for(let k=1;k<=15;k++){
+    const d=k*2.9;
+    const pts=outer.map((p,j)=>{const w=Math.sin(j*.7+k*1.9)*.7;return [p[0]+nrm[j][0]*(d+w),p[1]+nrm[j][1]*(d+w)];});
+    x.strokeStyle='rgba('+INK+','+(k===6?.58:k===11?.44:.28)+')';
+    line(x,pts,k===6?1.3:k===11?1.05:.75);
+  }
+  /* the middle, where the folds fan in toward the stalk */
+  for(let k=0;k<5;k++){const y=356+k*5;x.strokeStyle='rgba('+INK+',.22)';x.lineWidth=.7;x.beginPath();x.moveTo(326,y);x.quadraticCurveTo(372,y-6+k*2,408,y+2);x.stroke();}
+  x.restore();
+  x.strokeStyle='rgba('+INK+',.65)';x.lineWidth=1.3;x.stroke(CB);
+
+  /* ---- cerebrum: black, with its folds traced in white ---- */
+  const N=W*H;
+  function boxPass(src,dst,w,h,r,horiz){
+    const n=horiz?w:h,m=horiz?h:w,st=horiz?1:w,ls=horiz?w:1,inv=1/(2*r+1);
+    for(let l=0;l<m;l++){
+      const o=l*ls;let s=0;
+      for(let i=-r;i<=r;i++)s+=src[o+Math.min(n-1,Math.max(0,i))*st];
+      for(let i=0;i<n;i++){dst[o+i*st]=s*inv;s+=src[o+Math.min(n-1,i+r+1)*st]-src[o+Math.max(0,i-r)*st];}
+    }
+  }
+  function blur(src,r){
+    const a=Float32Array.from(src),b=new Float32Array(N);
+    for(let p=0;p<3;p++){boxPass(a,b,W,H,r,true);boxPass(b,a,W,H,r,false);}
+    return a;
+  }
+  const mc=document.createElement('canvas');mc.width=W;mc.height=H;const mx=mc.getContext('2d');
+  mx.scale(S,S);mx.fillStyle='#fff';mx.fill(Pn);
+  const md=mx.getImageData(0,0,W,H).data,mask=new Float32Array(N);
+  for(let i=0;i<N;i++)mask[i]=md[i*4+3]/255;
+  /* the big landmark grooves */
+  const fc=document.createElement('canvas');fc.width=W;fc.height=H;const fx=fc.getContext('2d');
+  fx.scale(S,S);fx.lineCap='round';fx.lineJoin='round';fx.strokeStyle='#fff';
+  const wavy=(f,s)=>{const o=[];for(let i=0;i<f.length-1;i++){for(let k=0;k<5;k++){const u=k/5,xx=f[i][0]+(f[i+1][0]-f[i][0])*u,yy=f[i][1]+(f[i+1][1]-f[i][1])*u,w=Math.sin((i*5+k)*1.3+s)*3.4;o.push([xx+w*.7,yy+w]);}}o.push(f[f.length-1]);return o;};
+  [[[160,316],[205,292],[255,272],[305,252],[345,226],[362,198]],
+   [[262,104],[250,150],[238,195],[222,240],[212,268]],
+   [[226,104],[213,150],[199,195],[185,240],[176,262]],
+   [[297,108],[289,150],[275,195],[259,238],[249,262]],
+   [[392,128],[380,170],[372,205],[368,240]],
+   [[185,330],[235,312],[290,296],[345,283],[385,268]],
+   [[228,346],[290,338],[340,326]]
+  ].forEach((f,i)=>line(fx,wavy(f,i*2.1),i===0?2.6:i===1?2.1:1.6));
+  const fd=fx.getImageData(0,0,W,H).data;
+  /* band-pass noise: its zero-lines form a labyrinth spaced like real sulci */
+  const nz=new Float32Array(N);for(let i=0;i<N;i++)nz[i]=rnd()*2-1;
+  const b1=blur(nz,6),b2=blur(nz,13),h=new Float32Array(N);
+  let sum=0,cnt=0;for(let i=0;i<N;i++){h[i]=b1[i]-b2[i];if(mask[i]>.5){sum+=h[i]*h[i];cnt++;}}
+  const sd=Math.sqrt(sum/cnt)||1;
+  const rim=blur(mask,12);
+  const img=x.createImageData(W,H),o=img.data;
+  for(let i=0;i<N;i++){
+    const a=mask[i];if(a<.01)continue;
+    const v=Math.abs(h[i]/sd);
+    const sul=1-smooth(.08,.24,v);                 /* thin line along each groove */
+    const fis=fd[i*4+3]/255;                        /* landmark grooves, a little brighter */
+    const edge=.55+.45*smooth(.45,.9,rim[i]);
+    const k=Math.min(1,Math.max(sul*.42*edge,fis*.72));
+    o[i*4]=11+(237-11)*k;o[i*4+1]=9+(227-9)*k;o[i*4+2]=9+(209-9)*k;o[i*4+3]=a*255;
+  }
+  const cc=document.createElement('canvas');cc.width=W;cc.height=H;cc.getContext('2d').putImageData(img,0,0);
+  x.drawImage(cc,0,0,480,460);
+  x.strokeStyle='rgba('+INK+',.72)';x.lineWidth=1.5;x.stroke(Pn);
+  return {img:c,path:Pn};
+}
+
+const FIRE='255,122,69',BONE='237,227,209',PERS='143,163,255';
+const TIERS={est:'Established',deb:'Measured, role debated',spec:'Speculative: the essay\u2019s idea'};
+const LEVELS=[
+ {short:'Pulses',sub:'the basic effect',n:48,tier:'est',t:'Matching rhythms lock together',
+  p:'Each dot pulses at its own natural speed. Coupling lets each one nudge toward the group\u2019s average rhythm. Below a certain strength nothing happens; past it, they suddenly lock. This is well established (the Kuramoto model) and is seen in fireflies flashing together, pendulum clocks on a shared wall and heart pacemaker cells. My essay ends on this idea: things that resonate at matching frequencies couple, synchronise and produce something neither could produce alone.'},
+ {short:'Atoms',sub:'below the neuron',n:24,tier:'spec',t:'Below the neuron: atoms',
+  p:'At the smallest scale, particles are vibrations in quantum fields, and atoms take in and give out energy only at specific frequencies. That much is established physics. My essay goes further: \u201cThe neuron is not the unit. The atom is.\u201d It asks whether awareness lives down here, in atomic frequencies resonating, rather than in neurons alone. That part is speculative.'},
+ {short:'Molecules',sub:'photosynthesis',n:12,tier:'deb',t:'Light-harvesting molecules',
+  p:'Pigment molecules in plants absorb mainly blue light (about 400 to 500 nm) and red light (about 600 to 700 nm), the frequencies they resonate with. Green is mostly reflected, which is why leaves look green. In 2007, Engel and colleagues reported signs of quantum coherence in how these systems pass energy along. Later studies have debated whether that coherence is electronic or vibrational, and how much it matters. My essay takes it as a sign that resonance runs through all of life. The syncing shown here is an analogy, not quantum coherence itself.'},
+ {short:'Neurons',sub:'waves that jump',n:24,tier:'est',t:'A nerve signal is a wave',
+  p:'An action potential is an electrochemical wave moving along a cell\u2019s membrane, at up to roughly 70 metres per second in fast nerve fibres. Myelin makes it jump between small gaps called nodes of Ranvier, shown here as each signal hopping along its link. Connected neurons also pull each other into step and fire together. All of this is established neuroscience.'},
+ {short:'Brain waves',sub:'rhythms you can measure',n:32,tier:'est',t:'Brain waves',
+  p:'When large groups of neurons fire in step, their signals add up into rhythms big enough to measure through the skull with EEG, such as theta and gamma waves. Brain regions syncing their rhythms is thought to help them share information. Watch the combined signal at the bottom: scattered firing cancels out, while synchrony builds a large wave.'},
+ {short:'Awareness?',sub:'the essay\u2019s idea',n:32,tier:'spec',t:'Consciousness as resonance?',
+  p:'Atoms became brains, and brains now describe the atoms they came from: a closed loop with no view from outside. My essay\u2019s conclusion is that consciousness is not separate from this order of resonance; it is what the order does when it becomes complex enough to observe itself. This is a speculative idea, not a tested theory.',
+  q:'\u201cMaybe the universe is using us to decode itself.\u201d \u2014 T.K.'}
+];
+
+let rs=1;const rnd=()=>{rs|=0;rs=rs+0x6D2B79F5|0;let t=Math.imul(rs^rs>>>15,1|rs);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+const gauss=()=>{let u=0;while(!u)u=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(6.2832*rnd());};
+
+let BRAIN=null,lvl=0,N=48,th=[],g=[],pos=[],edges=[],K=.8,spread=.6,R=0,PSI=0,sig=[];
+const BT=[{x:120,y:0,s:.98},{x:30,y:95,s:.6}];
+let photons=[],pulses=[],prevW=[],D=.75,phT=0;
+function brainPts(n,t,minD){
+  if(!BRAIN)BRAIN=buildBrain();
+  const hit=document.createElement('canvas').getContext('2d'),o=[];
+  for(let k=0;o.length<n&&k<6000;k++){
+    const bx=60+rnd()*370,by=105+rnd()*240;
+    if(!hit.isPointInPath(BRAIN.path,bx,by))continue;
+    if(o.some(p=>Math.hypot(p.bx-bx,p.by-by)<minD))continue;
+    o.push({bx,by,x:t.x+bx*t.s,y:t.y+by*t.s});
+  }
+  return o;
+}
+function setup(){
+  rs=17+lvl*101;const L=LEVELS[lvl];N=L.n;th=[];g=[];edges=[];
+  for(let i=0;i<N;i++){th.push(rnd()*6.2832);g.push(gauss());}
+  pos=[];
+  if(lvl===0){for(let r=0;r<6;r++)for(let c=0;c<8;c++)pos.push({x:80+c*78+(rnd()-.5)*30,y:70+r*70+(rnd()-.5)*26});}
+  if(lvl===1){for(let r=0;r<4;r++)for(let c=0;c<6;c++)pos.push({x:95+c*112+(r%2)*40,y:95+r*100});}
+  if(lvl===2){for(let i=0;i<N;i++){const a=i/N*6.2832-1.5708;pos.push({x:380+Math.cos(a)*140,y:245+Math.sin(a)*140,a});}}
+  if(lvl===3){for(let r=0;r<4;r++)for(let c=0;c<6;c++)pos.push({x:90+c*105+(rnd()-.5)*40,y:80+r*105+(rnd()-.5)*36,d:[rnd()*6.28,rnd()*6.28,rnd()*6.28]});
+    pos.forEach((a,i)=>pos.forEach((b,j)=>{if(j>i&&Math.hypot(a.x-b.x,a.y-b.y)<150)edges.push([i,j]);}));}
+  if(lvl===4)pos=brainPts(N,BT[0],34);
+  if(lvl===5){pos=brainPts(16,BT[1],38);for(let i=0;i<16;i++)pos.push({x:450+rnd()*230,y:160+rnd()*270,star:1});}
+  while(pos.length<N)pos.push({x:-50,y:-50});
+  sig=[];photons=[];pulses=[];prevW=th.map(v=>v);
+  const b=$('steps').children;for(let i=0;i<b.length;i++)b[i].setAttribute('aria-pressed',i===lvl);
+  $('chip').className='chip '+L.tier;$('chip').textContent=TIERS[L.tier];$('capT').textContent=L.t;$('capP').textContent=L.p;$('capQ').textContent=L.q||'';$('capQ').hidden=!L.q;
+}
+function step(dt){
+  let sx=0,sy=0;for(let i=0;i<N;i++){sx+=Math.cos(th[i]);sy+=Math.sin(th[i]);}
+  R=Math.hypot(sx,sy)/N;PSI=Math.atan2(sy,sx);
+  const base=6.2832*.6;
+  const sq=Math.sqrt(dt);
+  for(let i=0;i<N;i++){
+    let u=0;while(!u)u=Math.random();const n=Math.sqrt(-2*Math.log(u))*Math.cos(6.2832*Math.random());
+    th[i]+=(base*(1+.35*spread*g[i])+K*R*Math.sin(PSI-th[i]))*dt+D*sq*n;
+    if(lvl===3&&Math.floor(th[i]/6.2832)!==Math.floor(prevW[i]/6.2832)){edges.forEach(([a,b])=>{if(a===i)pulses.push({a,b,u:0,c:0});else if(b===i)pulses.push({a:b,b:a,u:0,c:0});});}
+    prevW[i]=th[i];
+  }
+  if(lvl===3){for(let k=pulses.length-1;k>=0;k--){const p=pulses[k];p.c+=dt;if(p.c>.07){p.c=0;p.u+=.2;}if(p.u>1)pulses.splice(k,1);}if(pulses.length>300)pulses.splice(0,pulses.length-300);}
+  if(lvl===2){
+    phT+=dt;if(phT>.25){phT=0;const r=Math.random(),type=r<.34?0:r<.67?1:2,a=-2.6+Math.random()*1.0;photons.push({x:380+Math.cos(a)*420,y:245+Math.sin(a)*420,vx:-Math.cos(a)*170,vy:-Math.sin(a)*170,type,out:0});}
+    for(let k=photons.length-1;k>=0;k--){const f=photons[k];f.x+=f.vx*dt;f.y+=f.vy*dt;
+      const d=Math.hypot(f.x-380,f.y-245);
+      if(!f.out&&d<150){if(f.type===1){f.vx=-f.vx;f.vy=-f.vy;f.out=1;}else{let bi=0,bd=1e9;pos.forEach((p,i)=>{const e=Math.hypot(p.x-f.x,p.y-f.y);if(e<bd){bd=e;bi=i;}});pos[bi].hit=1;photons.splice(k,1);continue;}}
+      if(f.x<-40||f.x>840||f.y<-40||f.y>520)photons.splice(k,1);}
+    pos.forEach(p=>{if(p.hit)p.hit=Math.max(0,p.hit-dt*2);});
+  }
+}
+
+/* drawing, virtual 800 x 600 */
+const cv=$('c'),x=cv.getContext('2d');
+function resize(){const r=Math.min(devicePixelRatio||1,2),w=cv.clientWidth||400;cv.width=w*r;cv.height=w*.75*r;}
+addEventListener('resize',()=>{resize();if(paused)draw();});
+const glow=(px,py,r,rgb,a)=>{if(a<=.01)return;const q=x.createRadialGradient(px,py,0,px,py,r);q.addColorStop(0,'rgba('+rgb+','+Math.min(1,a)+')');q.addColorStop(1,'rgba('+rgb+',0)');x.fillStyle=q;x.beginPath();x.arc(px,py,r,0,7);x.fill();};
+const label=(t,px,py,a,al)=>{x.fillStyle='rgba('+BONE+','+a+')';x.font='13px "DM Sans",sans-serif';x.textAlign=al||'center';x.fillText(t,px,py);};
+const flash=i=>Math.pow(Math.max(0,Math.cos(th[i])),8);
+function hex(px,py,r,rot){x.beginPath();for(let k=0;k<6;k++){const a=rot+k*1.0472;k?x.lineTo(px+Math.cos(a)*r,py+Math.sin(a)*r):x.moveTo(px+Math.cos(a)*r,py+Math.sin(a)*r);}x.closePath();}
+function draw(){
+  x.setTransform(cv.width/800,0,0,cv.height/600,0,0);
+  x.fillStyle='#0E0B0A';x.fillRect(0,0,800,600);
+  if(lvl===0){
+    pos.forEach((p,i)=>{const f=flash(i);x.fillStyle='rgba('+BONE+',.22)';x.beginPath();x.arc(p.x,p.y,3,0,7);x.fill();glow(p.x,p.y,8+16*f,FIRE,f);});
+  }
+  if(lvl===1){
+    pos.forEach((p,i)=>{const f=flash(i),c=Math.cos(th[i]);
+      glow(p.x,p.y,5,BONE,.9);
+      x.strokeStyle='rgba('+BONE+','+(.25+.45*f)+')';x.lineWidth=1;
+      for(let k=0;k<3;k++){x.beginPath();x.ellipse(p.x,p.y,22+5*c,8+2*c,k*1.047+th[i]*.15,0,7);x.stroke();}
+      glow(p.x,p.y,14+22*f,FIRE,f*.85);});
+    label('atoms: energy at specific frequencies (illustration)',360,470,.5);
+  }
+  if(lvl===2){
+    x.save();x.setLineDash([3,6]);x.strokeStyle='rgba('+BONE+',.22)';x.beginPath();x.arc(380,245,140,0,7);x.stroke();x.restore();
+    const PC=['120,150,255','110,200,120','255,90,70'];
+    photons.forEach(f=>{glow(f.x,f.y,9,PC[f.type],f.out?.5:.95);x.fillStyle='rgba('+PC[f.type]+',1)';x.beginPath();x.arc(f.x,f.y,2.2,0,7);x.fill();});
+    label('blue and red are absorbed; green bounces off',30,470,.55,'left');
+    pos.forEach((p,i)=>{const f=Math.max(flash(i),p.hit||0);x.strokeStyle='rgba('+BONE+','+(.45+.4*f)+')';x.lineWidth=1.3;hex(p.x,p.y,14,p.a);x.stroke();glow(p.x,p.y,10+22*f,FIRE,f*.9);});
+    label('a ring of pigment molecules (illustration)',380,250,.55);
+  }
+  if(lvl===3){
+    edges.forEach(([a,b])=>{const A=pos[a],B=pos[b],f=Math.min(flash(a),flash(b));x.strokeStyle='rgba('+(f>.2?FIRE:BONE)+','+(.12+.5*f)+')';x.lineWidth=1+1.5*f;x.beginPath();x.moveTo(A.x,A.y);x.lineTo(B.x,B.y);x.stroke();
+      for(let k=1;k<5;k++){const px=A.x+(B.x-A.x)*k/5,py=A.y+(B.y-A.y)*k/5;x.fillStyle='rgba('+BONE+',.25)';x.beginPath();x.arc(px,py,1.6,0,7);x.fill();}});
+    pulses.forEach(p=>{const A=pos[p.a],B=pos[p.b];glow(A.x+(B.x-A.x)*p.u,A.y+(B.y-A.y)*p.u,7,PERS,.95);});
+    pos.forEach((p,i)=>{const f=flash(i);x.strokeStyle='rgba('+BONE+',.35)';x.lineWidth=1.1;p.d.forEach(a=>{x.beginPath();x.moveTo(p.x,p.y);x.quadraticCurveTo(p.x+Math.cos(a)*18,p.y+Math.sin(a)*18,p.x+Math.cos(a+.4)*28,p.y+Math.sin(a+.4)*28);x.stroke();});
+      x.fillStyle='rgba('+BONE+',.5)';x.beginPath();x.arc(p.x,p.y,5,0,7);x.fill();glow(p.x,p.y,9+18*f,FIRE,f);});
+  }
+  if(lvl===4||lvl===5){
+    const T=BT[lvl===4?0:1];x.save();x.translate(T.x,T.y);x.scale(T.s,T.s);x.drawImage(BRAIN.img,0,0,480,460);x.restore();
+    pos.forEach((p,i)=>{const f=flash(i);
+      if(p.star){x.fillStyle='rgba('+BONE+',.6)';x.beginPath();x.arc(p.x,p.y,1.8,0,7);x.fill();glow(p.x,p.y,6+14*f,PERS,f);}
+      else{x.fillStyle='rgba('+BONE+',.3)';x.beginPath();x.arc(p.x,p.y,2.4,0,7);x.fill();glow(p.x,p.y,7+15*f,FIRE,f);}});
+    if(lvl===5){
+      x.save();x.setLineDash([4,6]);x.strokeStyle='rgba('+BONE+',.4)';x.lineWidth=1.3;
+      x.beginPath();x.moveTo(200,150);x.quadraticCurveTo(360,40,520,140);x.stroke();
+      x.beginPath();x.moveTo(520,440);x.quadraticCurveTo(360,520,200,380);x.stroke();x.restore();
+      label('the brain describes the universe',360,90,.75);label('the universe made the brain',360,478,.75);
+      label('a brain',170,410,.6);label('the universe',565,445,.6);
+    }
+  }
+  /* phase ring: where each one is in its cycle, and the group arrow */
+  const cx=735,cy=70,rr=45;
+  x.strokeStyle='rgba('+BONE+',.3)';x.lineWidth=1;x.beginPath();x.arc(cx,cy,rr,0,7);x.stroke();
+  for(let i=0;i<N;i++){x.fillStyle='rgba('+FIRE+',.85)';x.beginPath();x.arc(cx+Math.cos(th[i])*rr,cy+Math.sin(th[i])*rr,2.2,0,7);x.fill();}
+  x.strokeStyle='rgba('+BONE+',.9)';x.lineWidth=2;x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+Math.cos(PSI)*rr*R,cy+Math.sin(PSI)*rr*R);x.stroke();
+  label('timing of each',cx,cy+rr+16,.55);
+  /* combined signal */
+  x.strokeStyle='rgba('+BONE+',.12)';x.beginPath();x.moveTo(20,485);x.lineTo(780,485);x.stroke();
+  label('combined signal: all of them added together',22,505,.55,'left');
+  const mid=548,amp=40;x.strokeStyle='rgba('+BONE+',.15)';x.beginPath();x.moveTo(20,mid);x.lineTo(780,mid);x.stroke();
+  if(sig.length>1){x.strokeStyle='rgba('+FIRE+',.9)';x.lineWidth=1.8;x.beginPath();sig.forEach((v,i)=>{const px=780-(sig.length-1-i)*2;i?x.lineTo(px,mid-v*amp):x.moveTo(px,mid-v*amp);});x.stroke();}
+  $('rV').textContent=Math.round(R*100)+'%';
+  $('verdict').textContent=R<.3?'Each one keeps its own rhythm.':R<.7?'Groups are starting to lock together.':'They move as one.';
+}
+
+/* controls */
+const words=v=>v<20?'Very low':v<40?'Low':v<60?'Medium':v<80?'High':'Very high';
+function sync(){K=4*$('k').value/100;spread=$('w').value/100;D=2*$('nz').value/100;$('nzV').textContent=words(+$('nz').value);$('kV').textContent=words(+$('k').value);$('wV').textContent=words(+$('w').value);}
+['k','w','nz'].forEach(id=>$(id).addEventListener('input',()=>{sync();if(paused)still();}));
+LEVELS.forEach((L,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML='';b.append(L.short);const s=document.createElement('small');s.textContent=L.sub;b.append(s);
+  b.onclick=()=>{lvl=i;setup();if(paused)still();};$('steps').appendChild(b);});
+const GEN='Coupling is how much each one feels the others. Think of a crowd clapping: when people can hear each other, they get pulled into one shared rhythm. Pick a scenario to see what changes.';
+$('preD').textContent=GEN;
+const clearPre=()=>{document.querySelectorAll('#presets .pre').forEach(z=>z.setAttribute('aria-pressed','false'));$('preD').textContent=GEN;};
+['k','w','nz'].forEach(id=>$(id).addEventListener('input',clearPre));
+[['No coupling',0,30,'Nothing links them. Each one keeps its own speed, like people clapping with headphones on. They never line up, and the combined signal stays flat.'],
+ ['Weak coupling',20,30,'Each one is gently pulled toward the others, but not enough to beat their differences. Small groups line up for a moment, then drift apart again.'],
+ ['Strong coupling',75,30,'The pull is strong enough to win. Within seconds they flash together, like an audience that falls into one rhythm of applause. The combined signal becomes one big wave.'],
+ ['Lights off (the dark condition)',50,0,'A medium pull, with nothing from outside knocking them off their timing. With the noise gone, they lock together. This is the essay\u2019s Dark Condition: remove competing input and the inner rhythm comes through.'],
+ ['Noisy room',50,90,'The same pull as Lights off, but lots of outside noise keeps jostling each one. They cannot hold together. Compare it with Lights off to see what noise alone does.']
+].forEach(([n,v,z,d])=>{const b=document.createElement('button');b.type='button';b.className='pre';b.textContent=n;b.setAttribute('aria-pressed','false');
+  b.onclick=()=>{$('k').value=v;$('nz').value=z;sync();clearPre();b.setAttribute('aria-pressed','true');$('preD').textContent=d;if(paused)still();};$('presets').appendChild(b);});
+$('scr').onclick=()=>{for(let i=0;i<N;i++)th[i]=Math.random()*6.2832;sig=[];if(paused)still();};
+
+/* popover: hover (mouse) or tap; closes on tap again, tap elsewhere, Esc, or moving away */
+const pop=$('pop');let tipBtn=null,tipPinned=false,tipTimer=0;
+function place(btn){pop.textContent=btn.dataset.tip;pop.hidden=false;const r=btn.getBoundingClientRect(),w=pop.offsetWidth;let left=r.left+scrollX-w/2+12;left=Math.max(8,Math.min(left,document.documentElement.clientWidth-w-8));pop.style.left=left+'px';pop.style.top=(r.bottom+scrollY+8)+'px';}
+function hide(){clearTimeout(tipTimer);pop.hidden=true;document.querySelectorAll('.i.on').forEach(b=>b.classList.remove('on'));tipBtn=null;tipPinned=false;}
+function show(b){clearTimeout(tipTimer);document.querySelectorAll('.i.on').forEach(z=>z.classList.remove('on'));tipBtn=b;b.classList.add('on');place(b);}
+function later(e){if(e.pointerType!=='mouse')return;clearTimeout(tipTimer);tipTimer=setTimeout(hide,220);}
+document.querySelectorAll('.i').forEach(b=>{
+  b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){if(tipBtn!==b)tipPinned=false;show(b);}});
+  b.addEventListener('pointerleave',later);
+  b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(tipBtn===b&&tipPinned){hide();return;}show(b);tipPinned=true;});
+});
+pop.addEventListener('pointerenter',()=>clearTimeout(tipTimer));pop.addEventListener('pointerleave',later);
+document.addEventListener('pointerdown',e=>{if(!pop.hidden&&!pop.contains(e.target)&&!e.target.closest('.i'))hide();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hide();});
+
+/* loop, pause, reduced motion */
+let paused=false,running=false,prev=0,acc=0;
+function tick(dt){step(dt);acc+=dt;if(acc>.03){acc=0;let s=0;for(let i=0;i<N;i++)s+=Math.cos(th[i]);sig.push(s/N);if(sig.length>380)sig.shift();}}
+function frame(ts){const t=ts/1000,dt=Math.max(0,Math.min(.05,t-prev))||.016;prev=t;tick(dt);draw();if(paused){running=false;return;}requestAnimationFrame(frame);}
+function still(){for(let k=0;k<900;k++)tick(.02);draw();}
+function start(){if(!running){running=true;prev=performance.now()/1000;requestAnimationFrame(frame);}}
+function setPaused(v){paused=v;$('pz').textContent=paused?'Play animation':'Pause animation';if(paused)still();else start();}
+$('pz').onclick=()=>setPaused(!paused);
+const mq=matchMedia('(prefers-reduced-motion: reduce)');const onMq=e=>setPaused(e.matches);
+if(mq.addEventListener)mq.addEventListener('change',onMq);else if(mq.addListener)mq.addListener(onMq);
+sync();setup();resize();setPaused(mq.matches);
+})();
+</script>
+</body>
+</html>
