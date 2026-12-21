@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F1E9D8">
+<title>Are Humans Driving Their Own Evolution? A Simulation — Tirth Kapadia</title>
+<meta name="description" content="Switch human choices on and off, from drinking milk to antibiotics and gene editing, and watch a population evolve. An interactive simulation of Tirth Kapadia's paper Anthropogenic Evolution.">
+<meta name="keywords" content="Tirth Kapadia, anthropogenic evolution, are humans still evolving, lactose tolerance evolution, antibiotic resistance, epigenetic inheritance, CRISPR, convergent evolution, divergent evolution, interactive simulation">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tirth-kapadia.github.io/anthropogenic-simulation.html">
+<meta property="og:site_name" content="Tirth Kapadia">
+<meta property="og:title" content="Are Humans Driving Their Own Evolution? A Simulation">
+<meta property="og:description" content="Switch human choices on and off and watch a population evolve: milk, antibiotics, famine, gene editing.">
+<meta property="og:image" content="https://tirth-kapadia.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Are Humans Driving Their Own Evolution? A Simulation">
+<meta name="twitter:description" content="Switch human choices on and off and watch a population evolve: milk, antibiotics, famine, gene editing.">
+<meta name="twitter:image" content="https://tirth-kapadia.github.io/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://tirth-kapadia.github.io/anthropogenic-simulation.html",
+  "url": "https://tirth-kapadia.github.io/anthropogenic-simulation.html",
+  "name": "Are Humans Driving Their Own Evolution? A Simulation",
+  "description": "An illustrative, interactive simulation of Tirth Kapadia's paper Anthropogenic Evolution.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-21",
+  "isAccessibleForFree": true,
+  "isPartOf": { "@id": "https://tirth-kapadia.github.io/#website" },
+  "isBasedOn": "https://doi.org/10.5281/zenodo.22172179",
+  "author": { "@type": "Person", "@id": "https://tirth-kapadia.github.io/#person", "name": "Tirth Kapadia", "url": "https://tirth-kapadia.github.io/" }
+}
+</script>
+<meta name="author" content="Tirth Kapadia">
+<link rel="canonical" href="https://tirth-kapadia.github.io/anthropogenic-simulation.html">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F1E9D8;--panel:#F8F2E4;--line:#D6C9AE;--text:#231F1B;--muted:#6B655C;--indigo:#2C3E5E;--vermilion:#C2432B;--ochre:#B58A2B;--olive:#4F6B4A}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--text);font:16px/1.65 'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 18px 60px}
+a{color:var(--indigo)}
+.back{display:inline-block;color:var(--muted);text-decoration:none;font-size:13px;padding:10px 0}
+h1{font:600 clamp(1.8rem,4.5vw,2.8rem)/1.15 'EB Garamond',serif;margin:10px 0}
+.intro{color:var(--muted);max-width:720px}
+.tag{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--vermilion);border:1px solid var(--vermilion);border-radius:99px;padding:3px 10px}
+.ack{margin:16px 0 24px;border-left:3px solid var(--vermilion);padding:12px 16px;font-size:13.5px;color:#3a342d;background:#EADFC6;border-radius:0 8px 8px 0;max-width:860px}
+.ack strong{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--vermilion);font-weight:500;margin-bottom:4px}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:20px;align-items:start}
+.stage{position:sticky;top:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.scene{border:1px solid #3a2f2a;border-radius:12px;overflow:hidden;background:#0E0B0A}
+canvas{display:block;width:100%;aspect-ratio:4/3}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.steps button{flex:1 1 auto;font:inherit;font-size:13px;color:var(--text);background:var(--bg);border:1px solid #CDBF9F;border-radius:8px;padding:7px 10px;cursor:pointer;min-height:38px}
+.steps button[aria-pressed=true]{background:var(--indigo);border-color:var(--indigo);color:#F8F2E4}
+.steps small{display:block;font-size:10.5px;opacity:.75}
+.cap{margin-top:12px}
+.chip{display:inline-block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;border-radius:99px;padding:2px 9px;border:1px solid}
+.chip.est{color:var(--indigo);border-color:var(--indigo)}
+.chip.deb{color:var(--olive);border-color:var(--olive)}
+.chip.spec{color:#8A6516;border-color:var(--ochre);border-style:dashed}
+.cap h3{font:600 1.3rem/1.3 'EB Garamond',serif;margin:8px 0 4px}
+.cap p{font-size:14.5px;color:#3a342d}
+.props{margin-top:10px;display:grid;gap:6px}
+.props div{font-size:13.5px;color:#3a342d;background:#EFE5CF;border-radius:8px;padding:8px 10px}
+.props b{color:var(--indigo)}
+h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:500;margin:0 0 8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.stats div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 9px}
+.stats small{display:block;color:var(--muted);font-size:11.5px;line-height:1.3}
+.stats strong{font:600 1.35rem 'EB Garamond',serif}
+#trV{color:var(--vermilion)}
+.choice{display:block;width:100%;font:inherit;font-size:15px;font-weight:500;text-align:left;cursor:pointer;border-radius:10px;padding:12px 14px;border:2px solid var(--vermilion);background:var(--bg);color:var(--text);margin-bottom:8px}
+.choice[aria-pressed=true]{background:var(--vermilion);color:#FBF7EC}
+.choice small{display:block;font-size:12px;font-weight:400;opacity:.85}
+.alt{display:block;width:100%;font:inherit;font-size:14px;cursor:pointer;border-radius:10px;padding:9px 14px;border:1px solid #CDBF9F;background:var(--bg);color:var(--text);margin-bottom:8px;text-align:left}
+.ctl{margin:12px 0 14px}
+.ctl label{display:flex;align-items:center;gap:8px;font-size:14px;margin-bottom:2px}
+.ctl .val{margin-left:auto;color:var(--muted);font-size:12px}
+input[type=range]{width:100%;accent-color:var(--vermilion);height:30px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button.pre{font:inherit;color:var(--text);background:var(--bg);border:1px solid #CDBF9F;border-radius:999px;cursor:pointer;min-height:36px;padding:5px 13px;font-size:13.5px}
+button.pre:hover,button.pre:focus-visible{border-color:var(--vermilion);outline:none}
+.how{font-size:14px;color:#3a342d;background:#EFE5CF;border-radius:8px;padding:10px 12px;margin:4px 0 14px}
+.tiers{margin-top:16px;font-size:13px;color:var(--muted)}
+.tiers div{margin-top:6px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.tgrid h3{font:600 1.25rem/1.3 'EB Garamond',serif;margin:8px 0 6px}
+.tgrid svg{display:block;width:100%;height:auto;margin:4px 0 8px}
+.tgrid p{font-size:14px;color:#3a342d}
+.quote{margin-top:24px;font:italic 500 1.25rem/1.45 'EB Garamond',serif;color:var(--indigo);max-width:760px}
+footer{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.stage{position:static}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="/anthropogenic-evolution.html">&larr; Back to the paper</a><br>
+  <span class="tag">A proposed framework · illustrated</span>
+  <h1>You are the selector</h1>
+  <p class="intro">In Darwin&rsquo;s picture, the environment decides which traits survive and no organism chooses it. In my paper <em>Anthropogenic Evolution</em>, I argue that humans are the exception: we build the environment that selects us. Pick a case, switch the human choice on and off, and watch a population change across generations.</p>
+  <div class="ack"><strong>Acknowledgement</strong>This is for illustrative purposes only. The populations are tiny and the strengths of selection are simplified, so the curves show the shape of each process, not real measurements. Each case is labelled with how strong its evidence is.</div>
+
+  <div class="grid">
+    <div class="stage">
+      <div class="scene"><canvas id="c" aria-label="A population changing over generations as a human choice is switched on and off"></canvas></div>
+      <div class="steps" id="steps"></div>
+      <div class="card cap">
+        <span class="chip" id="chip"></span>
+        <h3 id="capT"></h3>
+        <p id="capP"></p>
+        <div class="props">
+          <div><b>Intent.</b> <span id="pI"></span></div>
+          <div><b>Speed.</b> <span id="pS"></span></div>
+          <div><b>Reversibility.</b> <span id="pR"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="stats">
+        <div><small>Generation</small><strong id="gV">0</strong></div>
+        <div><small>Time passed</small><strong id="tV">0</strong></div>
+        <div><small id="trL">Have the trait</small><strong id="trV">0%</strong></div>
+      </div>
+      <h2>The human choice</h2>
+      <button class="choice" type="button" id="ch" aria-pressed="false"></button>
+      <button class="alt" type="button" id="once" hidden>Edit embryos once (one generation)</button>
+      <p class="how" id="how" aria-live="polite"></p>
+
+      <div class="ctl"><label for="sp"><span>Speed of time</span><span class="val" id="spV"></span></label>
+        <input id="sp" type="range" min="1" max="30" value="8"></div>
+      <div class="row">
+        <button class="pre" type="button" id="rs">Start over</button>
+        <button class="pre" type="button" id="pz">Pause</button>
+      </div>
+
+      <div class="tiers">
+        <h2 style="margin-top:6px">How strong is the evidence?</h2>
+        <div><span class="chip est">Established</span> measured and widely accepted</div>
+        <div><span class="chip deb">Debated</span> reported, but argued over</div>
+        <div><span class="chip spec">Hypothesis</span> the paper&rsquo;s prediction, not yet tested</div>
+      </div>
+    </div>
+  </div>
+
+  <section class="trees">
+    <h2 style="margin-top:34px">Before humans became the selector: three ways traits appear</h2>
+    <p class="intro" style="margin-bottom:14px">Classical evolution explains shared traits in two ways. My paper argues that the evidence for human cognition fits neither neatly, and proposes a third reading.</p>
+    <div class="tgrid">
+      <div class="card">
+        <span class="chip est">Established</span>
+        <h3>Divergent evolution</h3>
+        <svg viewBox="0 0 300 230" role="img" aria-label="One shared ancestor branching into an arm, a wing and a flipper">
+          <g fill="none" stroke="#2C3E5E" stroke-width="3" stroke-linecap="round">
+            <path d="M150 200V140"/><path d="M150 140C150 100 60 100 60 60"/><path d="M150 140V60"/><path d="M150 140C150 100 240 100 240 60"/>
+          </g>
+          <circle cx="150" cy="200" r="9" fill="#2C3E5E"/>
+          <g fill="#C2432B"><circle cx="60" cy="52" r="8"/><circle cx="150" cy="52" r="8"/><circle cx="240" cy="52" r="8"/></g>
+          <g font-family="DM Sans,sans-serif" font-size="13" fill="#231F1B" text-anchor="middle">
+            <text x="60" y="30">human arm</text><text x="150" y="30">bat wing</text><text x="240" y="30">whale flipper</text>
+            <text x="150" y="224" fill="#6B655C">one shared ancestor&rsquo;s forelimb</text>
+          </g>
+        </svg>
+        <p>One ancestral trait splits into different forms as lineages separate. The same bones became an arm, a wing and a flipper.</p>
+      </div>
+      <div class="card">
+        <span class="chip est">Established</span>
+        <h3>Convergent evolution</h3>
+        <svg viewBox="0 0 300 230" role="img" aria-label="Insects, birds and bats start far apart and separately evolve the same trait, wings">
+          <rect x="95" y="34" width="110" height="38" rx="10" fill="#C2432B" opacity=".1" stroke="#C2432B" stroke-dasharray="4 4"/>
+          <g fill="none" stroke="#2C3E5E" stroke-width="3" stroke-linecap="round">
+            <path d="M40 200C40 140 120 120 125 60"/><path d="M150 200V60"/><path d="M260 200C260 140 180 120 175 60"/>
+          </g>
+          <g fill="#2C3E5E"><circle cx="40" cy="200" r="8"/><circle cx="150" cy="200" r="8"/><circle cx="260" cy="200" r="8"/></g>
+          <g fill="#C2432B"><circle cx="125" cy="54" r="7"/><circle cx="150" cy="54" r="7"/><circle cx="175" cy="54" r="7"/></g>
+          <g font-family="DM Sans,sans-serif" font-size="13" text-anchor="middle">
+            <text x="150" y="24" fill="#C2432B">the same trait: wings</text>
+            <text x="40" y="224" fill="#6B655C">insects</text><text x="150" y="224" fill="#6B655C">birds</text><text x="260" y="224" fill="#6B655C">bats</text>
+          </g>
+        </svg>
+        <p>The mirror of divergent: unrelated lineages, starting far apart, arrive at the same solution on their own. Insects, birds and bats each evolved wings separately, and they stay separate animals; only the trait converges.</p>
+      </div>
+      <div class="card">
+        <span class="chip spec">Hypothesis</span>
+        <h3>The parallel problem</h3>
+        <svg viewBox="0 0 300 230" role="img" aria-label="Several hominin lineages crossing a threshold of neural complexity and showing similar traits at a similar time">
+          <rect x="20" y="88" width="270" height="26" fill="#C2432B" opacity=".1"/>
+          <path d="M20 101H290" stroke="#C2432B" stroke-width="1.5" stroke-dasharray="5 5"/>
+          <g fill="none" stroke="#2C3E5E" stroke-width="3" stroke-linecap="round">
+            <path d="M70 205C68 160 72 130 70 40"/><path d="M150 205C152 160 148 130 150 40"/><path d="M230 205C228 160 232 130 230 40"/>
+          </g>
+          <g fill="#C2432B"><circle cx="70" cy="70" r="5"/><circle cx="70" cy="52" r="5"/><circle cx="150" cy="72" r="5"/><circle cx="150" cy="54" r="5"/><circle cx="230" cy="68" r="5"/><circle cx="230" cy="50" r="5"/></g>
+          <g font-family="DM Sans,sans-serif" font-size="12.5" text-anchor="middle">
+            <text x="150" y="20" fill="#C2432B">burial, ochre, bigger brains, complex tools</text>
+            <text x="150" y="132" fill="#C2432B" font-size="11.5" stroke="#F8F2E4" stroke-width="4" paint-order="stroke">threshold of neural complexity?</text>
+            <text x="70" y="224" fill="#6B655C" font-size="11.5">H. sapiens</text><text x="150" y="224" fill="#6B655C" font-size="11.5">Neanderthals</text><text x="230" y="224" fill="#6B655C" font-size="11.5">other hominins</text>
+          </g>
+        </svg>
+        <p>Signs of symbolic thought appear across several hominin species in the same geological window, not in one lineage spreading outward. The paper proposes these are threshold effects: once brains are complex enough, such abilities emerge. Others explain the same pattern through shared ancestry, interbreeding and cultural contact, so this remains open.</p>
+      </div>
+    </div>
+  </section>
+
+  <p class="quote">&ldquo;The selector has become the most consequential variable in its own evolution, and it does not yet know what it is selecting for.&rdquo; &mdash; from the paper</p>
+  <footer>
+    <a href="https://doi.org/10.5281/zenodo.22172179" target="_blank" rel="noopener">Read the paper</a>
+    <a href="/">tirth-kapadia.github.io</a>
+  </footer>
+</div>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const FIRE='255,122,69',BONE='237,227,209',PERS='143,163,255';
+const TIERS={est:'Established',deb:'Debated',spec:'Hypothesis: the paper\u2019s prediction'};
+const SC=[
+ {short:'Milk',sub:'lactose tolerance',tier:'est',mode:'gene',p0:.02,sOn:.06,sOff:0,gen:25,unit:'y',
+  t:'Drinking milk as an adult',trait:'Can digest milk',
+  choice:'Keep cattle and drink milk',choiceSub:'a cultural decision',
+  p:'Most mammals stop digesting milk sugar after childhood, and so do about 70% of people today. Where people chose to keep cattle and drink milk, adults carrying a gene variant for digesting it had an advantage, and the variant spread (Tishkoff et al., 2007). In some herding populations today, around 90% of adults can digest milk. Orange: can digest milk as an adult.',
+  I:'Nothing in nature forced it. A cultural choice, keeping cattle, created the pressure.',
+  S:'Hundreds of generations, thousands of years. Slow for a person, very fast for evolution.',
+  R:'Stop the choice and the spread stops. The variant already in the population stays.',
+  on:'Cattle are kept and milk is drunk. Carriers of the milk-digesting variant now leave more children, so orange spreads, slowly, generation after generation.',
+  off:'No cattle, no milk. Digesting milk gives no advantage, so nothing pushes the variant up. Switch the choice on and watch.'},
+ {short:'Antibiotics',sub:'resistance',tier:'est',mode:'gene',p0:.01,sOn:1.2,sOff:-.02,gen:.5,unit:'h',bact:1,
+  t:'Antibiotic resistance',trait:'Resistant',
+  choice:'Use antibiotics heavily',choiceSub:'a medical and industrial decision',
+  p:'Bacteria can divide in well under an hour. Penicillin was discovered in 1928, and resistant bacteria had been documented by 1940. Heavy use kills the susceptible bacteria and leaves the resistant ones to multiply. Orange: resistant.',
+  I:'Humans chose to deploy antibiotics at industrial scale, creating the strongest selection pressure bacteria had ever faced.',
+  S:'Hours to days. The fastest case here, because bacteria have such short generations.',
+  R:'Stop heavy use and resistance can slowly fall, because it often carries a cost. In the real world it does not always go away.',
+  on:'Antibiotics everywhere. Susceptible bacteria die, resistant ones survive and divide, and orange takes over within a handful of generations.',
+  off:'No antibiotics. Resistance gives no advantage and often costs a little, so it stays rare or slowly fades.'},
+ {short:'Famine',sub:'marks on genes',tier:'deb',mode:'epi',gen:25,unit:'y',
+  t:'Famine leaves marks for a few generations',trait:'Carry the mark',
+  choice:'A famine during pregnancy',choiceSub:'a human-made stress, such as a blockade',
+  p:'Some studies report that famine during pregnancy changes how metabolic genes are switched on, in children and even grandchildren. The DNA itself does not change; chemical marks on it do. The paper describes these marks lasting one to three generations. How much of this is truly inherited in humans is still debated. Blue ring: carries the mark.',
+  I:'The famine can come from human decisions, such as war or a blockade, rather than nature.',
+  S:'Immediate: the very next generation carries the marks.',
+  R:'The most reversible case. Remove the stress and the marks fade within one to three generations.',
+  on:'Famine. Every new generation is born with the marks (blue rings).',
+  off:'No famine. Existing marks are passed on for one to three generations, then fade. Switch the famine off after a while and watch them disappear.'},
+ {short:'Gene editing',sub:'CRISPR',tier:'est',mode:'edit',p0:0,gen:25,unit:'y',
+  t:'Editing the genome directly',trait:'Carry the edit',
+  choice:'Keep editing embryos every generation',choiceSub:'a technological decision',
+  p:'CRISPR lets humans change DNA directly. In 2018 the first gene-edited babies were born in China; the experiment was condemned, the scientist was jailed, and heritable human editing is banned in many countries. Here, an edit appears in one generation, with no selection needed. Orange: carries the edit.',
+  I:'The most direct case: a person decides exactly which change to make.',
+  S:'One generation. Faster than any selection.',
+  R:'Stop editing and the edit stays and is inherited. Nothing removes it except editing it back.',
+  on:'Every generation, some embryos are edited. Orange climbs fast, with no advantage needed.',
+  off:'No editing. An edit already made is simply inherited, so the orange share stays where it is. Try one edit with the button below.'},
+ {short:'Canine teeth',sub:'the paper\u2019s prediction',tier:'spec',mode:'gene',p0:.05,sOn:.012,sOff:0,gen:25,unit:'y',
+  t:'Smaller canine teeth on plant diets?',trait:'Smaller canines',
+  choice:'Plant-fibre diet for generations',choiceSub:'a dietary ideology',
+  p:'Canine teeth evolved for tearing meat. The paper predicts that in populations eating plant-fibre diets for many generations, canines face no functional demand, so selection for large canines weakens and they slowly shrink. This is the paper\u2019s hypothesis, not a measured result. Orange: smaller canines.',
+  I:'A dietary ideology, not the environment, removes the pressure.',
+  S:'Very slow: hundreds of generations, if it happens at all. Compare it with antibiotics.',
+  R:'Switch the diet back and the pressure returns.',
+  on:'Plant diet. Large canines no longer help, so smaller canines very slowly become more common. Speed up time to see it.',
+  off:'Mixed diet. Nothing favours smaller canines, so their share drifts around where it is.'}
+];
+
+const N=160,COLS=16,pos=[];
+for(let r=0;r<10;r++)for(let c=0;c<COLS;c++)pos.push({x:70+c*44+(r%2)*10,y:50+r*40});
+let sc=0,S,p=0,on=false,gen=0,hist=[],ind=[],editOnce=false;
+let rs=7;const rnd=()=>{rs|=0;rs=rs+0x6D2B79F5|0;let t=Math.imul(rs^rs>>>15,1|rs);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+
+function reset(){
+  S=SC[sc];p=S.p0||0;on=false;gen=0;hist=[];editOnce=false;rs=7+sc*31;
+  ind=pos.map(()=>({g:0,m:0,born:0}));syncDisplay(true);hist.push({v:share(),on:false});
+  const b=$('steps').children;for(let i=0;i<b.length;i++)b[i].setAttribute('aria-pressed',i===sc);
+  $('chip').className='chip '+S.tier;$('chip').textContent=TIERS[S.tier];
+  $('capT').textContent=S.t;$('capP').textContent=S.p;$('pI').textContent=S.I;$('pS').textContent=S.S;$('pR').textContent=S.R;
+  $('trL').textContent=S.trait;$('once').hidden=S.mode!=='edit';
+  ui();
+}
+function share(){return S.mode==='epi'?ind.filter(d=>d.m>0).length/N:p;}
+function syncDisplay(all){
+  if(S.mode==='epi')return;
+  const target=Math.round(p*N);let cur=ind.filter(d=>d.g).length;
+  const order=ind.map((d,i)=>i).sort(()=>rnd()-.5);
+  for(const i of order){if(cur===target)break;if(cur<target&&!ind[i].g){ind[i].g=1;ind[i].born=performance.now();cur++;}else if(cur>target&&ind[i].g){ind[i].g=0;ind[i].born=performance.now();cur--;}}
+}
+function generation(){
+  gen++;
+  if(S.mode==='gene'){const s=on?S.sOn:S.sOff;p=p*(1+s)/(1+p*s);p=Math.min(.998,Math.max(.002,p));}
+  if(S.mode==='edit'){if(on||editOnce)p=p+.25*(1-p);editOnce=false;}
+  if(S.mode==='epi'){
+    const old=ind.map(d=>d.m),t=performance.now();
+    ind.forEach((d,i)=>{const par=old[(rnd()*N)|0];const m=on?1+((rnd()*3)|0)+1:Math.max(0,par-1);if(m!==d.m)d.born=t;d.m=Math.min(3,m);});
+  }
+  syncDisplay();hist.push({v:share(),on});if(hist.length>400)hist.shift();
+}
+function fmtTime(){
+  const h=gen*S.gen;
+  if(S.unit==='h'){return h<48?Math.round(h)+' h':Math.round(h/24)+' days';}
+  return h<1000?Math.round(h)+' yrs':(h/1000).toFixed(1)+'k yrs';
+}
+function ui(){
+  $('ch').innerHTML='';$('ch').append((on?'On: ':'Off: ')+S.choice);const sm=document.createElement('small');sm.textContent=S.choiceSub+(on?' \u00b7 tap to stop':' \u00b7 tap to start');$('ch').append(sm);
+  $('ch').setAttribute('aria-pressed',on);$('how').textContent=on?S.on:S.off;
+}
+
+/* drawing, virtual 800 x 600 */
+const cv=$('c'),x=cv.getContext('2d');
+function resize(){const r=Math.min(devicePixelRatio||1,2),w=cv.clientWidth||400;cv.width=w*r;cv.height=w*.75*r;}
+addEventListener('resize',()=>{resize();draw();});
+function person(px,py,col,a){x.fillStyle='rgba('+col+','+a+')';x.beginPath();x.arc(px,py-9,5,0,7);x.fill();x.beginPath();x.moveTo(px-8,py+11);x.quadraticCurveTo(px-8,py-2,px,py-2);x.quadraticCurveTo(px+8,py-2,px+8,py+11);x.closePath();x.fill();}
+function bug(px,py,col,a,rot){x.save();x.translate(px,py);x.rotate(rot);x.fillStyle='rgba('+col+','+a+')';x.beginPath();x.moveTo(-9,-4);x.lineTo(9,-4);x.arc(9,0,4,-1.5708,1.5708);x.lineTo(-9,4);x.arc(-9,0,4,1.5708,4.712);x.fill();x.restore();}
+function draw(){
+  x.setTransform(cv.width/800,0,0,cv.height/600,0,0);x.fillStyle='#0E0B0A';x.fillRect(0,0,800,600);
+  const now=performance.now();
+  ind.forEach((d,i)=>{const P=pos[i],k=Math.min(1,(now-d.born)/350),car=S.mode==='epi'?0:d.g;
+    const col=car?FIRE:BONE,a=(car?.95:.45)*(.35+.65*k);
+    if(S.bact)bug(P.x,P.y,col,a,(i*1.7)%3.14);else person(P.x,P.y,col,a);
+    if(car){x.fillStyle='rgba('+FIRE+','+.18*k+')';x.beginPath();x.arc(P.x,P.y,15,0,7);x.fill();}
+    if(S.mode==='epi'&&d.m>0){x.strokeStyle='rgba('+PERS+','+(.35+.2*d.m)*(.4+.6*k)+')';x.lineWidth=2;x.beginPath();x.arc(P.x,P.y,15,0,7);x.stroke();}
+  });
+  /* history chart */
+  const L=40,R=770,T=470,B=580;
+  x.fillStyle='rgba('+BONE+',.6)';x.font='13px "DM Sans",sans-serif';x.textAlign='left';x.fillText('share with the trait, over generations',L,T-8);
+  x.strokeStyle='rgba('+BONE+',.15)';x.lineWidth=1;[0,.5,1].forEach(v=>{const y=B-(B-T)*v;x.beginPath();x.moveTo(L,y);x.lineTo(R,y);x.stroke();});
+  x.textAlign='right';x.fillText('100%',L-4,T+4);x.fillText('0%',L-4,B+4);
+  const n=hist.length,dx=(R-L)/399;
+  hist.forEach((h,i)=>{if(h.on){const px=R-(n-1-i)*dx;x.fillStyle='rgba('+FIRE+',.12)';x.fillRect(px-dx/2,T,dx+.5,B-T);}});
+  if(n>1){x.strokeStyle='rgba('+(S.mode==='epi'?PERS:FIRE)+',.95)';x.lineWidth=2;x.beginPath();hist.forEach((h,i)=>{const px=R-(n-1-i)*dx,py=B-(B-T)*h.v;i?x.lineTo(px,py):x.moveTo(px,py);});x.stroke();}
+  x.textAlign='right';x.fillStyle='rgba('+FIRE+',.7)';x.fillText('shaded: human choice on',R,T-8);
+  $('gV').textContent=gen;$('tV').textContent=fmtTime();$('trV').textContent=Math.round(share()*100)+'%';
+}
+
+/* controls */
+SC.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.append(s.short);const sm=document.createElement('small');sm.textContent=s.sub;b.append(sm);b.onclick=()=>{sc=i;reset();draw();};$('steps').appendChild(b);});
+$('ch').onclick=()=>{on=!on;ui();};
+$('once').onclick=()=>{editOnce=true;if(paused){generation();draw();}};
+$('rs').onclick=()=>{reset();draw();};
+const spW=()=>{$('spV').textContent=$('sp').value+' generations per second';};$('sp').addEventListener('input',spW);
+
+let paused=false,acc=0,prev=0,running=false;
+function frame(ts){const dt=Math.max(0,Math.min(.1,ts/1000-prev))||.016;prev=ts/1000;acc+=dt*$('sp').value;let k=0;while(acc>=1&&k<10){acc-=1;generation();k++;}draw();if(paused){running=false;return;}requestAnimationFrame(frame);}
+function start(){if(!running){running=true;prev=performance.now()/1000;requestAnimationFrame(frame);}}
+function setPaused(v){paused=v;$('pz').textContent=paused?'Play':'Pause';if(!paused)start();else draw();}
+$('pz').onclick=()=>setPaused(!paused);
+const mq=matchMedia('(prefers-reduced-motion: reduce)');
+spW();resize();reset();setPaused(mq.matches);
+})();
+</script>
+</body>
+</html>
