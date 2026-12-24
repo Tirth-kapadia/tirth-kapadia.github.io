@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#F1E9D8">
+<meta name="theme-color" content="#fafbfc">
 <title>Is Metacognition a Skill or a Default? A Simulation — Tirth Kapadia</title>
 <meta name="description" content="Is metacognition a rare skill, or a default of the brain that stress, noise and tiredness bury? Explore it in an interactive brain simulation of Tirth Kapadia's metacognition essay.">
 <meta name="keywords" content="Tirth Kapadia, metacognition, thinking about thinking, is metacognition a skill, prefrontal cortex, stress and focus, cortisol, cognitive load, practice and focus, threshold state, interactive brain simulation">
@@ -37,23 +37,23 @@
 </script>
 <meta name="author" content="Tirth Kapadia">
 <link rel="canonical" href="https://tirth-kapadia.github.io/metacognition-simulation.html">
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="brain.webp">
 <style>
-:root{--bg:#F1E9D8;--panel:#F8F2E4;--line:#D6C9AE;--text:#231F1B;--muted:#6B655C;--indigo:#2C3E5E;--vermilion:#C2432B;--ochre:#B58A2B;--plum:#6A3E62}
+:root{--bg:#fafbfc;--panel:#ffffff;--line:#dce1eb;--text:#16191f;--muted:#515d71;--indigo:#1547ce;--vermilion:#164cbb;--ochre:#9e670c;--plum:#7251bc}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
-body{background:var(--bg);color:var(--text);font:16px/1.65 'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--text);font:16px/1.65 'Arial',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .wrap{max-width:1180px;margin:0 auto;padding:28px 18px 60px}
 a{color:var(--indigo)}.back{display:inline-block;color:var(--muted);text-decoration:none;font-size:13px;padding:10px 0}
-h1{font:600 clamp(1.8rem,4.5vw,2.8rem)/1.15 'EB Garamond',serif;margin:10px 0}
+h1{font:600 clamp(1.8rem,4.5vw,2.8rem)/1.15 Arial,sans-serif;margin:10px 0}
 .intro{color:var(--muted);max-width:700px}
 .tag{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--vermilion);border:1px solid var(--vermilion);border-radius:99px;padding:3px 10px}
-.ack{margin:16px 0 24px;border-left:3px solid var(--vermilion);padding:12px 16px;font-size:13.5px;color:#3a342d;background:#EADFC6;border-radius:0 8px 8px 0;max-width:860px}
+.ack{margin:16px 0 24px;border-left:3px solid var(--vermilion);padding:12px 16px;font-size:13.5px;color:#36435b;background:#edf3ff;border-radius:0 8px 8px 0;max-width:860px}
 .ack strong{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--vermilion);font-weight:500;margin-bottom:4px}
 .grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:20px;align-items:start}
 .stage{position:sticky;top:12px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
-.scene{border:1px solid #3a2f2a;border-radius:12px;overflow:hidden;background:#0E0B0A}
+.scene{border:1px solid #122443;border-radius:12px;overflow:hidden;background:#060e1e}
 canvas{display:block;width:100%}
 #c{aspect-ratio:4/3}
 #hist{height:150px;margin-top:10px;border-radius:8px}
@@ -62,33 +62,39 @@ canvas{display:block;width:100%}
 .read{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
 .read div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
 .read small{display:block;color:var(--muted);font-size:12px;line-height:1.3}
-.read strong{font:600 1.5rem 'EB Garamond',serif}
+.read strong{font:600 1.5rem Arial,sans-serif}
 .cap strong{color:var(--indigo)} .acc strong{color:var(--vermilion)}
-.verdict{font:600 1.3rem/1.35 'EB Garamond',serif;margin-top:12px;min-height:2.7em}
+.verdict{font:600 1.3rem/1.35 Arial,sans-serif;margin-top:12px;min-height:2.7em}
 .verdict em{color:var(--indigo);font-weight:500}
 .note-line{font-size:12.5px;color:var(--muted);margin-top:8px}
 h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:500;margin:0 0 8px}
 .presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-button.pre{font:inherit;color:var(--text);background:var(--bg);border:1px solid #CDBF9F;border-radius:999px;cursor:pointer;min-height:38px;padding:5px 13px;font-size:13.5px}
+button.pre{font:inherit;color:var(--text);background:var(--bg);border:1px solid #cdd5e2;border-radius:999px;cursor:pointer;min-height:38px;padding:5px 13px;font-size:13.5px}
 button.pre:hover,button.pre:focus-visible{border-color:var(--vermilion);outline:none}
 .ctl{margin:0 0 14px}
 .ctl label{display:flex;align-items:center;gap:8px;font-size:14px;margin-bottom:2px}
 .ctl .val{margin-left:auto;color:var(--muted);font-size:12px}
 input[type=range]{width:100%;accent-color:var(--vermilion);height:30px}
 .hint{font-size:12px;color:var(--muted);min-height:1.2em}
-.i{width:24px;height:24px;border-radius:50%;border:1px solid var(--muted);background:none;color:var(--muted);font:italic 600 13px 'EB Garamond',serif;cursor:pointer;padding:0;flex:none}
+.i{width:24px;height:24px;border-radius:50%;border:1px solid var(--muted);background:none;color:var(--muted);font:600 13px Arial,sans-serif;cursor:pointer;padding:0;flex:none}
 .i:hover,.i:focus-visible,.i.on{border-color:var(--vermilion);color:var(--vermilion);outline:none}
 .tog{display:flex;align-items:center;gap:8px;font-size:14px;margin:0 0 14px}
 .tog input{accent-color:var(--vermilion);width:18px;height:18px}
-#pop{position:absolute;z-index:20;max-width:310px;background:#FBF7EC;border:1px solid #CDBF9F;color:var(--text);font-size:13.5px;line-height:1.55;padding:11px 13px;border-radius:10px;box-shadow:0 10px 28px rgba(60,40,20,.22)}
+#pop{position:absolute;z-index:20;max-width:310px;background:#ffffff;border:1px solid #cdd5e2;color:var(--text);font-size:13.5px;line-height:1.55;padding:11px 13px;border-radius:10px;box-shadow:0 10px 28px rgba(60,40,20,.22)}
 .care{margin-top:26px;font-size:13.5px;color:var(--muted);max-width:720px}
 footer{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px}
 @media(max-width:900px){.grid{grid-template-columns:1fr}.stage{position:static}}
 </style>
+<link rel="stylesheet" href="simulation.css">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>document.documentElement.classList.add('js');(()=>{const follow=()=>{try{const on=localStorage.getItem('lamp')==='on',m=document.querySelector('meta[name=theme-color]');document.documentElement.classList.toggle('night',on);if(m){m.dataset.day=m.dataset.day||m.content;m.content=on?'#121317':m.dataset.day}}catch(e){}};follow();addEventListener('pageshow',e=>{if(e.persisted)follow()});addEventListener('storage',e=>{if(e.key==='lamp'||e.key===null)follow()})})()</script>
 </head>
 <body>
+<nav class="site" aria-label="Main navigation"><a href="/">Tirth Kapadia</a><a href="/#interests">Research</a><a href="/#publications">Preprints</a><a href="/#engagement">Engagement</a><a href="/#about">About</a><a href="/#questions">Questions</a><a href="/#feedback">Feedback</a></nav>
 <div class="wrap">
-  <a class="back" href="/metacognition.html">&larr; Back to the essay</a><br>
+  <a class="back" href="metacognition.html">&larr; Back to the essay</a><br>
   <span class="tag">A hypothesis · not empirically tested</span>
   <h1>Is the ability missing, or just buried?</h1>
   <p class="intro">In my essay <em>Metacognition: A New Aspect</em>, I propose that thinking about your own thinking is a default of a brain complex enough to model itself, the same in every brain. What would differ is <b>access</b>. Change the conditions and watch what the brain does. The faint network never changes.</p>
@@ -98,13 +104,13 @@ footer{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);display
     <div class="stage">
       <div class="scene"><canvas id="c" aria-label="Side view of a brain with neurons firing, cortisol particles, incoming letters and a loop of self-monitoring"></canvas></div>
       <div class="legend"><button type="button" class="pre" id="pz" style="min-height:30px;padding:2px 12px;font-size:12.5px">Pause animation</button>
-        <span><i style="background:#FF7A45"></i>neuron firing</span>
-        <span><i style="background:#DDE34F"></i>cortisol</span>
-        <span><i style="background:#8FA3FF"></i>strong, persistent</span>
-        <span><i style="background:#5C5450"></i>tired, weak</span>
-        <span><i style="background:#EDE3D1;border:1px solid #bbb"></i>incoming input (letters)</span>
-        <span><i style="background:#FFFCF4;box-shadow:0 0 5px #fff;border:1px solid #bbb"></i>a thought</span>
-        <span><i style="background:#ECC46E"></i>judging the thought</span>
+        <span><i style="background:#ff8746"></i>neuron firing</span>
+        <span><i style="background:#ff5597"></i>cortisol</span>
+        <span><i style="background:#34e4ff"></i>strong, persistent</span>
+        <span><i style="background:#8a9db8"></i>tired, weak</span>
+        <span><i style="background:#d6e6ff;border:1px solid #bbb"></i>incoming input (letters)</span>
+        <span><i style="background:#ffffff;box-shadow:0 0 5px #fff;border:1px solid #bbb"></i>a thought</span>
+        <span><i style="background:#ffda53"></i>judging the thought</span>
       </div>
       <div class="card" style="margin-top:12px">
         <div class="read">
@@ -150,6 +156,7 @@ footer{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);display
 </div>
 <div id="pop" role="tooltip" hidden></div>
 
+<script src="brain.js"></script>
 <script>
 (function(){
 const $=id=>document.getElementById(id);
@@ -180,6 +187,10 @@ const words=v=>v<20?'Very low':v<40?'Low':v<60?'Medium':v<80?'High':'Very high';
 function sync(){
   for(const k of ['s','c2','f','o','p']){const key=k==='c2'?'c':k;S[key]=+$(k).value;$((k==='c2'?'c':k)+'V').textContent=words(S[key]);}
   S.t=$('t').checked;
+  document.querySelectorAll('#presets .pre').forEach(b=>{
+    const preset=PRESETS[b.textContent];
+    b.setAttribute('aria-pressed',Object.keys(preset).every(key=>preset[key]===S[key]));
+  });
   const m=model();
   $('sN').textContent=m.floored?'This brain can\u2019t settle below about '+Math.round(m.sEff*100)+'% input, so the quiet isn\u2019t real quiet.':'';
 }
@@ -213,130 +224,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')hide();});
 
 /* ---------- brain ---------- */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const FIRE='255,122,69',CORT='221,227,79',PERS='143,163,255',ASH='92,84,80',BONE='237,227,209';
-/* ---- a realistic brain as white line-art on black: lateral view, front at left. Built once. ---- */
-function buildBrain(){
-  const P=new Path2D();
-  P.moveTo(50,245);P.bezierCurveTo(45,180,85,130,150,112);P.bezierCurveTo(200,98,260,98,320,106);
-  P.bezierCurveTo(385,114,435,190,435,262);P.bezierCurveTo(435,300,415,322,385,332);
-  P.bezierCurveTo(350,352,300,358,255,355);P.bezierCurveTo(215,358,175,352,158,334);
-  P.bezierCurveTo(146,314,128,296,112,288);P.bezierCurveTo(78,282,52,268,50,245);P.closePath();
-  const hit=document.createElement('canvas').getContext('2d');
-  /* scalloped rim: the edge of a real brain is bumpy */
-  const pts0=[];
-  for(let d=0;d<360;d+=4){
-    const a=d*Math.PI/180,dx=Math.cos(a),dy=Math.sin(a);let r=0;
-    while(r<320&&hit.isPointInPath(P,240+dx*r,228+dy*r))r+=1;
-    const off=Math.sin(a*29)*2.6+Math.sin(a*13+1)*2.4+Math.sin(a*47+2)*1.4-1.6;
-    pts0.push([240+dx*(r+off),228+dy*(r+off)]);
-  }
-  const Pn=new Path2D(),L0=pts0.length;
-  Pn.moveTo((pts0[L0-1][0]+pts0[0][0])/2,(pts0[L0-1][1]+pts0[0][1])/2);
-  for(let i=0;i<L0;i++){const q=pts0[(i+1)%L0];Pn.quadraticCurveTo(pts0[i][0],pts0[i][1],(pts0[i][0]+q[0])/2,(pts0[i][1]+q[1])/2);}
-  Pn.closePath();
+const FIRE='255,135,70',CORT='255,85,151',PERS='52,228,255',ASH='138,157,184',BONE='214,230,255';
 
-  let rs=777;const rnd=()=>{rs|=0;rs=rs+0x6D2B79F5|0;let t=Math.imul(rs^rs>>>15,1|rs);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
-  const S=1.5,W=480*S,H=460*S,INK='237,227,209',BLACK='#0B0909';
-  const c=document.createElement('canvas');c.width=W;c.height=H;
-  const x=c.getContext('2d');x.scale(S,S);x.lineCap='round';x.lineJoin='round';
-  const line=(ctx,pts,w)=>{
-    ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);
-    for(let i=1;i<pts.length-1;i++)ctx.quadraticCurveTo(pts[i][0],pts[i][1],(pts[i][0]+pts[i+1][0])/2,(pts[i][1]+pts[i+1][1])/2);
-    const l=pts[pts.length-1];ctx.lineTo(l[0],l[1]);ctx.stroke();
-  };
-  const smooth=(a,b,v)=>{const t=Math.max(0,Math.min(1,(v-a)/(b-a)));return t*t*(3-2*t);};
-  const bez=(p0,p1,p2,p3,n)=>{const o=[];for(let i=0;i<=n;i++){const u=i/n,v=1-u;o.push([v*v*v*p0[0]+3*v*v*u*p1[0]+3*v*u*u*p2[0]+u*u*u*p3[0],v*v*v*p0[1]+3*v*v*u*p1[1]+3*v*u*u*p2[1]+u*u*u*p3[1]]);}return o;};
-
-  /* ---- brainstem: pons bulge in front, medulla narrowing below ---- */
-  const BS=new Path2D();
-  BS.moveTo(272,338);BS.bezierCurveTo(256,356,256,392,274,404);BS.bezierCurveTo(279,422,280,440,283,454);
-  BS.lineTo(303,454);BS.bezierCurveTo(303,432,307,398,320,344);BS.closePath();
-  x.fillStyle=BLACK;x.fill(BS);
-  x.save();x.clip(BS);x.strokeStyle='rgba('+INK+',.14)';x.lineWidth=.8;
-  for(let i=0;i<6;i++){const y=356+i*8;x.beginPath();x.moveTo(250,y);x.quadraticCurveTo(285,y+5,322,y-2);x.stroke();}
-  x.strokeStyle='rgba('+INK+',.3)';x.beginPath();x.moveTo(275,406);x.quadraticCurveTo(292,412,312,404);x.stroke();
-  x.restore();
-  x.strokeStyle='rgba('+INK+',.62)';x.lineWidth=1.3;x.stroke(BS);
-
-  /* ---- cerebellum: real lateral shape, tightly packed folia running round its rim ---- */
-  const top=bez([318,340],[350,326],[400,318],[436,322],24);
-  const back=bez([436,322],[456,336],[456,372],[430,390],18);
-  const bot=bez([430,390],[400,410],[350,408],[322,392],24);
-  const front=bez([322,392],[308,382],[306,356],[318,340],14);
-  const rimPts=top.concat(back.slice(1),bot.slice(1),front.slice(1));
-  const CB=new Path2D();CB.moveTo(rimPts[0][0],rimPts[0][1]);rimPts.forEach(p=>CB.lineTo(p[0],p[1]));CB.closePath();
-  x.fillStyle=BLACK;x.fill(CB);
-  x.save();x.clip(CB);
-  /* folia: fine folds running parallel to the back and lower edge, packed tightly */
-  const outer=top.slice(Math.floor(top.length*.25)).concat(back.slice(1),bot.slice(1)),On=outer.length,C0=[378,364];
-  const nrm=outer.map((p,j)=>{
-    const a=outer[Math.max(0,j-1)],b2=outer[Math.min(On-1,j+1)];let nx=-(b2[1]-a[1]),ny=b2[0]-a[0];const l=Math.hypot(nx,ny)||1;nx/=l;ny/=l;
-    if(nx*(C0[0]-p[0])+ny*(C0[1]-p[1])<0){nx=-nx;ny=-ny;}return [nx,ny];
-  });
-  for(let k=1;k<=15;k++){
-    const d=k*2.9;
-    const pts=outer.map((p,j)=>{const w=Math.sin(j*.7+k*1.9)*.7;return [p[0]+nrm[j][0]*(d+w),p[1]+nrm[j][1]*(d+w)];});
-    x.strokeStyle='rgba('+INK+','+(k===6?.58:k===11?.44:.28)+')';
-    line(x,pts,k===6?1.3:k===11?1.05:.75);
-  }
-  /* the middle, where the folds fan in toward the stalk */
-  for(let k=0;k<5;k++){const y=356+k*5;x.strokeStyle='rgba('+INK+',.22)';x.lineWidth=.7;x.beginPath();x.moveTo(326,y);x.quadraticCurveTo(372,y-6+k*2,408,y+2);x.stroke();}
-  x.restore();
-  x.strokeStyle='rgba('+INK+',.65)';x.lineWidth=1.3;x.stroke(CB);
-
-  /* ---- cerebrum: black, with its folds traced in white ---- */
-  const N=W*H;
-  function boxPass(src,dst,w,h,r,horiz){
-    const n=horiz?w:h,m=horiz?h:w,st=horiz?1:w,ls=horiz?w:1,inv=1/(2*r+1);
-    for(let l=0;l<m;l++){
-      const o=l*ls;let s=0;
-      for(let i=-r;i<=r;i++)s+=src[o+Math.min(n-1,Math.max(0,i))*st];
-      for(let i=0;i<n;i++){dst[o+i*st]=s*inv;s+=src[o+Math.min(n-1,i+r+1)*st]-src[o+Math.max(0,i-r)*st];}
-    }
-  }
-  function blur(src,r){
-    const a=Float32Array.from(src),b=new Float32Array(N);
-    for(let p=0;p<3;p++){boxPass(a,b,W,H,r,true);boxPass(b,a,W,H,r,false);}
-    return a;
-  }
-  const mc=document.createElement('canvas');mc.width=W;mc.height=H;const mx=mc.getContext('2d');
-  mx.scale(S,S);mx.fillStyle='#fff';mx.fill(Pn);
-  const md=mx.getImageData(0,0,W,H).data,mask=new Float32Array(N);
-  for(let i=0;i<N;i++)mask[i]=md[i*4+3]/255;
-  /* the big landmark grooves */
-  const fc=document.createElement('canvas');fc.width=W;fc.height=H;const fx=fc.getContext('2d');
-  fx.scale(S,S);fx.lineCap='round';fx.lineJoin='round';fx.strokeStyle='#fff';
-  const wavy=(f,s)=>{const o=[];for(let i=0;i<f.length-1;i++){for(let k=0;k<5;k++){const u=k/5,xx=f[i][0]+(f[i+1][0]-f[i][0])*u,yy=f[i][1]+(f[i+1][1]-f[i][1])*u,w=Math.sin((i*5+k)*1.3+s)*3.4;o.push([xx+w*.7,yy+w]);}}o.push(f[f.length-1]);return o;};
-  [[[160,316],[205,292],[255,272],[305,252],[345,226],[362,198]],
-   [[262,104],[250,150],[238,195],[222,240],[212,268]],
-   [[226,104],[213,150],[199,195],[185,240],[176,262]],
-   [[297,108],[289,150],[275,195],[259,238],[249,262]],
-   [[392,128],[380,170],[372,205],[368,240]],
-   [[185,330],[235,312],[290,296],[345,283],[385,268]],
-   [[228,346],[290,338],[340,326]]
-  ].forEach((f,i)=>line(fx,wavy(f,i*2.1),i===0?2.6:i===1?2.1:1.6));
-  const fd=fx.getImageData(0,0,W,H).data;
-  /* band-pass noise: its zero-lines form a labyrinth spaced like real sulci */
-  const nz=new Float32Array(N);for(let i=0;i<N;i++)nz[i]=rnd()*2-1;
-  const b1=blur(nz,6),b2=blur(nz,13),h=new Float32Array(N);
-  let sum=0,cnt=0;for(let i=0;i<N;i++){h[i]=b1[i]-b2[i];if(mask[i]>.5){sum+=h[i]*h[i];cnt++;}}
-  const sd=Math.sqrt(sum/cnt)||1;
-  const rim=blur(mask,12);
-  const img=x.createImageData(W,H),o=img.data;
-  for(let i=0;i<N;i++){
-    const a=mask[i];if(a<.01)continue;
-    const v=Math.abs(h[i]/sd);
-    const sul=1-smooth(.08,.24,v);                 /* thin line along each groove */
-    const fis=fd[i*4+3]/255;                        /* landmark grooves, a little brighter */
-    const edge=.55+.45*smooth(.45,.9,rim[i]);
-    const k=Math.min(1,Math.max(sul*.42*edge,fis*.72));
-    o[i*4]=11+(237-11)*k;o[i*4+1]=9+(227-9)*k;o[i*4+2]=9+(209-9)*k;o[i*4+3]=a*255;
-  }
-  const cc=document.createElement('canvas');cc.width=W;cc.height=H;cc.getContext('2d').putImageData(img,0,0);
-  x.drawImage(cc,0,0,480,460);
-  x.strokeStyle='rgba('+INK+',.72)';x.lineWidth=1.5;x.stroke(Pn);
-  return {img:c,path:Pn};
-}
 const BRAIN=buildBrain();
 
 const BR=BRAIN.path;
@@ -365,7 +254,7 @@ const OBS=[];
   NR.forEach((n,i)=>{if(n.pf||THINK.includes(i)||OBS.includes(i))return;const d=Math.hypot(n.x-p[0],n.y-p[1]);if(d<bd){bd=d;best=i;}});
   if(best>=0)OBS.push(best);
 });
-const GOLD='236,196,110',WHITE='255,252,244';
+const GOLD='255,218,83',WHITE='255,255,255';
 /* the self-monitoring loop: prefrontal -> top -> back -> bottom -> middle -> prefrontal */
 const ANCH=[[105,215],[185,125],[300,120],[390,205],[320,290],[200,268]];
 const LP=[];
@@ -385,18 +274,14 @@ function fire(i,str){
 }
 const cv=$('c'),g=cv.getContext('2d'),hi=$('hist'),hx=hi.getContext('2d');
 let W=800,H=600,HW=300,HH=150;
-const TX=120,TY=-30,SC=1.35;
+const TX=84,TY=-34,SC=1.30;
 function resize(){
-  const r=Math.min(devicePixelRatio||1,2),w=cv.clientWidth||400,w2=hi.clientWidth||400;
+  const r=Math.min(devicePixelRatio||1,1.6),w=cv.clientWidth||400,w2=hi.clientWidth||400;
   cv.width=w*r;cv.height=w*.75*r;hi.width=w2*r;hi.height=150*r;
   HW=w2;HH=150;hx.setTransform(r,0,0,r,0,0);
 }
 addEventListener('resize',()=>{resize();if(paused&&ready)still();});
-const glow=(x,y,r,rgb,a)=>{
-  if(a<=0.01)return;const q=g.createRadialGradient(x,y,0,x,y,r);
-  q.addColorStop(0,'rgba('+rgb+','+Math.min(1,a)+')');q.addColorStop(1,'rgba('+rgb+',0)');
-  g.fillStyle=q;g.beginPath();g.arc(x,y,r,0,7);g.fill();
-};
+const glow=makeGlow(g);
 const mix=(a,b,t)=>a.split(',').map((v,i)=>Math.round(+v+(+b.split(',')[i]-+v)*t)).join(',');
 
 let paused=false,running=false,ready=false;
@@ -455,7 +340,7 @@ function step(dt,t){
 function draw(t){
   let mk=Math.max(0,Math.min(1,(acc-.8)/.1));mk=mk*mk*(3-2*mk);
   g.setTransform(cv.width/800,0,0,cv.height/600,0,0);
-  g.fillStyle='#0E0B0A';g.fillRect(0,0,800,600);
+  g.fillStyle='#060e1e';g.fillRect(0,0,800,600);
   g.save();g.translate(TX,TY);g.scale(SC,SC);
   /* tissue: the realistic brain image */
   g.drawImage(BRAIN.img,0,0,480,460);
@@ -466,24 +351,28 @@ function draw(t){
   g.restore();  /* capacity: the whole network, always there */
   EDG.forEach(e=>{
     const A=NR[e.a],B=NR[e.b],tr=(A.trace+B.trace)/2;
-    g.strokeStyle='rgba('+BONE+',.08)';g.lineWidth=.8;
+    g.strokeStyle='rgba('+BONE+',.22)';g.lineWidth=.8;
     g.beginPath();g.moveTo(A.x,A.y);g.lineTo(B.x,B.y);g.stroke();
     if(tr>.03){g.strokeStyle='rgba('+PERS+','+Math.min(.8,tr*(.25+.75*prac)*.9*(1-.6*mk))+')';g.lineWidth=.9+2*prac;g.beginPath();g.moveTo(A.x,A.y);g.lineTo(B.x,B.y);g.stroke();}
   });
-  /* pulses */
+  const weakPulse=mix(FIRE,ASH,tired*.8),weakNeuron=mix(FIRE,ASH,tired*.85);
   pulses.forEach(p=>{
     const A=NR[p.a],B=NR[p.b],x=A.x+(B.x-A.x)*p.u,y=A.y+(B.y-A.y)*p.u;
-    const col=A.pf?mix(FIRE,ASH,tired*.8):FIRE;
+    const col=A.pf?weakPulse:FIRE;
     glow(x,y,6,col,p.str*(A.pf?1-.6*tired:1)*(.8+.5*prac));
   });
   /* neurons */
   NR.forEach(n=>{
     const wk=n.pf?tired:0;
-    const col=mix(FIRE,ASH,wk*.85);
+    const col=n.pf?weakNeuron:FIRE;
     const lvl=n.lit*(1+.55*prac)*(1-.65*wk)*(1-.45*mk);
-    g.fillStyle='rgba('+BONE+',.14)';g.beginPath();g.arc(n.x,n.y,2.1,0,7);g.fill();
+    g.fillStyle='rgba('+BONE+',.38)';g.beginPath();g.arc(n.x,n.y,2.1,0,7);g.fill();
     if(n.trace>.03){g.strokeStyle='rgba('+PERS+','+Math.min(.9,n.trace*(.25+.75*prac)*(1-.6*mk))+')';g.lineWidth=1+1.4*prac;g.beginPath();g.arc(n.x,n.y,4+4.5*n.trace*(.4+.6*prac),0,7);g.stroke();}
     if(lvl>.02){glow(n.x,n.y,8+16*Math.min(1,lvl),col,.8*Math.min(1,lvl));glow(n.x,n.y,3.5+2*prac,col,Math.min(1,lvl+.2));}
+    if(lvl>.1){
+      g.fillStyle='rgba('+col+','+Math.min(1,lvl*2)+')';
+      g.beginPath();g.arc(n.x,n.y,2.8,0,7);g.fill();
+    }
     if(wk>.2&&n.pf){g.fillStyle='rgba('+ASH+','+.35*wk+')';g.beginPath();g.arc(n.x,n.y,2.8,0,7);g.fill();}
   });
 
@@ -529,36 +418,46 @@ function draw(t){
 
   /* labels in screen space */
   g.setTransform(cv.width/800,0,0,cv.height/600,0,0);
-  g.font='13px "DM Sans",sans-serif';g.textAlign='center';
+  g.font='16px Arial,sans-serif';g.textAlign='center';
   g.fillStyle='rgba('+BONE+',.8)';g.fillText('prefrontal cortex',TX+95*SC,TY+112*SC);
   g.fillStyle='rgba('+mix(BONE,ASH,tired)+',.9)';
   g.fillText(tired>.66?'worn out':tired>.33?'getting tired':'rested',TX+95*SC,TY+112*SC+16);
   if(mk>.3){
     const cx=THINK.reduce((s,i)=>s+NR[i].x,0)/THINK.length,cy=THINK.reduce((s,i)=>s+NR[i].y,0)/THINK.length,o1=NR[OBS[1]];
-    g.fillStyle='rgba('+BONE+','+mk+')';g.fillText('a thought',TX+cx*SC,TY+(cy+36)*SC);
-    g.fillStyle='rgba('+GOLD+','+mk+')';g.fillText('other regions judge it',TX+o1.x*SC,TY+(o1.y-24)*SC);
+    const annotate=(txt,col,px,py,lx,ly,align)=>{
+      g.textAlign=align;
+      g.strokeStyle='rgba('+col+','+mk*.75+')';g.lineWidth=1.2;
+      g.beginPath();g.moveTo(TX+px*SC,TY+py*SC);
+      const edge=align==='left'?ly-16:ly+8;
+      g.lineTo(lx+(align==='left'?60:-132),edge);g.lineTo(lx,edge);g.stroke();
+      g.fillStyle='rgba('+col+','+mk+')';g.fillText(txt,lx,ly);
+    };
+    annotate('a thought',WHITE,cx,cy,26,375,'left');
+    annotate('other regions judge it',GOLD,o1.x,o1.y,775,100,'right');
+    g.textAlign='center';
   }
   /* letters */
-  g.font='600 17px "DM Sans",sans-serif';
+  g.font='600 17px "Arial",sans-serif';
   letters.forEach(l=>{
     const ox=(l.x-TX)/SC,oy=(l.y-TY)/SC,inside=hit.isPointInPath(BR,ox,oy);
     g.fillStyle=inside?'rgba('+BONE+',.5)':'rgba('+BONE+',.85)';g.fillText(l.ch,l.x,l.y);
   });
 }
 
+const ink=(day,night)=>document.documentElement.classList.contains('night')?night:day;
 function drawHist(){
   hx.clearRect(0,0,HW,HH);
   const Lm=44,Rm=10,T=14,B=22,w=HW-Lm-Rm,h=HH-T-B;
-  hx.font='11px "DM Sans",system-ui';hx.textAlign='right';hx.fillStyle='#6B655C';
-  [0,50,100].forEach(v=>{const y=T+h*(1-v/100);hx.fillText(v+'%',Lm-6,y+4);hx.strokeStyle='#D6C9AE';hx.lineWidth=1;hx.beginPath();hx.moveTo(Lm,y);hx.lineTo(Lm+w,y);hx.stroke();});
+  hx.font='11px "Arial",system-ui';hx.textAlign='right';hx.fillStyle=ink('#515d71','#a9adb5');
+  [0,50,100].forEach(v=>{const y=T+h*(1-v/100);hx.fillText(v+'%',Lm-6,y+4);hx.strokeStyle=ink('#dce1eb','#30333a');hx.lineWidth=1;hx.beginPath();hx.moveTo(Lm,y);hx.lineTo(Lm+w,y);hx.stroke();});
   hx.textAlign='left';hx.fillText('time \u2192',Lm,HH-6);
-  hx.setLineDash([5,5]);hx.strokeStyle='#2C3E5E';hx.lineWidth=2;hx.beginPath();hx.moveTo(Lm,T);hx.lineTo(Lm+w,T);hx.stroke();hx.setLineDash([]);
-  hx.fillStyle='#2C3E5E';hx.textAlign='left';hx.fillText('Capacity: stays flat',Lm+6,T+15);
+  hx.setLineDash([5,5]);hx.strokeStyle=ink('#1547ce','#93b3ff');hx.lineWidth=2;hx.beginPath();hx.moveTo(Lm,T);hx.lineTo(Lm+w,T);hx.stroke();hx.setLineDash([]);
+  hx.fillStyle=ink('#1547ce','#93b3ff');hx.textAlign='left';hx.fillText('Capacity: stays flat',Lm+6,T+15);
   if(hist.length>1){
-    hx.strokeStyle='#C2432B';hx.lineWidth=2.5;hx.beginPath();
+    hx.strokeStyle=ink('#164cbb','#ffb877');hx.lineWidth=2.5;hx.beginPath();
     hist.forEach((v,i)=>{const px=Lm+w-(hist.length-1-i)*(w/299),y=T+h*(1-v);i?hx.lineTo(px,y):hx.moveTo(px,y);});
     hx.stroke();
-    hx.fillStyle='#C2432B';hx.textAlign='right';hx.fillText('Access',Lm+w,T+h*(1-hist[hist.length-1])+16);
+    hx.fillStyle=ink('#164cbb','#ffb877');hx.textAlign='right';hx.fillText('Access',Lm+w,T+h*(1-hist[hist.length-1])+16);
   }
 }
 const verdict=a=>(a>=.9?'The brain is thinking about its own thinking. ':a>=.8?'The default is running clearly. ':a>=.55?'Part of it is getting through. ':a>=.35?'Most of it is drowned out. ':'Almost none of it reaches awareness. ')+'<em>The capacity hasn\u2019t changed.</em>';
@@ -569,10 +468,10 @@ function frame(ts){
   acc+=(m.access-acc)*.06;I+=(m.I-I)*.06;
   tired+=(S.f/100-tired)*.08;stress+=(S.c/100-stress)*.08;prac+=(S.p/100-prac)*.08;sEffV+=(m.sEff-sEffV)*.08;
   step(dt,t);draw(t);
-  if(ts-lastH>100){hist.push(acc);if(hist.length>300)hist.shift();lastH=ts;}
-  drawHist();
-  $('accV').textContent=Math.round(acc*100)+'%';$('testV').textContent=Math.round(acc*100);
-  if(ts-lastV>250){$('verdict').innerHTML=verdict(acc);lastV=ts;}
+  if(ts-lastH>100){hist.push(acc);if(hist.length>300)hist.shift();lastH=ts;drawHist();}
+  const percent=Math.round(acc*100);
+  if($('accV').textContent!==percent+'%'){$('accV').textContent=percent+'%';$('testV').textContent=percent;}
+  if(ts-lastV>250){const v=verdict(acc);if($('verdict').innerHTML!==v)$('verdict').innerHTML=v;lastV=ts;}
   if(paused){running=false;return;}
   requestAnimationFrame(frame);
 }
@@ -591,6 +490,7 @@ document.querySelectorAll('.pre').forEach(b=>{if(b.id!=='pz')b.addEventListener(
 const mqR=matchMedia('(prefers-reduced-motion: reduce)');
 const onMq=e=>setPaused(e.matches);
 if(mqR.addEventListener)mqR.addEventListener('change',onMq);else if(mqR.addListener)mqR.addListener(onMq);
+document.addEventListener('brainready',()=>{if(paused)draw(prev)});
 sync();resize();
 const m0=model();acc=m0.access;I=m0.I;tired=S.f/100;stress=S.c/100;prac=S.p/100;sEffV=m0.sEff;
 for(let i=0;i<300;i++)hist.push(acc);
@@ -599,3 +499,4 @@ ready=true;setPaused(reduce);
 </script>
 </body>
 </html>
+

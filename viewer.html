@@ -2,14 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="theme-color" content="#f8f6f3">
+<meta name="theme-color" content="#fcfcfc">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Read Online — Research Papers by Tirth Kapadia</title>
 <meta name="robots" content="noindex">
 <meta name="description" content="Read this research document by Tirth Kapadia in-browser, with page navigation, zoom, and a direct download option.">
 
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" as="style">
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
 
 <style>
 /* ===== Mobile baseline ===== */
@@ -17,13 +15,13 @@ html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
 a, button, [role="button"] { touch-action: manipulation; }
 
 :root {
-  --dark: #1B3A5C;
-  --blue: #2E75A3;
-  --light-blue: #dceef8;
+  --dark: #161719;
+  --blue: #1547ce;
+  --light-blue: #edf3ff;
   --text: #1a1a1a;
-  --muted: #5a6a7a;
-  --border: #d4dfe8;
-  --bg: #f8f6f3;
+  --muted: #57595e;
+  --border: #d8dadd;
+  --bg: #fcfcfc;
   --white: #ffffff;
   --bar-h: 56px;
 }
@@ -32,7 +30,7 @@ a, button, [role="button"] { touch-action: manipulation; }
 
 html, body {
   background: var(--bg);
-  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: Arial, sans-serif;
   color: var(--text);
   -webkit-font-smoothing: antialiased;
 }
@@ -60,7 +58,7 @@ html, body {
 }
 
 .doc-title {
-  font-family: 'EB Garamond', serif; font-size: 1rem; color: var(--dark);
+  font-family: Arial, sans-serif; font-size: 1rem; color: var(--dark);
   overflow: hidden; text-overflow: ellipsis;
   flex: 1 1 auto; min-width: 0;
 }
@@ -93,7 +91,7 @@ html, body {
 
 .dl-btn {
   font-size: 0.74rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
-  color: var(--white); background: var(--dark); text-decoration: none;
+  color: var(--white); background: var(--blue); text-decoration: none;
   padding: 0 0.9rem; height: 38px; border-radius: 4px;
   display: inline-flex; align-items: center; flex-shrink: 0;
 }
@@ -132,7 +130,7 @@ html, body { overflow-x: hidden; }
 .page canvas { display: block; width: 100%; height: 100%; }
 
 .status-msg {
-  font-family: 'EB Garamond', serif; font-size: 1.05rem; color: var(--muted);
+  font-family: Arial, sans-serif; font-size: 1.05rem; color: var(--muted);
   text-align: center; padding: 3rem 1rem;
 }
 .status-msg a { color: var(--blue); }
@@ -148,7 +146,15 @@ html, body { overflow-x: hidden; }
   .zoom-pct { display: none; }
   .zoom-btn { width: 36px; }
 }
+
+/* ===== Lamp on: dark around the page, the paper only dimmed ===== */
+html.night { --dark: #eceae4; --text: #eceae4; --muted: #a9adb5; --border: #30333a; --bg: #121317; --white: #1d1f24; --light-blue: #263250; --blue: #93b3ff; color-scheme: dark; }
+.night .dl-btn, .night .dl-btn:hover { background: #1547ce; color: #fff; }
+.night .page { background: #fff; border-color: #30333a; box-shadow: 0 2px 18px #0008; }
+.night .page::after { content: ''; position: absolute; inset: 0; background: #4a330f2b; pointer-events: none; }
 </style>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<script>document.documentElement.classList.add('js');(()=>{const follow=()=>{try{const on=localStorage.getItem('lamp')==='on',m=document.querySelector('meta[name=theme-color]');document.documentElement.classList.toggle('night',on);if(m){m.dataset.day=m.dataset.day||m.content;m.content=on?'#121317':m.dataset.day}}catch(e){}};follow();addEventListener('pageshow',e=>{if(e.persisted)follow()});addEventListener('storage',e=>{if(e.key==='lamp'||e.key===null)follow()})})()</script>
 </head>
 <body>
 

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="theme-color" content="#f8f6f3">
+<meta name="theme-color" content="#fcfcfc">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Anthropogenic Evolution and Human Choice — Tirth Kapadia</title>
@@ -61,92 +61,8 @@
 }
 </script>
 
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" as="style">
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
 
-<style>
-/* ===== Mobile baseline ===== */
-html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
-a, button, [role="button"] { touch-action: manipulation; }
-
-:root {
-  --dark: #1B3A5C; --blue: #2E75A3; --light-blue: #dceef8;
-  --text: #1a1a1a; --muted: #5a6a7a; --border: #d4dfe8;
-  --bg: #f8f6f3; --white: #ffffff; --accent: #c8dfef;
-}
-*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-html { background: var(--bg); }
-body {
-  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  background: var(--bg); color: var(--text); font-size: 16px; line-height: 1.75;
-  -webkit-font-smoothing: antialiased;
-}
-.wrap { max-width: 720px; margin: 0 auto; padding: 2.5rem 1.5rem 5rem; }
-.back-link {
-  font-size: 0.8rem; font-weight: 500; color: var(--muted); text-decoration: none;
-  letter-spacing: 0.05em; display: inline-flex; align-items: center; gap: 0.4rem;
-  margin-bottom: 2.5rem; transition: color 0.2s;
-}
-@media (hover: hover) and (pointer: fine) { .back-link:hover { color: var(--blue); } }
-.pub-top { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 1rem; }
-.pub-type {
-  font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
-  color: var(--blue); background: var(--light-blue); padding: 0.3rem 0.7rem; border-radius: 20px;
-}
-.pub-status {
-  font-size: 0.7rem; font-weight: 500; letter-spacing: 0.05em; color: var(--muted);
-  padding: 0.3rem 0.2rem;
-}
-h1 {
-  font-family: 'EB Garamond', serif; font-weight: 600; font-size: 2rem;
-  color: var(--dark); line-height: 1.3; margin-bottom: 1rem;
-}
-.oneliner {
-  font-size: 1.05rem; color: var(--muted); font-style: italic; margin-bottom: 1.75rem;
-  font-family: 'EB Garamond', serif;
-}
-.tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
-.tag {
-  font-size: 0.72rem; color: var(--dark); background: var(--white); border: 1px solid var(--border);
-  padding: 0.3rem 0.7rem; border-radius: 20px;
-}
-.abstract-label {
-  font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
-  color: var(--muted); margin-bottom: 0.75rem;
-}
-.abstract {
-  font-size: 1rem; line-height: 1.85; color: var(--text); margin-bottom: 2.5rem;
-}
-.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 3rem; }
-.btn {
-  font-size: 0.8rem; font-weight: 500; letter-spacing: 0.03em; text-decoration: none;
-  padding: 0.7rem 1.3rem; border-radius: 4px; transition: all 0.2s; display: inline-flex; align-items: center;
-}
-.btn-primary { background: var(--dark); color: var(--white); }
-@media (hover: hover) and (pointer: fine) { .btn-primary:hover { background: var(--blue); } }
-.btn-secondary { background: var(--white); color: var(--dark); border: 1px solid var(--border); }
-@media (hover: hover) and (pointer: fine) { .btn-secondary:hover { border-color: var(--blue); color: var(--blue); } }
-.engage-label {
-  font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
-  color: var(--muted); margin-bottom: 0.75rem; margin-top: 2.5rem;
-}
-.engage-block { margin-bottom: 1.75rem; }
-.engage-name { color: var(--dark); font-weight: 600; }
-.engage-affiliation { color: var(--muted); font-size: 0.85rem; }
-.engage-quote {
-  font-family: 'EB Garamond', serif; font-style: italic; color: var(--dark);
-  border-left: 3px solid var(--accent); padding-left: 1rem; margin: 0.75rem 0;
-}
-.meta-row {
-  font-size: 0.78rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 1.25rem;
-  display: flex; gap: 1.5rem; flex-wrap: wrap;
-}
-
-.faq { margin-bottom: 2.5rem; }
-.faq h3 { font-family: 'EB Garamond', serif; font-size: 1.2rem; font-weight: 500; color: var(--dark); margin: 1.4rem 0 0.35rem; line-height: 1.3; }
-.faq h3:first-child { margin-top: 0; }
-.faq p { font-size: 0.95rem; line-height: 1.8; color: var(--text); }
-</style>
+<link rel="stylesheet" href="site.css">
 <script type="application/ld+json">
 {
     "@context":  "https://schema.org",
@@ -181,45 +97,42 @@ h1 {
                    ]
 }
 </script>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>document.documentElement.classList.add('js');(()=>{const follow=()=>{try{const on=localStorage.getItem('lamp')==='on',m=document.querySelector('meta[name=theme-color]');document.documentElement.classList.toggle('night',on);if(m){m.dataset.day=m.dataset.day||m.content;m.content=on?'#121317':m.dataset.day}}catch(e){}};follow();addEventListener('pageshow',e=>{if(e.persisted)follow()});addEventListener('storage',e=>{if(e.key==='lamp'||e.key===null)follow()})})()</script>
 </head>
-<body>
-<div class="wrap">
-  <a href="/#publications" class="back-link">&larr; Back to all preprints</a>
-
-  <div class="pub-top">
-    <span class="pub-type">Research Paper</span>
+<body id="top">
+<nav aria-label="Main navigation"><a href="/">Tirth Kapadia</a><a href="/#interests">Research</a><a href="/#publications">Preprints</a><a href="/#engagement">Engagement</a><a href="/#about">About</a><a href="/#questions">Questions</a><a href="/#feedback">Feedback</a></nav>
+<main>
+<div class="paperHead"><div>
+<div class="pub-top"><span class="pub-type">Research Paper</span>
     <span class="pub-status">Open Access · Zenodo</span>
-    <span class="pub-status">Version 3</span>
-  </div>
-
-  <h1>Anthropogenic Evolution — The Third Driver of Evolutionary Change</h1>
-  <p class="oneliner">Examines human cultural, technological, and ideological choice as an understudied environmental force acting through existing evolutionary mechanisms, mainly epigenetic inheritance and genome editing — from Neanderthal interbreeding to CRISPR, dietary ideology, and the sixth mass extinction.</p>
-
-  <div class="tags">
-    <span class="tag">Evolutionary Biology</span>
+    <span class="pub-status">Version 3</span></div>
+<h1>Anthropogenic Evolution — The Third Driver of Evolutionary Change</h1>
+<p>Examines human cultural, technological, and ideological choice as an understudied environmental force acting through existing evolutionary mechanisms, mainly epigenetic inheritance and genome editing — from Neanderthal interbreeding to CRISPR, dietary ideology, and the sixth mass extinction.</p>
+<div class="actions"><a href="viewer.html?file=Anthropogenic_Evolution_V3_Tirth_Kapadia.pdf&title=Anthropogenic%20Evolution" class="btn btn-primary">Read Online</a></div>
+<div class="tags"><span class="tag">Evolutionary Biology</span>
     <span class="tag">Epigenetics</span>
     <span class="tag">CRISPR</span>
     <span class="tag">Neanderthal</span>
     <span class="tag">Lamarck</span>
-    <span class="tag">Philosophy of Biology</span>
-  </div>
-
-  <div class="abstract-label">Abstract</div>
-  <div class="abstract">
-    <p>This paper proposes Anthropogenic Evolution as a named third driver, which leads to epigenetic changes in humans themselves. 'Third driver' is used here as a naming convention rather than a claim of a mechanistically distinct evolutionary process: Anthropogenic Evolution operates through existing mechanisms, mainly epigenetic inheritance and, in the case of biotechnology, direct genome editing, rather than another category outside them. What is proposed here is the systematic documentation of human cultural and technological choice as an understudied environmental factor operating through those mechanisms, not a new biological pathway. Anthropogenic Evolution is distinguished from natural selection by three properties: Intent — deliberate human decisions, conscious or emergent from cultural systems, that alter which traits persist in a population; Speed — measurable population-level change within decades rather than thousands of generations; and Reversibility — unlike natural selection, it can be reversed, redirected, or halted through changes in human behaviour, culture, or technology.</p>
-  </div>
-
-  <div class="abstract-label">Questions people ask</div>
-  <div class="faq">
-    <h3>What is anthropogenic evolution?</h3>
-    <p>Anthropogenic evolution is evolutionary change caused by human activity. The term is not mine: researchers already use it, often for changes we cause in other species. What my paper proposes is a framework for looking at human choice itself, such as culture, diet, technology, medicine and gene editing, as a source of evolutionary pressure on humans too. It is not a new biological mechanism. It works through existing ones: natural selection in environments we create, epigenetic inheritance, and direct genome editing. How much epigenetic inheritance matters across human generations is still debated.</p>
-    <h3>How is anthropogenic evolution different from natural selection?</h3>
-    <p>Natural selection is still involved. What differs is where the pressure comes from. My paper describes three properties. Intent: the pressure comes from human decisions, deliberate or emerging from culture. Speed: change can show within decades, as with antibiotic resistance in bacteria, although a case like lactose tolerance took thousands of years. Reversibility: the pressure can be redirected or stopped by changing behaviour, culture or technology, although genetic changes that have already spread do not simply disappear.</p>
-    <h3>Are humans still evolving?</h3>
-    <p>Yes. For example, a study of women in the long running Framingham Heart Study found that natural selection is still acting on modern humans, slowly and gradually. My paper focuses on how our own choices now shape part of that pressure.</p>
-  </div>
-
-  <div class="engage-label">Academic Engagement</div>
+    <span class="tag">Philosophy of Biology</span></div>
+</div>
+<div class="book" aria-hidden="true" data-cover="3" style="--ink:#ffffff;--paper:#32393a"><span>Anthropogenic Evolution</span><svg aria-hidden="true" viewBox="0 0 200 160" fill="none" stroke="currentColor" stroke-width="1"><path d="M100 9H100" stroke-width="1.6"/><path d="M85.89 14.07H114.11" stroke-width="1.6"/><path d="M72.88 19.14H127.12" stroke-width="1.6"/><path d="M61.99 24.21H138.01" stroke-width="1.6"/><path d="M54.06 29.29H145.94" stroke-width="1.6"/><path d="M49.73 34.36H150.27" stroke-width="1.6"/><path d="M49.32 39.43H150.68" stroke-width="1.6"/><path d="M52.86 44.5H147.14" stroke-width="1.6"/><path d="M60.09 49.57H139.91" stroke-width="1.6"/><path d="M70.43 54.64H129.57" stroke-width="1.6"/><path d="M83.09 59.71H116.91" stroke-width="1.6"/><path d="M97.06 64.79H102.94" stroke-width="1.6"/><path d="M111.26 69.86H88.74" stroke-width="1.6"/><path d="M124.59 74.93H75.41" stroke-width="1.6"/><path d="M135.99 80H64.01" stroke-width="1.6"/><path d="M144.58 85.07H55.42" stroke-width="1.6"/><path d="M149.7 90.14H50.3" stroke-width="1.6"/><path d="M150.93 95.21H49.07" stroke-width="1.6"/><path d="M148.18 100.29H51.82" stroke-width="1.6"/><path d="M141.67 105.36H58.33" stroke-width="1.6"/><path d="M131.91 110.43H68.09" stroke-width="1.6"/><path d="M119.66 115.5H80.34" stroke-width="1.6"/><path d="M105.87 120.57H94.13" stroke-width="1.6"/><path d="M91.62 125.64H108.38" stroke-width="1.6"/><path d="M78.03 130.71H121.97" stroke-width="1.6"/><path d="M66.15 135.79H133.85" stroke-width="1.6"/><path d="M56.92 140.86H143.08" stroke-width="1.6"/><path d="M51.05 145.93H148.95" stroke-width="1.6"/><path d="M49 151H151" stroke-width="1.6"/><path stroke-width="3" d="M100.00 9.00 L96.00 10.42 L92.03 11.84 L88.10 13.26 L84.25 14.68 L80.49 16.10 L76.86 17.52 L73.36 18.94 L70.04 20.36 L66.89 21.78 L63.95 23.20 L61.23 24.62 L58.75 26.04 L56.53 27.46 L54.57 28.88 L52.89 30.30 L51.51 31.72 L50.42 33.14 L49.63 34.56 L49.16 35.98 L49.00 37.40 L49.15 38.82 L49.62 40.24 L50.40 41.66 L51.48 43.08 L52.86 44.50 L54.53 45.92 L56.49 47.34 L58.71 48.76 L61.18 50.18 L63.89 51.60 L66.83 53.02 L69.97 54.44 L73.30 55.86 L76.78 57.28 L80.42 58.70 L84.17 60.12 L88.02 61.54 L91.95 62.96 L95.92 64.38 L99.92 65.80 L103.92 67.22 L107.89 68.64 L111.82 70.06 L115.67 71.48 L119.43 72.90 L123.07 74.32 L126.57 75.74 L129.90 77.16 L133.05 78.58 L135.99 80.00 L138.71 81.42 L141.20 82.84 L143.43 84.26 L145.39 85.68 L147.08 87.10 L148.47 88.52 L149.56 89.94 L150.35 91.36 L150.83 92.78 L151.00 94.20 L150.85 95.62 L150.39 97.04 L149.62 98.46 L148.54 99.88 L147.17 101.30 L145.50 102.72 L143.56 104.14 L141.34 105.56 L138.87 106.98 L136.16 108.40 L133.23 109.82 L130.10 111.24 L126.77 112.66 L123.29 114.08 L119.66 115.50 L115.91 116.92 L112.06 118.34 L108.13 119.76 L104.16 121.18 L100.16 122.60 L96.16 124.02 L92.19 125.44 L88.26 126.86 L84.40 128.28 L80.64 129.70 L77.00 131.12 L73.50 132.54 L70.17 133.96 L67.02 135.38 L64.07 136.80 L61.34 138.22 L58.85 139.64 L56.61 141.06 L54.65 142.48 L52.96 143.90 L51.56 145.32 L50.46 146.74 L49.66 148.16 L49.17 149.58 L49.00 151.00"/><path stroke-width="3" d="M100.00 9.00 L104.00 10.42 L107.97 11.84 L111.90 13.26 L115.75 14.68 L119.51 16.10 L123.14 17.52 L126.64 18.94 L129.96 20.36 L133.11 21.78 L136.05 23.20 L138.77 24.62 L141.25 26.04 L143.47 27.46 L145.43 28.88 L147.11 30.30 L148.49 31.72 L149.58 33.14 L150.37 34.56 L150.84 35.98 L151.00 37.40 L150.85 38.82 L150.38 40.24 L149.60 41.66 L148.52 43.08 L147.14 44.50 L145.47 45.92 L143.51 47.34 L141.29 48.76 L138.82 50.18 L136.11 51.60 L133.17 53.02 L130.03 54.44 L126.70 55.86 L123.22 57.28 L119.58 58.70 L115.83 60.12 L111.98 61.54 L108.05 62.96 L104.08 64.38 L100.08 65.80 L96.08 67.22 L92.11 68.64 L88.18 70.06 L84.33 71.48 L80.57 72.90 L76.93 74.32 L73.43 75.74 L70.10 77.16 L66.95 78.58 L64.01 80.00 L61.29 81.42 L58.80 82.84 L56.57 84.26 L54.61 85.68 L52.92 87.10 L51.53 88.52 L50.44 89.94 L49.65 91.36 L49.17 92.78 L49.00 94.20 L49.15 95.62 L49.61 97.04 L50.38 98.46 L51.46 99.88 L52.83 101.30 L54.50 102.72 L56.44 104.14 L58.66 105.56 L61.13 106.98 L63.84 108.40 L66.77 109.82 L69.90 111.24 L73.23 112.66 L76.71 114.08 L80.34 115.50 L84.09 116.92 L87.94 118.34 L91.87 119.76 L95.84 121.18 L99.84 122.60 L103.84 124.02 L107.81 125.44 L111.74 126.86 L115.60 128.28 L119.36 129.70 L123.00 131.12 L126.50 132.54 L129.83 133.96 L132.98 135.38 L135.93 136.80 L138.66 138.22 L141.15 139.64 L143.39 141.06 L145.35 142.48 L147.04 143.90 L148.44 145.32 L149.54 146.74 L150.34 148.16 L150.83 149.58 L151.00 151.00"/></svg><small>Tirth Kapadia</small><b>04</b></div></div>
+<article>
+<div class="meta-row"><span>DOI: 10.5281/zenodo.22172179</span>
+    <span>Version 3 · 30 Aug 2026</span>
+    <span><a href="/#about" rel="author" style="color:inherit;">Tirth Kapadia</a> — Independent Researcher, India</span></div>
+<div class="chapter" id="abstract"><h2>Abstract</h2><div>
+<p>This paper proposes Anthropogenic Evolution as a named third driver, which leads to epigenetic changes in humans themselves. 'Third driver' is used here as a naming convention rather than a claim of a mechanistically distinct evolutionary process: Anthropogenic Evolution operates through existing mechanisms, mainly epigenetic inheritance and, in the case of biotechnology, direct genome editing, rather than another category outside them. What is proposed here is the systematic documentation of human cultural and technological choice as an understudied environmental factor operating through those mechanisms, not a new biological pathway. Anthropogenic Evolution is distinguished from natural selection by three properties: Intent — deliberate human decisions, conscious or emergent from cultural systems, that alter which traits persist in a population; Speed — measurable population-level change within decades rather than thousands of generations; and Reversibility — unlike natural selection, it can be reversed, redirected, or halted through changes in human behaviour, culture, or technology.</p>
+</div></div>
+<div class="chapter" id="questions"><h2>Questions people ask</h2><div>
+<details open><summary>What is anthropogenic evolution?</summary><p>Anthropogenic evolution is evolutionary change caused by human activity. The term is not mine: researchers already use it, often for changes we cause in other species. What my paper proposes is a framework for looking at human choice itself, such as culture, diet, technology, medicine and gene editing, as a source of evolutionary pressure on humans too. It is not a new biological mechanism. It works through existing ones: natural selection in environments we create, epigenetic inheritance, and direct genome editing. How much epigenetic inheritance matters across human generations is still debated.</p></details>
+<details><summary>How is anthropogenic evolution different from natural selection?</summary><p>Natural selection is still involved. What differs is where the pressure comes from. My paper describes three properties. Intent: the pressure comes from human decisions, deliberate or emerging from culture. Speed: change can show within decades, as with antibiotic resistance in bacteria, although a case like lactose tolerance took thousands of years. Reversibility: the pressure can be redirected or stopped by changing behaviour, culture or technology, although genetic changes that have already spread do not simply disappear.</p></details>
+<details><summary>Are humans still evolving?</summary><p>Yes. For example, a study of women in the long running Framingham Heart Study found that natural selection is still acting on modern humans, slowly and gradually. My paper focuses on how our own choices now shape part of that pressure.</p></details>
+</div></div>
+<div class="chapter" id="engagement"><h2>Academic Engagement</h2><div>
   <div class="engage-block">
     <p><span class="engage-name">Professor Michael Skinner</span> <span class="engage-affiliation">&middot; Eastlick Distinguished Professor, Washington State University &middot; 17 May 2026</span></p>
     <p>called the central proposal:</p>
@@ -247,19 +160,16 @@ h1 {
     <p class="engage-quote">&ldquo;Keep thinking about this kind of stuff.&rdquo;</p>
     <p>He pointed toward existing literature on guided variation and gene-culture coevolution that narrowed the paper's claim toward specific, documented biological outcomes rather than a new evolutionary category. Together, these exchanges moved the paper from claiming a new evolutionary driver to something more precise and more defensible: a documented pattern sitting in the space between Darwinian and Lamarckian inheritance.</p>
   </div>
-
-  <div class="actions">
-    <a href="viewer.html?file=Anthropogenic_Evolution_V3_Tirth_Kapadia.pdf&title=Anthropogenic%20Evolution" class="btn btn-primary">Read Online</a>
+</div></div>
+<div class="actions end"><a href="viewer.html?file=Anthropogenic_Evolution_V3_Tirth_Kapadia.pdf&title=Anthropogenic%20Evolution" class="btn btn-primary">Read Online</a>
     <a href="Anthropogenic_Evolution_V3_Tirth_Kapadia.pdf" download class="btn btn-secondary">Download PDF</a>
     <a href="anthropogenic-simulation.html" class="btn btn-secondary">Try the simulation</a>
-    <a href="https://doi.org/10.5281/zenodo.22172179" target="_blank" rel="noopener" class="btn btn-secondary">View on Zenodo</a>
-  </div>
-
-  <div class="meta-row">
-    <span>DOI: 10.5281/zenodo.22172179</span>
-    <span>Version 3 · 30 Aug 2026</span>
-    <span><a href="/" rel="author" style="color:inherit;">Tirth Kapadia</a> — Independent Researcher, India</span>
-  </div>
-</div>
+    <a href="https://doi.org/10.5281/zenodo.22172179" target="_blank" rel="noopener" class="btn btn-secondary">View on Zenodo</a></div>
+<a class="next" href="metacognition.html">Metacognition →</a>
+</article>
+</main>
+<footer><span>Tirth Kapadia · Independent Researcher · India</span><button class="motion" type="button">Pause motion</button><a href="/#publications">← Back to all preprints</a><a href="#top">Back to top ↑</a></footer>
+<script src="covers.js"></script>
+<script src="site.js"></script>
 </body>
 </html>

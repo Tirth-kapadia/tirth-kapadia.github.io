@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="theme-color" content="#f8f6f3">
+<meta name="theme-color" content="#fcfcfc">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="google-site-verification" content="JS_erRUUL8ox5MZQAk5MOiwlycO18swCe24YhIs5Vxk" />
 
@@ -45,7 +45,7 @@
       "@id": "https://tirth-kapadia.github.io/#profilepage",
       "url": "https://tirth-kapadia.github.io/",
       "name": "Tirth Kapadia — Independent Researcher",
-      "dateModified": "2026-12-24T19:00:00+05:30",
+      "dateModified": "2026-12-25T02:00:00+05:30",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://tirth-kapadia.github.io/#website"
@@ -220,817 +220,8 @@
 }
 </script>
 
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" as="style">
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
 
-<style>
-/* ===== Mobile baseline ===== */
-html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
-a, button, [role="button"] { touch-action: manipulation; }
-body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
-
-/* ===== Design Tokens ===== */
-:root {
-  --dark: #1B3A5C;
-  --blue: #2E75A3;
-  --light-blue: #dceef8;
-  --text: #1a1a1a;
-  --muted: #5a6a7a;
-  --border: #d4dfe8;
-  --bg: #f8f6f3;
-  --white: #ffffff;
-  --accent: #c8dfef;
-  --card-bg: rgba(255,255,255,0.7);
-  --nav-h: 54px;
-  --bottom-nav-h: 60px;
-}
-
-/* ===== Reset ===== */
-*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-@media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
-}
-
-html { background: var(--bg); }
-
-body {
-  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  font-size: 15px;
-  line-height: 1.75;
-  -webkit-font-smoothing: antialiased;
-}
-
-/* ===== Ambient Background (CSS-only, GPU-composited) ===== */
-.ambient {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.ambient::before,
-.ambient::after {
-  content: '';
-  position: absolute;
-  border-radius: 50%;
-  opacity: 0.35;
-  will-change: transform;
-}
-
-.ambient::before {
-  width: 600px;
-  height: 600px;
-  top: -120px;
-  right: -100px;
-  background: radial-gradient(circle, var(--light-blue) 0%, transparent 70%);
-  animation: drift1 25s ease-in-out infinite alternate;
-}
-
-.ambient::after {
-  width: 500px;
-  height: 500px;
-  bottom: -80px;
-  left: -60px;
-  background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
-  animation: drift2 30s ease-in-out infinite alternate;
-}
-
-@keyframes drift1 {
-  0% { transform: translate(0, 0) scale(1); }
-  100% { transform: translate(-80px, 60px) scale(1.1); }
-}
-
-@keyframes drift2 {
-  0% { transform: translate(0, 0) scale(1); }
-  100% { transform: translate(60px, -50px) scale(1.05); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ambient::before,
-  .ambient::after { animation: none; }
-}
-
-/* ===== Desktop Top Nav ===== */
-.top-nav {
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  z-index: 100;
-  background: rgba(248, 246, 243, 0.95);
-  border-bottom: 1px solid var(--border);
-  height: var(--nav-h);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 3rem;
-}
-
-.nav-brand {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.nav-name {
-  font-family: 'EB Garamond', serif;
-  font-size: 1.05rem;
-  font-weight: 500;
-  color: var(--dark);
-}
-
-.nav-badge {
-  font-size: 0.65rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--blue);
-  background: var(--light-blue);
-  padding: 0.2rem 0.6rem;
-  border-radius: 2px;
-}
-
-.nav-links {
-  display: flex;
-  gap: 2rem;
-  list-style: none;
-}
-
-.nav-links a {
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--muted);
-  text-decoration: none;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  transition: color 0.2s;
-}
-
-.nav-links a.active { color: var(--blue); }
-@media (hover: hover) and (pointer: fine) { .nav-links a:hover { color: var(--blue); } }
-
-/* ===== Mobile Bottom Nav ===== */
-.bottom-nav {
-  display: none;
-  position: fixed;
-  bottom: 0; left: 0; right: 0;
-  z-index: 100;
-  background: rgba(248, 246, 243, 0.97);
-  border-top: 1px solid var(--border);
-  height: var(--bottom-nav-h);
-  align-items: center;
-  justify-content: space-around;
-  padding: 0 0.5rem;
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-  transition: transform 0.3s ease;
-}
-
-.bottom-nav a {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  text-decoration: none;
-  color: var(--muted);
-  font-size: 0.6rem;
-  font-weight: 500;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  padding: 6px 8px;
-  min-width: 48px;
-  min-height: 48px;
-  justify-content: center;
-  transition: color 0.2s;
-}
-
-.bottom-nav a.active { color: var(--blue); }
-
-.bottom-nav svg {
-  width: 20px;
-  height: 20px;
-  stroke: currentColor;
-  fill: none;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.bottom-nav.hidden { transform: translateY(100%); }
-
-/* Mobile top bar (simplified, brand only) */
-.mobile-top-bar {
-  display: none;
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  z-index: 100;
-  background: rgba(248, 246, 243, 0.95);
-  border-bottom: 1px solid var(--border);
-  height: var(--nav-h);
-  align-items: center;
-  padding: 0 1.25rem;
-}
-
-/* ===== Layout ===== */
-.container {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 0 2.5rem;
-}
-
-section, header, footer {
-  position: relative;
-  z-index: 2;
-}
-
-/* ===== Hero ===== */
-.hero {
-  padding: 120px 0 80px;
-  border-bottom: 1px solid var(--border);
-}
-
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 3rem;
-  align-items: start;
-}
-
-.hero-eyebrow {
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--blue);
-  margin-bottom: 1rem;
-  opacity: 0;
-  animation: fadeUp 0.5s ease 0.1s forwards;
-}
-
-.hero h1 {
-  font-family: 'EB Garamond', serif;
-  font-size: clamp(2.8rem, 6vw, 4.5rem);
-  font-weight: 500;
-  color: var(--dark);
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-  margin-bottom: 1.25rem;
-  opacity: 0;
-  animation: fadeUp 0.6s ease 0.2s forwards;
-}
-
-.hero-desc {
-  font-size: 1rem;
-  color: var(--muted);
-  max-width: 500px;
-  line-height: 1.8;
-  margin-bottom: 2rem;
-  opacity: 0;
-  animation: fadeUp 0.6s ease 0.3s forwards;
-}
-
-.hero-orcid {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.78rem;
-  color: var(--muted);
-  background: var(--white);
-  border: 1px solid var(--border);
-  padding: 0.45rem 0.9rem;
-  border-radius: 2px;
-  text-decoration: none;
-  transition: border-color 0.2s;
-  opacity: 0;
-  animation: fadeUp 0.6s ease 0.4s forwards;
-}
-
-@media (hover: hover) and (pointer: fine) { .hero-orcid:hover { border-color: var(--blue); } }
-
-.orcid-icon {
-  width: 16px;
-  height: 16px;
-  background: #A6CE39;
-  border-radius: 50%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  font-size: 0.6rem;
-  font-weight: 700;
-  flex-shrink: 0;
-}
-
-.hero-right {
-  opacity: 0;
-  animation: fadeUp 0.6s ease 0.35s forwards;
-}
-
-.status-card {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  padding: 1.25rem 1.5rem;
-  min-width: 200px;
-  border-radius: 3px;
-}
-
-.status-label {
-  font-size: 0.65rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 0.75rem;
-}
-
-.status-item {
-  font-size: 0.82rem;
-  color: var(--text);
-  padding: 0.3rem 0;
-  border-bottom: 1px solid var(--bg);
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.status-item:last-child { border-bottom: none; }
-
-.dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--blue);
-  flex-shrink: 0;
-}
-
-.dot.green { background: #4caf7d; }
-
-/* ===== Sections ===== */
-section {
-  padding: 5rem 0;
-  border-bottom: 1px solid var(--border);
-}
-
-.section-header {
-  display: flex;
-  align-items: baseline;
-  gap: 1rem;
-  margin-bottom: 2.5rem;
-}
-
-.section-label {
-  font-size: 0.68rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--blue);
-}
-
-.section-line {
-  flex: 1;
-  height: 1px;
-  background: var(--border);
-}
-
-/* ===== Research Interests ===== */
-.interests-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-}
-
-.interest-item {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  padding: 1.25rem 1.5rem;
-  border-radius: 3px;
-  transition: border-color 0.2s;
-}
-
-@media (hover: hover) and (pointer: fine) { .interest-item:hover {
-  border-color: var(--blue);
-} }
-
-.interest-q {
-  font-family: 'EB Garamond', serif;
-  font-size: 1.05rem;
-  color: var(--dark);
-  line-height: 1.5;
-  margin-bottom: 0.4rem;
-}
-
-.interest-field {
-  font-size: 0.72rem;
-  color: var(--muted);
-  letter-spacing: 0.06em;
-}
-
-/* ===== Publications ===== */
-.pub-list { display: grid; gap: 1.25rem; }
-
-.pub-card {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  padding: 1.75rem 2.25rem;
-  border-radius: 3px;
-  transition: border-color 0.2s, transform 0.2s;
-}
-
-@media (hover: hover) and (pointer: fine) { .pub-card:hover {
-  border-color: var(--blue);
-  transform: translateY(-2px);
-} }
-
-.pub-top {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 0.9rem;
-  flex-wrap: wrap;
-}
-
-.pub-type {
-  font-size: 0.65rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--blue);
-  background: var(--light-blue);
-  padding: 0.22rem 0.65rem;
-  border-radius: 2px;
-}
-
-.pub-status {
-  font-size: 0.65rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #4caf7d;
-  background: #eaf7f0;
-  padding: 0.22rem 0.65rem;
-  border-radius: 2px;
-}
-
-.pub-card h3 {
-  font-family: 'EB Garamond', serif;
-  font-size: 1.2rem;
-  font-weight: 500;
-  color: var(--dark);
-  line-height: 1.4;
-  margin-bottom: 0.5rem;
-}
-
-.pub-oneliner {
-  font-size: 0.88rem;
-  color: var(--muted);
-  line-height: 1.7;
-  margin-bottom: 0.9rem;
-  max-width: 640px;
-}
-
-.pub-taglist {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-bottom: 1.1rem;
-}
-
-.pub-tag {
-  font-size: 0.65rem;
-  font-weight: 500;
-  letter-spacing: 0.07em;
-  color: var(--muted);
-  background: var(--bg);
-  border: 1px solid var(--border);
-  padding: 0.2rem 0.6rem;
-  border-radius: 2px;
-}
-
-.friston-note {
-  font-size: 0.8rem;
-  color: var(--blue);
-  background: var(--light-blue);
-  padding: 0.6rem 0.9rem;
-  border-left: 2px solid var(--blue);
-  margin-bottom: 1rem;
-  line-height: 1.6;
-  border-radius: 0 2px 2px 0;
-}
-
-.pub-meta {
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-  flex-wrap: wrap;
-}
-
-.pub-link {
-  font-size: 0.78rem;
-  font-weight: 500;
-  color: var(--blue);
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  transition: gap 0.2s;
-}
-
-@media (hover: hover) and (pointer: fine) { .pub-link:hover { gap: 0.55rem; } }
-.pub-link::after { content: '→'; }
-
-.pub-doi { font-size: 0.75rem; color: #aaa; font-family: monospace; }
-.pub-year { font-size: 0.75rem; color: #bbb; }
-
-/* ===== Engagement ===== */
-.engage-narrative {
-  max-width: 720px;
-  font-size: 0.98rem;
-  line-height: 1.85;
-  color: var(--text);
-}
-
-.engage-narrative p { margin-bottom: 1.6rem; }
-
-.engage-name {
-  font-family: 'EB Garamond', serif;
-  color: var(--dark);
-  font-size: 1.05rem;
-  font-weight: 600;
-}
-
-.engage-affiliation {
-  font-size: 0.8rem;
-  color: var(--blue);
-}
-
-.engage-quote {
-  border-left: 2px solid var(--blue);
-  background: var(--light-blue);
-  padding: 0.9rem 1.3rem;
-  margin: 0 0 1.2rem 0;
-  font-family: 'EB Garamond', serif;
-  font-style: italic;
-  font-size: 1.02rem;
-  color: var(--dark);
-  border-radius: 0 2px 2px 0;
-}
-
-/* ===== About ===== */
-.about-body {
-  font-family: 'EB Garamond', serif;
-  font-size: 1.25rem;
-  line-height: 1.9;
-  color: var(--text);
-  max-width: 680px;
-}
-
-.about-body p + p { margin-top: 1.25rem; }
-
-.about-grid {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 4rem;
-  align-items: start;
-}
-
-.about-sidebar { margin-top: 0.5rem; }
-.sidebar-block { margin-bottom: 2rem; }
-
-.sidebar-title {
-  font-size: 0.68rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 0.75rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 1px solid var(--border);
-}
-
-.sidebar-item {
-  font-size: 0.82rem;
-  color: var(--text);
-  padding: 0.25rem 0;
-}
-
-.sidebar-item span { color: var(--muted); font-size: 0.75rem; }
-
-.sidebar-item a {
-  color: var(--blue);
-  text-decoration: none;
-  font-size: 0.82rem;
-}
-
-@media (hover: hover) and (pointer: fine) { .sidebar-item a:hover { text-decoration: underline; } }
-
-/* ===== Feedback Form ===== */
-.form-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.1rem;
-  margin-bottom: 1.1rem;
-}
-
-.form-field {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-
-.form-field.full { grid-column: 1 / -1; }
-
-label {
-  font-size: 0.68rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-input, textarea, select {
-  font-family: 'DM Sans', sans-serif;
-  font-size: 16px;
-  padding: 0.7rem 0.9rem;
-  border: 1px solid var(--border);
-  background: var(--bg);
-  color: var(--text);
-  outline: none;
-  transition: border-color 0.2s;
-  border-radius: 2px;
-  width: 100%;
-}
-
-input:focus, textarea:focus, select:focus {
-  border-color: var(--blue);
-  background: var(--white);
-}
-
-textarea { resize: vertical; min-height: 140px; }
-
-.form-wrap {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  padding: 2.25rem 2.5rem;
-  max-width: 640px;
-  border-radius: 3px;
-}
-
-.feedback-desc {
-  font-size: 0.95rem;
-  color: var(--muted);
-  line-height: 1.8;
-  margin-bottom: 2rem;
-  max-width: 500px;
-}
-
-.submit-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-top: 1.25rem;
-}
-
-.submit-btn {
-  padding: 0.75rem 2.25rem;
-  background: var(--dark);
-  color: var(--white);
-  border: none;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 0.8rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: background 0.2s;
-  border-radius: 2px;
-  min-height: 48px;
-}
-
-@media (hover: hover) and (pointer: fine) { .submit-btn:hover { background: var(--blue); } }
-.submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-
-.form-note { font-size: 0.73rem; color: #bbb; }
-
-.success-msg {
-  display: none;
-  margin-top: 1.25rem;
-  padding: 0.9rem 1.1rem;
-  background: #eaf7f0;
-  border: 1px solid #b5dbb9;
-  color: #2d6e35;
-  font-size: 0.85rem;
-  border-radius: 2px;
-}
-
-/* ===== Footer ===== */
-footer {
-  padding: 2.5rem 0;
-}
-
-.footer-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-
-.footer-left {
-  font-family: 'EB Garamond', serif;
-  font-size: 0.95rem;
-  color: var(--dark);
-}
-
-.footer-right {
-  font-size: 0.72rem;
-  color: #bbb;
-}
-
-/* ===== Scroll Animations ===== */
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.reveal {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.3s ease, transform 0.3s ease;
-}
-
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; transition: none; }
-  .hero-eyebrow, .hero h1, .hero-desc, .hero-orcid, .hero-right {
-    opacity: 1; animation: none;
-  }
-}
-
-/* ===== TABLET: 600–899px ===== */
-@media (max-width: 899px) {
-  .top-nav { padding: 0 1.5rem; }
-  .nav-links { gap: 1.2rem; }
-  .container { padding: 0 1.5rem; }
-  .hero-grid { grid-template-columns: 1fr; gap: 1.5rem; }
-  .about-grid { grid-template-columns: 1fr; gap: 2rem; }
-  .hero h1 { font-size: 2.8rem; }
-}
-
-/* ===== PHONE: <600px ===== */
-@media (max-width: 599px) {
-  /* Switch navigation */
-  .top-nav { display: none; }
-  .mobile-top-bar { display: flex; }
-  .bottom-nav { display: flex; }
-
-  /* Adjust body padding for bottom nav */
-  body { padding-bottom: var(--bottom-nav-h); }
-
-  .hero { padding: 80px 0 50px; }
-  .hero h1 { font-size: clamp(2.2rem, 10vw, 2.8rem); }
-  .container { padding: 0 1.25rem; }
-
-  .hero-grid { grid-template-columns: 1fr; gap: 1.5rem; }
-  .hero-right { display: block; }
-  .status-card { min-width: auto; }
-
-  .interests-grid { grid-template-columns: 1fr; }
-  .about-grid { grid-template-columns: 1fr; gap: 2rem; }
-
-  section { padding: 3rem 0; }
-
-  .pub-card { padding: 1.25rem 1.5rem; }
-  .pub-card:hover { transform: none; }
-
-  .form-grid { grid-template-columns: 1fr; }
-  .form-wrap { padding: 1.5rem; }
-
-  /* Ambient background simpler on mobile */
-  .ambient::before { width: 350px; height: 350px; }
-  .ambient::after { width: 300px; height: 300px; }
-
-  /* Engagement section responsive */
-  .engage-narrative { font-size: 0.92rem; }
-}
-
-/* Desktop nav-links visibility on phone */
-@media (max-width: 599px) {
-  .nav-links { display: none; }
-}
-
-/* Questions people ask */
-.qa { max-width: 760px; }
-.qa h3 { font-size: 1.05rem; font-weight: 600; color: var(--dark); margin: 1.4rem 0 0.4rem; }
-.qa h3:first-child { margin-top: 0; }
-.qa p { color: var(--text); line-height: 1.75; }
-</style>
+<link rel="stylesheet" href="site.css">
 <script type="application/ld+json">
 {
     "@context":  "https://schema.org",
@@ -1057,502 +248,216 @@ footer {
                    ]
 }
 </script>
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>document.documentElement.classList.add('js');(()=>{const follow=()=>{try{const on=localStorage.getItem('lamp')==='on',m=document.querySelector('meta[name=theme-color]');document.documentElement.classList.toggle('night',on);if(m){m.dataset.day=m.dataset.day||m.content;m.content=on?'#121317':m.dataset.day}}catch(e){}};follow();addEventListener('pageshow',e=>{if(e.persisted)follow()});addEventListener('storage',e=>{if(e.key==='lamp'||e.key===null)follow()})})()</script>
 </head>
-<body>
-
-<!-- Ambient CSS background — zero JS, GPU-composited -->
-<div class="ambient" aria-hidden="true"></div>
-
-<!-- ===== Desktop Top Navigation ===== -->
-<nav class="top-nav" aria-label="Main navigation">
-  <div class="nav-brand">
-    <span class="nav-name">Tirth Kapadia</span>
-    <span class="nav-badge">Independent Researcher</span>
-  </div>
-  <ul class="nav-links">
-    <li><a href="#interests">Research</a></li>
-    <li><a href="#publications">Preprints</a></li>
-    <li><a href="#engagement">Engagement</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#feedback">Feedback</a></li>
-  </ul>
-</nav>
-
-<!-- ===== Mobile Top Bar (brand only) ===== -->
-<div class="mobile-top-bar" aria-hidden="true">
-  <div class="nav-brand">
-    <span class="nav-name">Tirth Kapadia</span>
-    <span class="nav-badge">Researcher</span>
-  </div>
-</div>
-
-<!-- ===== Mobile Bottom Navigation ===== -->
-<nav class="bottom-nav" id="bottomNav" aria-label="Mobile navigation">
-  <a href="#interests">
-    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2a10 10 0 0 1 0 20 10 10 0 0 1 0-20"/><path d="M2 12h4M18 12h4M12 2v4M12 18v4"/></svg>
-    Research
-  </a>
-  <a href="#publications">
-    <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-    Papers
-  </a>
-  <a href="#engagement">
-    <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-    Engage
-  </a>
-  <a href="#about">
-    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
-    About
-  </a>
-  <a href="#feedback">
-    <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-    Feedback
-  </a>
-</nav>
-
-<!-- ===== Hero Section ===== -->
-<header class="hero">
-  <div class="container">
-    <div class="hero-grid">
-      <div>
-        <p class="hero-eyebrow">Neuroscience · Philosophy of Mind · Consciousness</p>
-        <h1>Tirth<br>Kapadia</h1>
-        <p class="hero-desc">
-          Independent researcher working on consciousness, anomalous perception, and evolutionary neuroscience — developed through correspondence with researchers who corrected the work, and revised accordingly. Based in India.
-        </p>
-        <a href="https://orcid.org/0009-0002-1330-8664" target="_blank" rel="noopener" class="hero-orcid">
-          <span class="orcid-icon">iD</span>
-          ORCID: 0009-0002-1330-8664
-        </a>
-      </div>
-      <div class="hero-right">
-        <div class="status-card">
-          <p class="status-label">Current Status</p>
-          <div class="status-item">
-            <span class="dot green"></span>
-            6 Preprints &amp; Essays · Open Access (not peer-reviewed)
-          </div>
-          <div class="status-item">
-            <span class="dot"></span>
-            Working on a Book Manuscript
-          </div>
-          <div class="status-item">
-            <span class="dot"></span>
-            India · 2026
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</header>
+<body id="top">
+<nav aria-label="Main navigation"><a href="/">Tirth Kapadia</a><a href="#interests">Research</a><a href="#preprints">Preprints</a><a href="#engagement">Engagement</a><a href="#about">About</a><a href="#questions">Questions</a><a href="#feedback">Feedback</a></nav>
 
 <main>
+<div class="hero" id="publications">
+<p class="eyebrow">Neuroscience · Philosophy of Mind · Consciousness</p>
+<h1><span>Tirth</span> <span>Kapadia</span></h1>
+<p class="lead">Independent researcher working on consciousness, anomalous perception, and evolutionary neuroscience — developed through correspondence with researchers who corrected the work, and revised accordingly. Based in India.</p>
+<div id="library" role="group" aria-label="Bookshelf: six preprints and essays, and one unfinished book">
+<div class="row one"><button id="lamp" type="button" aria-pressed="false" aria-label="Lamp: dark page"><svg class="stand" aria-hidden="true" viewBox="0 0 114 200" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><defs><linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dc9c"/><stop offset=".42" stop-color="#cf9b3d"/><stop offset="1" stop-color="#7d5318"/></linearGradient></defs><path d="M36 190L14 106L59 35"/><path d="M4 198q0-9 11-9h42q11 0 11 9z" fill="currentColor" stroke="none"/><circle cx="14" cy="106" r="5" fill="currentColor" stroke="none"/><g transform="translate(58 34) rotate(-24) scale(1.12) translate(-62 -50)"><g class="head" stroke="none"><circle class="bulb" cx="87.5" cy="76" r="11"/><path class="shade" d="M60 42q9-10 19-4l5 6q23 5 26 25l-41 25q-13-14-6-35l-5-6q-3-6 2-11z"/></g></g></svg><svg class="arm" aria-hidden="true" viewBox="0 0 284 144" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="brass2" x1="0" y1="0" x2="1" y2=".35"><stop offset="0" stop-color="#f6dc9c"/><stop offset=".45" stop-color="#cf9b3d"/><stop offset="1" stop-color="#7d5318"/></linearGradient></defs><path d="M8 58L70 16L142 48"/><rect x="0" y="34" width="8" height="48" rx="4" fill="currentColor" stroke="none"/><circle cx="70" cy="16" r="5" fill="currentColor" stroke="none"/><circle class="bulb" cx="142" cy="98" r="11.500" stroke="none"/><path class="shade" stroke="none" d="M104 100C105 74 119 62 131 59L131 47Q142 38 153 47L153 59C165 62 179 74 180 100Z"/></svg><span class="gloom"></span><span class="beam"></span></button>
+<a class="vol" href="anomalous-presence-perception.html" data-cover="0" data-read="viewer.html?file=Anomalous_Presence_Perception_Hypothesis_Tirth_KapadiaV3.pdf&title=Neurological%20and%20Thermodynamic%20Mechanisms%20Underlying%20Anomalous%20Presence%20Perception" aria-label="Anomalous Presence Perception" style="--ink:#fff;--paper:#1547ce;--t:.235;--tall:1;--fs:7.2cqh;--i:0"><span class="box"><span class="spine"><i>Anomalous Presence Perception</i><em data-cover="0"><svg aria-hidden="true" viewBox="20 0 150 155" fill="none" stroke="currentColor" stroke-width="5"><path opacity=".35" transform="translate(-26 0)" d="M63 150 Q75 133 63 116 C4 28 121 -17 144 55 L142 64 L155 84 Q156 87 143 88 L145 96 L140 99 L143 103 L139 107 Q142 125 126 123 L108 120 Q104 135 114 150"/><path opacity=".6" transform="translate(-13 0)" d="M63 150 Q75 133 63 116 C4 28 121 -17 144 55 L142 64 L155 84 Q156 87 143 88 L145 96 L140 99 L143 103 L139 107 Q142 125 126 123 L108 120 Q104 135 114 150"/><path d="M63 150 Q75 133 63 116 C4 28 121 -17 144 55 L142 64 L155 84 Q156 87 143 88 L145 96 L140 99 L143 103 L139 107 Q142 125 126 123 L108 120 Q104 135 114 150"/></svg>01</em></span><span class="book" data-cover="0"><span>Anomalous Presence Perception</span><svg aria-hidden="true" viewBox="0 0 200 160" fill="none" stroke="currentColor" stroke-width="1"><path transform="translate(-27 0)" opacity="0.22" d="M63 150 Q75 133 63 116 C4 28 121 -17 144 55 L142 64 L155 84 Q156 87 143 88 L145 96 L140 99 L143 103 L139 107 Q142 125 126 123 L108 120 Q104 135 114 150"/><path transform="translate(-24 0)" opacity="0.27" d="M63 150 Q75 133 63 116 C4 28 121 -17 144 55 L142 64 L155 84 Q156 87 143 88 L145 96 L140 99 L143 103 L139 107 Q142 125 126 123 L108 120 Q104 135 114 150"/><path transform="translate(-21 0)" opacity="0.32" d="M63 150 Q75 133 63 116 C4 28 121 -17 144 55 L142 64 L155 84 Q156 87 143 88 L145 96 L140 99 L143 103 L139 107 Q142 125 126 123 L108 120 Q104 135 114 150"/><path transform="translate(-18 0)" opacity="0.38" d="M63 150 Q75 133 63 116 C4 28 121 -17 144 55 L142 64 L155 84 Q156 87 143 88 L145 96 L140 99 L143 103 L139 107 Q142 125 126 123 L108 120 Q104 135 114 150"/><path transform="translate(-15 0)" opacity="0.43" d="M63 150 Q75 133 63 116 C4 28 121 -17 144 55 L142 64 L155 84 Q156 87 143 88 L145 96 L140 99 L143 103 L139 107 Q142 125 126 123 L108 120 Q104 135 114 150"/><path transform="translate(-12 0)" opacity="0.48" d="M63 150 Q75 133 63 116 C4 28 121 -17 144 55 L142 64 L155 84 Q156 87 143 88 L145 96 L140 99 L143 103 L139 107 Q142 125 126 123 L108 120 Q104 135 114 150"/><path transform="translate(-9 0)" opacity="0.53" d="M63 150 Q75 133 63 116 C4 28 121 -17 144 55 L142 64 L155 84 Q156 87 143 88 L145 96 L140 99 L143 103 L139 107 Q142 125 126 123 L108 120 Q104 135 114 150"/><path transform="translate(-6 0)" opacity="0.58" d="M63 150 Q75 133 63 116 C4 28 121 -17 144 55 L142 64 L155 84 Q156 87 143 88 L145 96 L140 99 L143 103 L139 107 Q142 125 126 123 L108 120 Q104 135 114 150"/><path transform="translate(-3 0)" opacity="0.64" d="M63 150 Q75 133 63 116 C4 28 121 -17 144 55 L142 64 L155 84 Q156 87 143 88 L145 96 L140 99 L143 103 L139 107 Q142 125 126 123 L108 120 Q104 135 114 150"/><path transform="translate(0 0)" opacity="0.69" d="M63 150 Q75 133 63 116 C4 28 121 -17 144 55 L142 64 L155 84 Q156 87 143 88 L145 96 L140 99 L143 103 L139 107 Q142 125 126 123 L108 120 Q104 135 114 150"/><path transform="translate(3 0)" opacity="0.74" d="M63 150 Q75 133 63 116 C4 28 121 -17 144 55 L142 64 L155 84 Q156 87 143 88 L145 96 L140 99 L143 103 L139 107 Q142 125 126 123 L108 120 Q104 135 114 150"/><path transform="translate(6 0)" opacity="0.79" d="M63 150 Q75 133 63 116 C4 28 121 -17 144 55 L142 64 L155 84 Q156 87 143 88 L145 96 L140 99 L143 103 L139 107 Q142 125 126 123 L108 120 Q104 135 114 150"/><path transform="translate(9 0)" opacity="0.84" d="M63 150 Q75 133 63 116 C4 28 121 -17 144 55 L142 64 L155 84 Q156 87 143 88 L145 96 L140 99 L143 103 L139 107 Q142 125 126 123 L108 120 Q104 135 114 150"/><path transform="translate(12 0)" opacity="0.90" d="M63 150 Q75 133 63 116 C4 28 121 -17 144 55 L142 64 L155 84 Q156 87 143 88 L145 96 L140 99 L143 103 L139 107 Q142 125 126 123 L108 120 Q104 135 114 150"/><path transform="translate(15 0)" opacity="0.95" d="M63 150 Q75 133 63 116 C4 28 121 -17 144 55 L142 64 L155 84 Q156 87 143 88 L145 96 L140 99 L143 103 L139 107 Q142 125 126 123 L108 120 Q104 135 114 150"/><path transform="translate(18 0)" opacity="1.00" d="M63 150 Q75 133 63 116 C4 28 121 -17 144 55 L142 64 L155 84 Q156 87 143 88 L145 96 L140 99 L143 103 L139 107 Q142 125 126 123 L108 120 Q104 135 114 150"/></svg><small>Tirth Kapadia</small><b>01</b></span></span></a>
+<a class="vol" href="consciousness-accident-and-its-cost.html" data-cover="1" data-read="viewer.html?file=Consciousness_The_Accident_and_Its_Cost_Tirth_Kapadia.pdf&title=Consciousness%3F" aria-label="Consciousness? — The Accident and Its Cost" style="--ink:#eee;--paper:#1b1c1e;--t:.165;--tall:.95;--fs:8.8cqh;--i:1"><span class="box"><span class="spine"><i>Consciousness?</i><em data-cover="1"><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 20Q20 1 39 20Q20 39 1 20Z"/><circle cx="20" cy="20" r="7.500"/><circle cx="20" cy="20" r="3" fill="currentColor"/></svg>02</em></span><span class="book" data-cover="1"><span>Consciousness?</span><svg aria-hidden="true" viewBox="0 0 200 160" fill="none" stroke="currentColor" stroke-width="0.65"><path d="M5 80 Q100 80 195 80 Q100 80 5 80Z"/><path d="M5 80 Q100 75.68 195 80 Q100 84.32 5 80Z"/><path d="M5 80 Q100 71.36 195 80 Q100 88.64 5 80Z"/><path d="M5 80 Q100 67.04 195 80 Q100 92.96 5 80Z"/><path d="M5 80 Q100 62.71 195 80 Q100 97.29 5 80Z"/><path d="M5 80 Q100 58.39 195 80 Q100 101.61 5 80Z"/><path d="M5 80 Q100 54.07 195 80 Q100 105.93 5 80Z"/><path d="M5 80 Q100 49.75 195 80 Q100 110.25 5 80Z"/><path d="M5 80 Q100 45.43 195 80 Q100 114.57 5 80Z"/><path d="M5 80 Q100 41.11 195 80 Q100 118.89 5 80Z"/><path d="M5 80 Q100 36.79 195 80 Q100 123.21 5 80Z"/><path d="M5 80 Q100 32.46 195 80 Q100 127.54 5 80Z"/><path d="M5 80 Q100 28.14 195 80 Q100 131.86 5 80Z"/><path d="M5 80 Q100 23.82 195 80 Q100 136.18 5 80Z"/><path d="M5 80 Q100 19.5 195 80 Q100 140.5 5 80Z"/><path d="M5 80 Q100 15.18 195 80 Q100 144.82 5 80Z"/><path d="M5 80 Q100 10.86 195 80 Q100 149.14 5 80Z"/><path d="M5 80 Q100 6.54 195 80 Q100 153.46 5 80Z"/><path d="M5 80 Q100 2.21 195 80 Q100 157.79 5 80Z"/><path d="M5 80 Q100 -2.11 195 80 Q100 162.11 5 80Z"/><path d="M5 80 Q100 -6.43 195 80 Q100 166.43 5 80Z"/><path d="M5 80 Q100 -10.75 195 80 Q100 170.75 5 80Z"/><path d="M5 80 Q100 -15.07 195 80 Q100 175.07 5 80Z"/><path d="M5 80 Q100 -19.39 195 80 Q100 179.39 5 80Z"/><path d="M5 80 Q100 -23.71 195 80 Q100 183.71 5 80Z"/><path d="M5 80 Q100 -28.04 195 80 Q100 188.04 5 80Z"/><path d="M5 80 Q100 -32.36 195 80 Q100 192.36 5 80Z"/><path d="M5 80 Q100 -36.68 195 80 Q100 196.68 5 80Z"/><path d="M5 80 Q100 -41 195 80 Q100 201 5 80Z"/><circle cx="100" cy="80" r="43" fill="#1b1c1e"/><circle cx="100" cy="80" r="36" stroke-width="5"/><circle cx="100" cy="80" r="25" fill="#eee"/><circle cx="110" cy="69" r="7" fill="#1b1c1e"/></svg><small>Tirth Kapadia</small><b>02</b></span></span></a></div>
+<div class="row two"><a class="vol" href="proposed-research-directions.html" data-cover="2" data-read="viewer.html?file=Proposed_Research_Directions_Tirth_Kapadia.pdf&title=Proposed%20Research%20Directions" aria-label="Proposed Research Directions" style="--ink:#12203a;--paper:#d9e3f1;--t:.2;--tall:.86;--fs:7.4cqh;--i:2"><span class="box"><span class="spine"><i>Proposed Research Directions</i><em data-cover="2"><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="20" cy="20" r="15" stroke-width="1"/><path d="M0 24H11L15 14L20 31L25 7L29 24H40"/></svg>03</em></span><span class="book" data-cover="2"><span>Proposed Research Directions</span><svg aria-hidden="true" viewBox="0 0 200 160" fill="none" stroke="currentColor" stroke-width="1"><path d="M45 16v128 M36 25h128" opacity=".35"/><path d="M55 16v128 M36 35h128" opacity=".35"/><path d="M65 16v128 M36 45h128" opacity=".35"/><path d="M75 16v128 M36 55h128" opacity=".35"/><path d="M85 16v128 M36 65h128" opacity=".35"/><path d="M95 16v128 M36 75h128" opacity=".35"/><path d="M105 16v128 M36 85h128" opacity=".35"/><path d="M115 16v128 M36 95h128" opacity=".35"/><path d="M125 16v128 M36 105h128" opacity=".35"/><path d="M135 16v128 M36 115h128" opacity=".35"/><path d="M145 16v128 M36 125h128" opacity=".35"/><path d="M155 16v128 M36 135h128" opacity=".35"/><circle cx="100" cy="80" r="53"/><circle cx="100" cy="80" r="36"/><path d="M20 80h160M100 0v160"/><path d="M17 98H65L76 66L87 112L100 32L113 104L124 70L134 98H183" stroke-width="3"/></svg><small>Tirth Kapadia</small><b>03</b></span></span></a>
+<a class="vol" href="anthropogenic-evolution.html" data-cover="3" data-read="viewer.html?file=Anthropogenic_Evolution_V3_Tirth_Kapadia.pdf&title=Anthropogenic%20Evolution" aria-label="Anthropogenic Evolution" style="--ink:#ffffff;--paper:#32393a;--t:.19;--tall:.98;--fs:7.8cqh;--i:3"><span class="box"><span class="spine"><i>Anthropogenic Evolution</i><em data-cover="3"><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 0C10 12 30 12 30 20S10 28 10 40M30 0C30 12 10 12 10 20S30 28 30 40"/><path d="M12 5H28M12 20H28M12 35H28" stroke-width="1.200"/></svg>04</em></span><span class="book" data-cover="3"><span>Anthropogenic Evolution</span><svg aria-hidden="true" viewBox="0 0 200 160" fill="none" stroke="currentColor" stroke-width="1"><path d="M100 9H100" stroke-width="1.6"/><path d="M85.89 14.07H114.11" stroke-width="1.6"/><path d="M72.88 19.14H127.12" stroke-width="1.6"/><path d="M61.99 24.21H138.01" stroke-width="1.6"/><path d="M54.06 29.29H145.94" stroke-width="1.6"/><path d="M49.73 34.36H150.27" stroke-width="1.6"/><path d="M49.32 39.43H150.68" stroke-width="1.6"/><path d="M52.86 44.5H147.14" stroke-width="1.6"/><path d="M60.09 49.57H139.91" stroke-width="1.6"/><path d="M70.43 54.64H129.57" stroke-width="1.6"/><path d="M83.09 59.71H116.91" stroke-width="1.6"/><path d="M97.06 64.79H102.94" stroke-width="1.6"/><path d="M111.26 69.86H88.74" stroke-width="1.6"/><path d="M124.59 74.93H75.41" stroke-width="1.6"/><path d="M135.99 80H64.01" stroke-width="1.6"/><path d="M144.58 85.07H55.42" stroke-width="1.6"/><path d="M149.7 90.14H50.3" stroke-width="1.6"/><path d="M150.93 95.21H49.07" stroke-width="1.6"/><path d="M148.18 100.29H51.82" stroke-width="1.6"/><path d="M141.67 105.36H58.33" stroke-width="1.6"/><path d="M131.91 110.43H68.09" stroke-width="1.6"/><path d="M119.66 115.5H80.34" stroke-width="1.6"/><path d="M105.87 120.57H94.13" stroke-width="1.6"/><path d="M91.62 125.64H108.38" stroke-width="1.6"/><path d="M78.03 130.71H121.97" stroke-width="1.6"/><path d="M66.15 135.79H133.85" stroke-width="1.6"/><path d="M56.92 140.86H143.08" stroke-width="1.6"/><path d="M51.05 145.93H148.95" stroke-width="1.6"/><path d="M49 151H151" stroke-width="1.6"/><path stroke-width="3" d="M100.00 9.00 L96.00 10.42 L92.03 11.84 L88.10 13.26 L84.25 14.68 L80.49 16.10 L76.86 17.52 L73.36 18.94 L70.04 20.36 L66.89 21.78 L63.95 23.20 L61.23 24.62 L58.75 26.04 L56.53 27.46 L54.57 28.88 L52.89 30.30 L51.51 31.72 L50.42 33.14 L49.63 34.56 L49.16 35.98 L49.00 37.40 L49.15 38.82 L49.62 40.24 L50.40 41.66 L51.48 43.08 L52.86 44.50 L54.53 45.92 L56.49 47.34 L58.71 48.76 L61.18 50.18 L63.89 51.60 L66.83 53.02 L69.97 54.44 L73.30 55.86 L76.78 57.28 L80.42 58.70 L84.17 60.12 L88.02 61.54 L91.95 62.96 L95.92 64.38 L99.92 65.80 L103.92 67.22 L107.89 68.64 L111.82 70.06 L115.67 71.48 L119.43 72.90 L123.07 74.32 L126.57 75.74 L129.90 77.16 L133.05 78.58 L135.99 80.00 L138.71 81.42 L141.20 82.84 L143.43 84.26 L145.39 85.68 L147.08 87.10 L148.47 88.52 L149.56 89.94 L150.35 91.36 L150.83 92.78 L151.00 94.20 L150.85 95.62 L150.39 97.04 L149.62 98.46 L148.54 99.88 L147.17 101.30 L145.50 102.72 L143.56 104.14 L141.34 105.56 L138.87 106.98 L136.16 108.40 L133.23 109.82 L130.10 111.24 L126.77 112.66 L123.29 114.08 L119.66 115.50 L115.91 116.92 L112.06 118.34 L108.13 119.76 L104.16 121.18 L100.16 122.60 L96.16 124.02 L92.19 125.44 L88.26 126.86 L84.40 128.28 L80.64 129.70 L77.00 131.12 L73.50 132.54 L70.17 133.96 L67.02 135.38 L64.07 136.80 L61.34 138.22 L58.85 139.64 L56.61 141.06 L54.65 142.48 L52.96 143.90 L51.56 145.32 L50.46 146.74 L49.66 148.16 L49.17 149.58 L49.00 151.00"/><path stroke-width="3" d="M100.00 9.00 L104.00 10.42 L107.97 11.84 L111.90 13.26 L115.75 14.68 L119.51 16.10 L123.14 17.52 L126.64 18.94 L129.96 20.36 L133.11 21.78 L136.05 23.20 L138.77 24.62 L141.25 26.04 L143.47 27.46 L145.43 28.88 L147.11 30.30 L148.49 31.72 L149.58 33.14 L150.37 34.56 L150.84 35.98 L151.00 37.40 L150.85 38.82 L150.38 40.24 L149.60 41.66 L148.52 43.08 L147.14 44.50 L145.47 45.92 L143.51 47.34 L141.29 48.76 L138.82 50.18 L136.11 51.60 L133.17 53.02 L130.03 54.44 L126.70 55.86 L123.22 57.28 L119.58 58.70 L115.83 60.12 L111.98 61.54 L108.05 62.96 L104.08 64.38 L100.08 65.80 L96.08 67.22 L92.11 68.64 L88.18 70.06 L84.33 71.48 L80.57 72.90 L76.93 74.32 L73.43 75.74 L70.10 77.16 L66.95 78.58 L64.01 80.00 L61.29 81.42 L58.80 82.84 L56.57 84.26 L54.61 85.68 L52.92 87.10 L51.53 88.52 L50.44 89.94 L49.65 91.36 L49.17 92.78 L49.00 94.20 L49.15 95.62 L49.61 97.04 L50.38 98.46 L51.46 99.88 L52.83 101.30 L54.50 102.72 L56.44 104.14 L58.66 105.56 L61.13 106.98 L63.84 108.40 L66.77 109.82 L69.90 111.24 L73.23 112.66 L76.71 114.08 L80.34 115.50 L84.09 116.92 L87.94 118.34 L91.87 119.76 L95.84 121.18 L99.84 122.60 L103.84 124.02 L107.81 125.44 L111.74 126.86 L115.60 128.28 L119.36 129.70 L123.00 131.12 L126.50 132.54 L129.83 133.96 L132.98 135.38 L135.93 136.80 L138.66 138.22 L141.15 139.64 L143.39 141.06 L145.35 142.48 L147.04 143.90 L148.44 145.32 L149.54 146.74 L150.34 148.16 L150.83 149.58 L151.00 151.00"/></svg><small>Tirth Kapadia</small><b>04</b></span></span></a>
+<a class="vol" href="metacognition.html" data-cover="4" data-read="viewer.html?file=Metacognition_Tirth_Kapadia_V3.pdf&title=Metacognition" aria-label="Metacognition" style="--ink:#121b2a;--paper:#a9c6fa;--t:.15;--tall:.9;--fs:8.8cqh;--i:4"><span class="box"><span class="spine"><i>Metacognition</i><em data-cover="4"><svg aria-hidden="true" viewBox="20 0 150 155" fill="none" stroke="currentColor" stroke-width="5"><path d="M63 150 Q75 133 63 116 C4 28 121 -17 144 55 L142 64 L155 84 Q156 87 143 88 L145 96 L140 99 L143 103 L139 107 Q142 125 126 123 L108 120 Q104 135 114 150"/><path stroke-width="8" transform="translate(100 78) scale(.5) translate(-100 -78)" d="M63 150 Q75 133 63 116 C4 28 121 -17 144 55 L142 64 L155 84 Q156 87 143 88 L145 96 L140 99 L143 103 L139 107 Q142 125 126 123 L108 120 Q104 135 114 150"/></svg>05</em></span><span class="book" data-cover="4"><span>Metacognition</span><svg aria-hidden="true" viewBox="0 0 200 160" fill="none" stroke="currentColor" stroke-width="1.1"><path transform="translate(100 78) scale(1) translate(-100 -78)" d="M63 150 Q75 133 63 116 C4 28 121 -17 144 55 L142 64 L155 84 Q156 87 143 88 L145 96 L140 99 L143 103 L139 107 Q142 125 126 123 L108 120 Q104 135 114 150"/><path transform="translate(100 78) scale(0.91) translate(-100 -78)" d="M63 150 Q75 133 63 116 C4 28 121 -17 144 55 L142 64 L155 84 Q156 87 143 88 L145 96 L140 99 L143 103 L139 107 Q142 125 126 123 L108 120 Q104 135 114 150"/><path transform="translate(100 78) scale(0.83) translate(-100 -78)" d="M63 150 Q75 133 63 116 C4 28 121 -17 144 55 L142 64 L155 84 Q156 87 143 88 L145 96 L140 99 L143 103 L139 107 Q142 125 126 123 L108 120 Q104 135 114 150"/><path transform="translate(100 78) scale(0.74) translate(-100 -78)" d="M63 150 Q75 133 63 116 C4 28 121 -17 144 55 L142 64 L155 84 Q156 87 143 88 L145 96 L140 99 L143 103 L139 107 Q142 125 126 123 L108 120 Q104 135 114 150"/><path transform="translate(100 78) scale(0.66) translate(-100 -78)" d="M63 150 Q75 133 63 116 C4 28 121 -17 144 55 L142 64 L155 84 Q156 87 143 88 L145 96 L140 99 L143 103 L139 107 Q142 125 126 123 L108 120 Q104 135 114 150"/><path transform="translate(100 78) scale(0.57) translate(-100 -78)" d="M63 150 Q75 133 63 116 C4 28 121 -17 144 55 L142 64 L155 84 Q156 87 143 88 L145 96 L140 99 L143 103 L139 107 Q142 125 126 123 L108 120 Q104 135 114 150"/><path transform="translate(100 78) scale(0.48) translate(-100 -78)" d="M63 150 Q75 133 63 116 C4 28 121 -17 144 55 L142 64 L155 84 Q156 87 143 88 L145 96 L140 99 L143 103 L139 107 Q142 125 126 123 L108 120 Q104 135 114 150"/><path transform="translate(100 78) scale(0.4) translate(-100 -78)" d="M63 150 Q75 133 63 116 C4 28 121 -17 144 55 L142 64 L155 84 Q156 87 143 88 L145 96 L140 99 L143 103 L139 107 Q142 125 126 123 L108 120 Q104 135 114 150"/><path transform="translate(100 78) scale(0.31) translate(-100 -78)" d="M63 150 Q75 133 63 116 C4 28 121 -17 144 55 L142 64 L155 84 Q156 87 143 88 L145 96 L140 99 L143 103 L139 107 Q142 125 126 123 L108 120 Q104 135 114 150"/><path transform="translate(100 78) scale(0.23) translate(-100 -78)" d="M63 150 Q75 133 63 116 C4 28 121 -17 144 55 L142 64 L155 84 Q156 87 143 88 L145 96 L140 99 L143 103 L139 107 Q142 125 126 123 L108 120 Q104 135 114 150"/><path transform="translate(100 78) scale(0.14) translate(-100 -78)" d="M63 150 Q75 133 63 116 C4 28 121 -17 144 55 L142 64 L155 84 Q156 87 143 88 L145 96 L140 99 L143 103 L139 107 Q142 125 126 123 L108 120 Q104 135 114 150"/></svg><small>Tirth Kapadia</small><b>05</b></span></span></a>
+<a class="vol" href="resonance.html" data-cover="5" data-read="viewer.html?file=Resonance_Tirth_Kapadia.pdf&title=Resonance" aria-label="Resonance" style="--ink:#131313;--paper:#f0efea;--t:.19;--tall:.95;--fs:11cqh;--i:5"><span class="box"><span class="spine"><i>Resonance</i><em data-cover="5"><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="14" cy="20" r="13"/><circle cx="14" cy="20" r="8.500"/><circle cx="14" cy="20" r="4"/><circle cx="26" cy="20" r="13"/><circle cx="26" cy="20" r="8.500"/><circle cx="26" cy="20" r="4"/></svg>06</em></span><span class="book" data-cover="5"><span>Resonance</span><svg aria-hidden="true" viewBox="0 0 200 160" fill="none" stroke="currentColor" stroke-width="0.8"><circle cx="68" cy="80" r="0"/><circle cx="132" cy="80" r="0"/><circle cx="68" cy="80" r="2.03"/><circle cx="132" cy="80" r="2.03"/><circle cx="68" cy="80" r="4.06"/><circle cx="132" cy="80" r="4.06"/><circle cx="68" cy="80" r="6.1"/><circle cx="132" cy="80" r="6.1"/><circle cx="68" cy="80" r="8.13"/><circle cx="132" cy="80" r="8.13"/><circle cx="68" cy="80" r="10.16"/><circle cx="132" cy="80" r="10.16"/><circle cx="68" cy="80" r="12.19"/><circle cx="132" cy="80" r="12.19"/><circle cx="68" cy="80" r="14.23"/><circle cx="132" cy="80" r="14.23"/><circle cx="68" cy="80" r="16.26"/><circle cx="132" cy="80" r="16.26"/><circle cx="68" cy="80" r="18.29"/><circle cx="132" cy="80" r="18.29"/><circle cx="68" cy="80" r="20.32"/><circle cx="132" cy="80" r="20.32"/><circle cx="68" cy="80" r="22.35"/><circle cx="132" cy="80" r="22.35"/><circle cx="68" cy="80" r="24.39"/><circle cx="132" cy="80" r="24.39"/><circle cx="68" cy="80" r="26.42"/><circle cx="132" cy="80" r="26.42"/><circle cx="68" cy="80" r="28.45"/><circle cx="132" cy="80" r="28.45"/><circle cx="68" cy="80" r="30.48"/><circle cx="132" cy="80" r="30.48"/><circle cx="68" cy="80" r="32.52"/><circle cx="132" cy="80" r="32.52"/><circle cx="68" cy="80" r="34.55"/><circle cx="132" cy="80" r="34.55"/><circle cx="68" cy="80" r="36.58"/><circle cx="132" cy="80" r="36.58"/><circle cx="68" cy="80" r="38.61"/><circle cx="132" cy="80" r="38.61"/><circle cx="68" cy="80" r="40.65"/><circle cx="132" cy="80" r="40.65"/><circle cx="68" cy="80" r="42.68"/><circle cx="132" cy="80" r="42.68"/><circle cx="68" cy="80" r="44.71"/><circle cx="132" cy="80" r="44.71"/><circle cx="68" cy="80" r="46.74"/><circle cx="132" cy="80" r="46.74"/><circle cx="68" cy="80" r="48.77"/><circle cx="132" cy="80" r="48.77"/><circle cx="68" cy="80" r="50.81"/><circle cx="132" cy="80" r="50.81"/><circle cx="68" cy="80" r="52.84"/><circle cx="132" cy="80" r="52.84"/><circle cx="68" cy="80" r="54.87"/><circle cx="132" cy="80" r="54.87"/><circle cx="68" cy="80" r="56.9"/><circle cx="132" cy="80" r="56.9"/><circle cx="68" cy="80" r="58.94"/><circle cx="132" cy="80" r="58.94"/><circle cx="68" cy="80" r="60.97"/><circle cx="132" cy="80" r="60.97"/><circle cx="68" cy="80" r="63"/><circle cx="132" cy="80" r="63"/></svg><small>Tirth Kapadia</small><b>06</b></span></span></a>
+<button class="vol wip" type="button" aria-label="Unfinished book: still being written" style="--i:6;--t:.13;--tall:.84;--fs:6.6cqh"><span class="box"><span class="spine"><i>Still being written</i></span></span></button></div>
+</div>
+<p class="hint">Pick a book to open it. The lamp works too.</p>
+<div class="status"><span>6 Preprints &amp; Essays · Open Access (not peer-reviewed)</span><span>Working on a Book Manuscript</span><span>India · 2026</span><a href="https://orcid.org/0009-0002-1330-8664" target="_blank" rel="noopener">ORCID: 0009-0002-1330-8664</a></div>
+</div>
 
-<!-- ===== Research Interests ===== -->
-<section id="interests">
-  <div class="container">
-    <div class="section-header">
-      <h2 class="section-label">Research Interests</h2>
-      <div class="section-line"></div>
-    </div>
-    <div class="interests-grid">
-      <div class="interest-item reveal">
-        <p class="interest-q">Why does anomalous presence perception occur universally across all cultures and psychological profiles?</p>
-        <p class="interest-field">Neurological mechanisms · Bereavement science</p>
-      </div>
-      <div class="interest-item reveal">
-        <p class="interest-q">What is the relationship between predictive processing failure and the generation of subjective presence?</p>
-        <p class="interest-field">Predictive coding · Free energy principle</p>
-      </div>
-      <div class="interest-item reveal">
-        <p class="interest-q">Is consciousness an evolutionary achievement — or an unresolved consequence with costs nobody asked to pay?</p>
-        <p class="interest-field">Philosophy of mind · Hard problem of consciousness</p>
-      </div>
-      <div class="interest-item reveal">
-        <p class="interest-q">Is metacognition a rare cognitive skill, or an architectural default of the prefrontal cortex that ordinary conditions suppress?</p>
-        <p class="interest-field">Metacognition · Cognitive architecture</p>
-      </div>
-    </div>
-  </div>
-</section>
+<section id="interests"><h2>Research Interests</h2><div>
+<a class="topic" href="anomalous-presence-perception.html"><small>Neurological mechanisms · Bereavement science</small>Why does anomalous presence perception occur universally across all cultures and psychological profiles?</a>
+<a class="topic" href="anomalous-presence-perception.html"><small>Predictive coding · Free energy principle</small>What is the relationship between predictive processing failure and the generation of subjective presence?</a>
+<a class="topic" href="consciousness-accident-and-its-cost.html"><small>Philosophy of mind · Hard problem of consciousness</small>Is consciousness an evolutionary achievement — or an unresolved consequence with costs nobody asked to pay?</a>
+<a class="topic" href="metacognition.html"><small>Metacognition · Cognitive architecture</small>Is metacognition a rare cognitive skill, or an architectural default of the prefrontal cortex that ordinary conditions suppress?</a>
+</div></section>
 
-<!-- ===== Publications ===== -->
-<section id="publications">
-  <div class="container">
-    <div class="section-header">
-      <h2 class="section-label">Preprints &amp; Essays</h2>
-      <div class="section-line"></div>
-    </div>
-    <div class="pub-list">
+<section id="preprints"><h2>Preprints &amp; Essays</h2><div>
+<div class="paper"><a class="scene" data-scene="0" href="presence-simulation.html" aria-label="Try the simulation: Anomalous Presence Perception"><canvas aria-hidden="true"></canvas><span>Try the simulation ↗</span></a><div><div class="pub-top"><span class="pub-type">Scientific Hypothesis</span>
+          <span class="pub-status">Open Access · Zenodo</span></div>
+<h3><a href="anomalous-presence-perception.html">Neurological and Thermodynamic Mechanisms Underlying Anomalous Presence Perception</a></h3>
+<p>A unified mechanistic explanation for the universal experience of sensing a deceased person's presence — proposing infrasound, predictive processing failure, and Neural Persistence as interacting biological causes.</p>
+<p class="note">Prof. Karl Friston (UCL) described this work as "extremely well informed."</p>
+<div class="tags"><span class="tag">Neuroscience</span>
+          <span class="tag">Predictive Processing</span>
+          <span class="tag">Bereavement</span>
+          <span class="tag">Thermodynamics</span>
+          <span class="tag">Neural Persistence</span></div>
+<div class="paperLinks"><a href="https://doi.org/10.5281/zenodo.21517057" target="_blank" rel="noopener">View on Zenodo</a>
+          <a href="Anomalous_Presence_Perception_Hypothesis_Tirth_KapadiaV3.pdf" download aria-label="Download PDF: Anomalous Presence Perception Hypothesis">Download</a>
+          <a href="anomalous-presence-perception.html" aria-label="Read more about: Anomalous Presence Perception Hypothesis">Details</a>
+          <a href="presence-simulation.html" aria-label="Interactive simulation: Anomalous Presence Perception">Try the simulation</a>
+          <span>10.5281/zenodo.21517057</span>
+          <span>2026</span></div></div></div>
+<div class="paper"><a class="scene" data-scene="1" href="consciousness-accident-and-its-cost.html" aria-label="Read essay: Consciousness?"><canvas aria-hidden="true"></canvas><span>Read essay ↗</span></a><div><div class="pub-top"><span class="pub-type">Essay</span>
+          <span class="pub-status">Open Access · Zenodo</span></div>
+<h3><a href="consciousness-accident-and-its-cost.html">Consciousness? — The Accident and Its Cost</a></h3>
+<p>Argues that consciousness was not an evolutionary achievement but an unresolved consequence — one that constructed an illusion of self it cannot see through, and left the species permanently inside the question it cannot answer.</p>
+<div class="tags"><span class="tag">Philosophy of Mind</span>
+          <span class="tag">Hard Problem</span>
+          <span class="tag">Evolutionary Biology</span>
+          <span class="tag">Quantum Observer</span></div>
+<div class="paperLinks"><a href="https://doi.org/10.5281/zenodo.19468109" target="_blank" rel="noopener">View on Zenodo</a>
+          <a href="Consciousness_The_Accident_and_Its_Cost_Tirth_Kapadia.pdf" download aria-label="Download PDF: Consciousness — The Accident and Its Cost">Download</a>
+          <a href="consciousness-accident-and-its-cost.html" aria-label="Read more about: Consciousness — The Accident and Its Cost">Details</a>
+          <span>10.5281/zenodo.19468109</span>
+          <span>2026</span></div></div></div>
+<div class="paper"><a class="scene" data-scene="2" href="proposed-research-directions.html" aria-label="Read framework: Proposed Research Directions"><canvas aria-hidden="true"></canvas><span>Read framework ↗</span></a><div><div class="pub-top"><span class="pub-type">Research Framework</span>
+          <span class="pub-status">Open Access · Zenodo</span></div>
+<h3><a href="proposed-research-directions.html">Proposed Research Directions — An Empirical Testing Framework for the Anomalous Presence Perception Hypothesis</a></h3>
+<p>A structured companion to the hypothesis — proposing testable methodologies across surveys, neuroimaging, laboratory studies, field research, and computational modelling.</p>
+<div class="tags"><span class="tag">Empirical Methods</span>
+          <span class="tag">Neuroimaging</span>
+          <span class="tag">EEG</span>
+          <span class="tag">Computational Modelling</span></div>
+<div class="paperLinks"><a href="https://doi.org/10.5281/zenodo.19492578" target="_blank" rel="noopener">View on Zenodo</a>
+          <a href="Proposed_Research_Directions_Tirth_Kapadia.pdf" download aria-label="Download PDF: Proposed Research Directions">Download</a>
+          <a href="proposed-research-directions.html" aria-label="Read more about: Proposed Research Directions">Details</a>
+          <span>10.5281/zenodo.19492578</span>
+          <span>2026</span></div></div></div>
+<div class="paper"><a class="scene" data-scene="5" href="resonance-simulation.html" aria-label="Try the simulation: Resonance"><canvas aria-hidden="true"></canvas><span>Try the simulation ↗</span></a><div><div class="pub-top"><span class="pub-type">Essay</span>
+          <span class="pub-status">Open Access · Zenodo</span></div>
+<h3><a href="resonance.html">Resonance — On Subconscious Perception, Felt Presence, and the Architecture of Awareness</a></h3>
+<p>Proposes that consciousness is not the origin of experience but its final layer — and that resonance, from quantum coherence to neural oscillation, is the structural principle running through all of it.</p>
+<div class="tags"><span class="tag">Quantum Consciousness</span>
+          <span class="tag">Neural Oscillation</span>
+          <span class="tag">Subconscious</span>
+          <span class="tag">Orch-OR</span>
+          <span class="tag">Metacognition</span></div>
+<div class="paperLinks"><a href="https://doi.org/10.5281/zenodo.20038959" target="_blank" rel="noopener">View on Zenodo</a>
+          <a href="Resonance_Tirth_Kapadia.pdf" download aria-label="Download PDF: Resonance">Download</a>
+          <a href="resonance.html" aria-label="Read more about: Resonance">Details</a>
+          <a href="resonance-simulation.html" aria-label="Interactive simulation: Resonance">Try the simulation</a>
+          <span>10.5281/zenodo.20038959</span>
+          <span>2026</span></div></div></div>
+<div class="paper"><a class="scene" data-scene="3" href="anthropogenic-simulation.html" aria-label="Try the simulation: Anthropogenic Evolution"><canvas aria-hidden="true"></canvas><span>Try the simulation ↗</span></a><div><div class="pub-top"><span class="pub-type">Research Paper</span>
+          <span class="pub-status">Open Access · Zenodo</span></div>
+<h3><a href="anthropogenic-evolution.html">Anthropogenic Evolution — The Third Driver of Evolutionary Change</a></h3>
+<p>Examines human cultural, technological, and ideological choice as an understudied environmental force acting through existing evolutionary mechanisms, mainly epigenetic inheritance and genome editing — from Neanderthal interbreeding to CRISPR, dietary ideology, and the sixth mass extinction. Early versions framed this as a new evolutionary driver; correspondence with researchers showed why that framing fails, and the claim has been narrowed accordingly.</p>
+<div class="tags"><span class="tag">Evolutionary Biology</span>
+          <span class="tag">Epigenetics</span>
+          <span class="tag">CRISPR</span>
+          <span class="tag">Neanderthal</span>
+          <span class="tag">Lamarck</span>
+          <span class="tag">Philosophy of Biology</span></div>
+<div class="paperLinks"><a href="https://doi.org/10.5281/zenodo.22172179" target="_blank" rel="noopener">View on Zenodo</a>
+          <a href="Anthropogenic_Evolution_V3_Tirth_Kapadia.pdf" download aria-label="Download PDF: Anthropogenic Evolution">Download</a>
+          <a href="anthropogenic-evolution.html" aria-label="Read more about: Anthropogenic Evolution">Details</a>
+          <a href="anthropogenic-simulation.html" aria-label="Interactive simulation: Anthropogenic Evolution">Try the simulation</a>
+          <span>10.5281/zenodo.22172179</span>
+          <span>2026</span></div></div></div>
+<div class="paper"><a class="scene" data-scene="4" href="metacognition-simulation.html" aria-label="Try the simulation: Metacognition"><canvas aria-hidden="true"></canvas><span>Try the simulation ↗</span></a><div><div class="pub-top"><span class="pub-type">Essay</span>
+          <span class="pub-status">Open Access · Zenodo</span></div>
+<h3><a href="metacognition.html">Metacognition — A New Aspect</a></h3>
+<p>Proposes that metacognition is not a rare skill but an architectural default of a brain complex enough to model itself — universal at the baseline, with only access varying, shaped by the conditions Anthropogenic Evolution has made rare and by individual differences between brains.</p>
+<div class="tags"><span class="tag">Metacognition</span>
+          <span class="tag">Prefrontal Cortex</span>
+          <span class="tag">Cognitive Architecture</span>
+          <span class="tag">Threshold Phenomenon</span>
+          <span class="tag">Anthropogenic Evolution</span>
+          <span class="tag">Philosophy of Mind</span>
+          <span class="tag">Discovery Mechanism</span></div>
+<div class="paperLinks"><a href="https://doi.org/10.5281/zenodo.23676478" target="_blank" rel="noopener">View on Zenodo</a>
+          <a href="Metacognition_Tirth_Kapadia_V3.pdf" download aria-label="Download PDF: Metacognition">Download</a>
+          <a href="metacognition.html" aria-label="Read more about: Metacognition">Details</a>
+          <a href="metacognition-simulation.html" aria-label="Interactive simulation: Metacognition">Try the simulation</a>
+          <span>10.5281/zenodo.23676478</span>
+          <span>2026</span></div></div></div>
+</div></section>
 
-      <article class="pub-card reveal">
-        <div class="pub-top">
-          <span class="pub-type">Scientific Hypothesis</span>
-          <span class="pub-status">Open Access · Zenodo</span>
-        </div>
-        <h3><a href="anomalous-presence-perception.html" style="color:inherit;text-decoration:none;">Neurological and Thermodynamic Mechanisms Underlying Anomalous Presence Perception</a></h3>
-        <p class="pub-oneliner">A unified mechanistic explanation for the universal experience of sensing a deceased person's presence — proposing infrasound, predictive processing failure, and Neural Persistence as interacting biological causes.</p>
-        <div class="pub-taglist">
-          <span class="pub-tag">Neuroscience</span>
-          <span class="pub-tag">Predictive Processing</span>
-          <span class="pub-tag">Bereavement</span>
-          <span class="pub-tag">Thermodynamics</span>
-          <span class="pub-tag">Neural Persistence</span>
-        </div>
-        <div class="friston-note">
-          Prof. Karl Friston (UCL) described this work as "extremely well informed."
-        </div>
-        <div class="pub-meta">
-          <a href="https://doi.org/10.5281/zenodo.21517057" target="_blank" rel="noopener" class="pub-link">View on Zenodo</a>
-          <a href="Anomalous_Presence_Perception_Hypothesis_Tirth_KapadiaV3.pdf" download class="pub-link" aria-label="Download PDF: Anomalous Presence Perception Hypothesis">Download</a>
-          <a href="anomalous-presence-perception.html" class="pub-link" aria-label="Read more about: Anomalous Presence Perception Hypothesis">Details</a>
-          <a href="presence-simulation.html" class="pub-link" aria-label="Interactive simulation: Anomalous Presence Perception">Try the simulation</a>
-          <span class="pub-doi">10.5281/zenodo.21517057</span>
-          <span class="pub-year">2026</span>
-        </div>
-      </article>
-
-      <article class="pub-card reveal">
-        <div class="pub-top">
-          <span class="pub-type">Essay</span>
-          <span class="pub-status">Open Access · Zenodo</span>
-        </div>
-        <h3><a href="consciousness-accident-and-its-cost.html" style="color:inherit;text-decoration:none;">Consciousness? — The Accident and Its Cost</a></h3>
-        <p class="pub-oneliner">Argues that consciousness was not an evolutionary achievement but an unresolved consequence — one that constructed an illusion of self it cannot see through, and left the species permanently inside the question it cannot answer.</p>
-        <div class="pub-taglist">
-          <span class="pub-tag">Philosophy of Mind</span>
-          <span class="pub-tag">Hard Problem</span>
-          <span class="pub-tag">Evolutionary Biology</span>
-          <span class="pub-tag">Quantum Observer</span>
-        </div>
-        <div class="pub-meta">
-          <a href="https://doi.org/10.5281/zenodo.19468109" target="_blank" rel="noopener" class="pub-link">View on Zenodo</a>
-          <a href="Consciousness_The_Accident_and_Its_Cost_Tirth_Kapadia.pdf" download class="pub-link" aria-label="Download PDF: Consciousness — The Accident and Its Cost">Download</a>
-          <a href="consciousness-accident-and-its-cost.html" class="pub-link" aria-label="Read more about: Consciousness — The Accident and Its Cost">Details</a>
-          <span class="pub-doi">10.5281/zenodo.19468109</span>
-          <span class="pub-year">2026</span>
-        </div>
-      </article>
-
-      <article class="pub-card reveal">
-        <div class="pub-top">
-          <span class="pub-type">Research Framework</span>
-          <span class="pub-status">Open Access · Zenodo</span>
-        </div>
-        <h3><a href="proposed-research-directions.html" style="color:inherit;text-decoration:none;">Proposed Research Directions — An Empirical Testing Framework for the Anomalous Presence Perception Hypothesis</a></h3>
-        <p class="pub-oneliner">A structured companion to the hypothesis — proposing testable methodologies across surveys, neuroimaging, laboratory studies, field research, and computational modelling.</p>
-        <div class="pub-taglist">
-          <span class="pub-tag">Empirical Methods</span>
-          <span class="pub-tag">Neuroimaging</span>
-          <span class="pub-tag">EEG</span>
-          <span class="pub-tag">Computational Modelling</span>
-        </div>
-        <div class="pub-meta">
-          <a href="https://doi.org/10.5281/zenodo.19492578" target="_blank" rel="noopener" class="pub-link">View on Zenodo</a>
-          <a href="Proposed_Research_Directions_Tirth_Kapadia.pdf" download class="pub-link" aria-label="Download PDF: Proposed Research Directions">Download</a>
-          <a href="proposed-research-directions.html" class="pub-link" aria-label="Read more about: Proposed Research Directions">Details</a>
-          <span class="pub-doi">10.5281/zenodo.19492578</span>
-          <span class="pub-year">2026</span>
-        </div>
-      </article>
-
-      <article class="pub-card reveal">
-        <div class="pub-top">
-          <span class="pub-type">Essay</span>
-          <span class="pub-status">Open Access · Zenodo</span>
-        </div>
-        <h3><a href="resonance.html" style="color:inherit;text-decoration:none;">Resonance — On Subconscious Perception, Felt Presence, and the Architecture of Awareness</a></h3>
-        <p class="pub-oneliner">Proposes that consciousness is not the origin of experience but its final layer — and that resonance, from quantum coherence to neural oscillation, is the structural principle running through all of it.</p>
-        <div class="pub-taglist">
-          <span class="pub-tag">Quantum Consciousness</span>
-          <span class="pub-tag">Neural Oscillation</span>
-          <span class="pub-tag">Subconscious</span>
-          <span class="pub-tag">Orch-OR</span>
-          <span class="pub-tag">Metacognition</span>
-        </div>
-        <div class="pub-meta">
-          <a href="https://doi.org/10.5281/zenodo.20038959" target="_blank" rel="noopener" class="pub-link">View on Zenodo</a>
-          <a href="Resonance_Tirth_Kapadia.pdf" download class="pub-link" aria-label="Download PDF: Resonance">Download</a>
-          <a href="resonance.html" class="pub-link" aria-label="Read more about: Resonance">Details</a>
-          <a href="resonance-simulation.html" class="pub-link" aria-label="Interactive simulation: Resonance">Try the simulation</a>
-          <span class="pub-doi">10.5281/zenodo.20038959</span>
-          <span class="pub-year">2026</span>
-        </div>
-      </article>
-
-      <article class="pub-card reveal">
-        <div class="pub-top">
-          <span class="pub-type">Research Paper</span>
-          <span class="pub-status">Open Access · Zenodo</span>
-        </div>
-        <h3><a href="anthropogenic-evolution.html" style="color:inherit;text-decoration:none;">Anthropogenic Evolution — The Third Driver of Evolutionary Change</a></h3>
-        <p class="pub-oneliner">Examines human cultural, technological, and ideological choice as an understudied environmental force acting through existing evolutionary mechanisms, mainly epigenetic inheritance and genome editing — from Neanderthal interbreeding to CRISPR, dietary ideology, and the sixth mass extinction. Early versions framed this as a new evolutionary driver; correspondence with researchers showed why that framing fails, and the claim has been narrowed accordingly.</p>
-        <div class="pub-taglist">
-          <span class="pub-tag">Evolutionary Biology</span>
-          <span class="pub-tag">Epigenetics</span>
-          <span class="pub-tag">CRISPR</span>
-          <span class="pub-tag">Neanderthal</span>
-          <span class="pub-tag">Lamarck</span>
-          <span class="pub-tag">Philosophy of Biology</span>
-        </div>
-        <div class="pub-meta">
-          <a href="https://doi.org/10.5281/zenodo.22172179" target="_blank" rel="noopener" class="pub-link">View on Zenodo</a>
-          <a href="Anthropogenic_Evolution_V3_Tirth_Kapadia.pdf" download class="pub-link" aria-label="Download PDF: Anthropogenic Evolution">Download</a>
-          <a href="anthropogenic-evolution.html" class="pub-link" aria-label="Read more about: Anthropogenic Evolution">Details</a>
-          <a href="anthropogenic-simulation.html" class="pub-link" aria-label="Interactive simulation: Anthropogenic Evolution">Try the simulation</a>
-          <span class="pub-doi">10.5281/zenodo.22172179</span>
-          <span class="pub-year">2026</span>
-        </div>
-      </article>
-
-      <article class="pub-card reveal">
-        <div class="pub-top">
-          <span class="pub-type">Essay</span>
-          <span class="pub-status">Open Access · Zenodo</span>
-        </div>
-        <h3><a href="metacognition.html" style="color:inherit;text-decoration:none;">Metacognition — A New Aspect</a></h3>
-        <p class="pub-oneliner">Proposes that metacognition is not a rare skill but an architectural default of a brain complex enough to model itself — universal at the baseline, with only access varying, shaped by the conditions Anthropogenic Evolution has made rare and by individual differences between brains.</p>
-        <div class="pub-taglist">
-          <span class="pub-tag">Metacognition</span>
-          <span class="pub-tag">Prefrontal Cortex</span>
-          <span class="pub-tag">Cognitive Architecture</span>
-          <span class="pub-tag">Threshold Phenomenon</span>
-          <span class="pub-tag">Anthropogenic Evolution</span>
-          <span class="pub-tag">Philosophy of Mind</span>
-          <span class="pub-tag">Discovery Mechanism</span>
-        </div>
-        <div class="pub-meta">
-          <a href="https://doi.org/10.5281/zenodo.23676478" target="_blank" rel="noopener" class="pub-link">View on Zenodo</a>
-          <a href="Metacognition_Tirth_Kapadia_V3.pdf" download class="pub-link" aria-label="Download PDF: Metacognition">Download</a>
-          <a href="metacognition.html" class="pub-link" aria-label="Read more about: Metacognition">Details</a>
-          <a href="metacognition-simulation.html" class="pub-link" aria-label="Interactive simulation: Metacognition">Try the simulation</a>
-          <span class="pub-doi">10.5281/zenodo.23676478</span>
-          <span class="pub-year">2026</span>
-        </div>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-<!-- ===== Academic Engagement ===== -->
-<section id="engagement">
-  <div class="container">
-    <div class="section-header">
-      <h2 class="section-label">Academic Engagement</h2>
-      <div class="section-line"></div>
-    </div>
-
-    <div class="engage-narrative reveal">
-
-      <p>This work did not develop in isolation. Over the year, it grew through direct correspondence with researchers across neuroscience, philosophy of mind, and evolutionary biology &mdash; conversations that shaped, corrected, and in several cases substantially revised the ideas presented here. Full exchanges are linked from the relevant publication below.</p>
-
-      <p>
+<section id="engagement"><h2>Academic Engagement</h2><div>
+<p>This work did not develop in isolation. Over the year, it grew through direct correspondence with researchers across neuroscience, philosophy of mind, and evolutionary biology &mdash; conversations that shaped, corrected, and in several cases substantially revised the ideas presented here. Full exchanges are linked from the relevant publication below.</p>
+<details class="notes"><summary>Read the ten exchanges</summary>
+<p>
         <strong class="engage-name">Professor Karl Friston</strong>
         <span class="engage-affiliation">&nbsp;&middot;&nbsp; Wellcome Centre for Human Neuroimaging, UCL</span><br>
         Suggested publishing the presence-perception hypothesis on Zenodo, calling it "extremely well informed" &mdash; the starting point for this entire portfolio. <a href="anomalous-presence-perception.html">Read the exchange &rarr;</a>
       </p>
-
-      <p>
+<p>
         <strong class="engage-name">Professor Stephen Fleming</strong>
         <span class="engage-affiliation">&nbsp;&middot;&nbsp; Metacognition Group, UCL</span><br>
         Challenged whether self-modeling is a qualitative threshold or a continuum, sharpening the metacognition essay's central claim. <a href="metacognition.html">Read the exchange &rarr;</a>
       </p>
-
-      <p>
+<p>
         <strong class="engage-name">Professor Michael Skinner</strong>
         <span class="engage-affiliation">&nbsp;&middot;&nbsp; Eastlick Distinguished Professor, Washington State University</span><br>
         Identified why the paper's mechanism wasn't a new evolutionary driver, reshaping its central framing. <a href="anthropogenic-evolution.html">Read the exchange &rarr;</a>
       </p>
-
-      <p>
+<p>
         <strong class="engage-name">Professor Jonathan Andelson</strong>
         <span class="engage-affiliation">&nbsp;&middot;&nbsp; Professor Emeritus of Anthropology, Grinnell College</span><br>
         Provided ethnographic grounding from decades of Amana Colonies fieldwork for the paper's fragmentation hypothesis. <a href="anthropogenic-evolution.html">Read the exchange &rarr;</a>
       </p>
-
-      <p>
+<p>
         <strong class="engage-name">Professor Alex Mesoudi</strong>
         <span class="engage-affiliation">&nbsp;&middot;&nbsp; Professor of Cultural Evolution, University of Exeter</span><br>
         Identified a teleological error in an early hybridization hypothesis, and later engaged separately on a related idea for the book manuscript &mdash; that consciousness may have originated as an interactional capacity, pointing toward Michael Tomasello's work on the subject. <a href="anthropogenic-evolution.html">Read the exchange &rarr;</a>
       </p>
-
-      <p>
+<p>
         <strong class="engage-name">Professor Michael Tomasello</strong>
         <span class="engage-affiliation">&nbsp;&middot;&nbsp; Duke University</span><br>
         Identified a structural gap in the central hypothesis of one chapter of the book manuscript, leading to a full rewrite of that chapter around a different and stronger claim.
       </p>
-
-      <p>
+<p>
         <strong class="engage-name">Sven Kasser</strong>
         <span class="engage-affiliation">&nbsp;&middot;&nbsp; PhD Researcher in Evolutionary Biology, University of St Andrews</span><br>
         Pointed toward literature on guided variation and gene-culture coevolution that narrowed the paper's claim. <a href="anthropogenic-evolution.html">Read the exchange &rarr;</a>
       </p>
-
-      <p>
+<p>
         <strong class="engage-name">Professor Christopher Conway</strong>
         <span class="engage-affiliation">&nbsp;&middot;&nbsp; Department of Psychology, Grinnell College</span><br>
         Engaged with the metacognition essay on the boundary between statistical learning and conscious access, feeding into an independently developed account of three factors shaping conscious awareness. <a href="metacognition.html">Related essay &rarr;</a>
       </p>
-
-      <p>
+<p>
         <strong class="engage-name">Professor Orestis Papaioannou</strong>
         <span class="engage-affiliation">&nbsp;&middot;&nbsp; Grinnell College</span><br>
         Raised a detailed caution on theta-gamma coupling as a candidate mechanism for consciousness &mdash; a caution the Resonance essay is still working through. <a href="resonance.html">Read the exchange &rarr;</a>
       </p>
-
-      <p>
+<p>
         <strong class="engage-name">Professor David Rosenthal</strong>
         <span class="engage-affiliation">&nbsp;&middot;&nbsp; Distinguished Professor, CUNY Graduate Center</span><br>
         The longest and most demanding correspondence, spanning months on the explanatory limits of a two-mind model of consciousness, forcing a genuine reworking of the book manuscript's central claims.
       </p>
+</details>
+<p style="margin-top:24px">What connects all of these exchanges is not agreement &mdash; most of them involved being wrong about something specific, and revising accordingly. That pattern, more than any single idea here, is the actual subject of this page.</p>
+</div></section>
 
-      <p style="color: var(--muted); border-top: 1px solid var(--border); padding-top: 1.6rem; margin-top: 0.4rem;">What connects all of these exchanges is not agreement &mdash; most of them involved being wrong about something specific, and revising accordingly. That pattern, more than any single idea here, is the actual subject of this page.</p>
-
-    </div>
-  </div>
-</section>
-
-<!-- ===== About ===== -->
-<section id="about">
-  <div class="container">
-    <div class="section-header">
-      <h2 class="section-label">About</h2>
-      <div class="section-line"></div>
-    </div>
-    <div class="about-grid reveal">
-      <div class="about-body">
-        <p>I am an independent researcher from India. I completed higher secondary education (GSEB) in 2026 and am spending a gap year continuing this work while applying to undergraduate programs. My work sits at the intersection of neuroscience, evolutionary biology, and the philosophy of mind — specifically the questions that existing scientific frameworks have not yet adequately addressed.</p>
+<section id="about"><h2>About</h2><div>
+<p>I am an independent researcher from India. I completed higher secondary education (GSEB) in 2026 and am spending a gap year continuing this work while applying to undergraduate programs. My work sits at the intersection of neuroscience, evolutionary biology, and the philosophy of mind — specifically the questions that existing scientific frameworks have not yet adequately addressed.</p>
         <p>My work usually starts with a question that doesn't have a satisfying answer. My first drafts are built from reasoning; then I go to the literature, and it usually corrects me. My first hypothesis had no citations at all. Rebuilding it on the evidence, and being told by researchers exactly where I was wrong, taught me more than the original idea did.</p>
         <p>My long-term goal is to work as a neurologist while continuing research on consciousness and related questions. I believe clinical work and research strengthen each other. Talking with patients, observing real neurological and perceptual phenomena, and tracking how conditions unfold over time provide constraints and insights that pure theoretical work done in isolation cannot. Theories improve when they are forced to answer to lived experience.</p>
         <p>My current work on anomalous presence perception, metacognition, and the nature of consciousness is preparation for that combined path.</p>
-      </div>
-      <div class="about-sidebar">
-        <div class="sidebar-block">
-          <p class="sidebar-title">Education</p>
-          <div class="sidebar-item">Higher Secondary (Grade 12)<br><span>GSEB · India · 2026</span></div>
-        </div>
-        <div class="sidebar-block">
-          <p class="sidebar-title">Research Areas</p>
-          <div class="sidebar-item">Consciousness &amp; Subjective Experience</div>
-          <div class="sidebar-item">Anomalous Presence Perception</div>
-          <div class="sidebar-item">Predictive Processing</div>
-          <div class="sidebar-item">Neural Persistence</div>
-          <div class="sidebar-item">Philosophy of Mind</div>
-          <div class="sidebar-item">Anthropogenic Evolution</div>
-          <div class="sidebar-item">Evolutionary Neuroscience</div>
-          <div class="sidebar-item">Metacognition</div>
-        </div>
-        <div class="sidebar-block">
-          <p class="sidebar-title">Identifier</p>
-          <div class="sidebar-item">
-            <a href="https://orcid.org/0009-0002-1330-8664" target="_blank" rel="noopener me">ORCID: 0009-0002-1330-8664</a>
-          </div>
-          <div class="sidebar-item">
-            <a href="https://www.linkedin.com/in/tirth-kapadia-a223b0417" target="_blank" rel="noopener me">LinkedIn: tirth-kapadia</a>
-          </div>
-          <div class="sidebar-item">
-            <a href="https://independent.academia.edu/KaushikKapadia2" target="_blank" rel="noopener me">Academia.edu: Tirth Kapadia</a>
-          </div>
-          <div class="sidebar-item">
-            <a href="https://www.youtube.com/@TirthKapadia07" target="_blank" rel="noopener me">YouTube: @TirthKapadia07</a>
-          </div>
-        </div>
-        <div class="sidebar-block">
-          <p class="sidebar-title">License</p>
-          <div class="sidebar-item">CC BY 4.0 <span>All preprints and essays</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+<h3>Education</h3><p>Higher Secondary (Grade 12) · GSEB · India · 2026</p>
+<h3>Research Areas</h3><div class="tags" style="margin:0 0 28px"><span class="tag">Consciousness &amp; Subjective Experience</span><span class="tag">Anomalous Presence Perception</span><span class="tag">Predictive Processing</span><span class="tag">Neural Persistence</span><span class="tag">Philosophy of Mind</span><span class="tag">Anthropogenic Evolution</span><span class="tag">Evolutionary Neuroscience</span><span class="tag">Metacognition</span></div>
+<h3>Identifier</h3><div class="profiles"><a href="https://orcid.org/0009-0002-1330-8664" target="_blank" rel="noopener me">ORCID: 0009-0002-1330-8664</a><a href="https://www.linkedin.com/in/tirth-kapadia-a223b0417" target="_blank" rel="noopener me">LinkedIn: tirth-kapadia</a><a href="https://independent.academia.edu/KaushikKapadia2" target="_blank" rel="noopener me">Academia.edu: Tirth Kapadia</a><a href="https://www.youtube.com/@TirthKapadia07" target="_blank" rel="noopener me">YouTube: @TirthKapadia07</a></div>
+<h3>License</h3><p>CC BY 4.0 · All preprints and essays</p>
+</div></section>
 
-<!-- ===== Questions ===== -->
-<section id="questions">
-  <div class="container">
-    <div class="section-header">
-      <h2 class="section-label">Questions people ask</h2>
-      <div class="section-line"></div>
-    </div>
-    <div class="qa">
-    <h3>Who is Tirth Kapadia?</h3>
-    <p>I am an independent researcher from India working on consciousness, anomalous presence perception, metacognition and anthropogenic evolution. I publish all my work open access on Zenodo, and each piece has its own DOI.</p>
-    <h3>Are your papers peer reviewed?</h3>
-    <p>No. They are preprints and essays, free to read and cite, but none has been formally peer reviewed. Several researchers have commented on the work, and I list those exchanges in the Academic Engagement section and on the pages of the papers they relate to.</p>
-    </div>
-  </div>
-</section>
+<section id="questions"><h2>Questions people ask</h2><div>
+<details open><summary>Who is Tirth Kapadia?</summary><p>I am an independent researcher from India working on consciousness, anomalous presence perception, metacognition and anthropogenic evolution. I publish all my work open access on Zenodo, and each piece has its own DOI.</p></details>
+<details><summary>Are your papers peer reviewed?</summary><p>No. They are preprints and essays, free to read and cite, but none has been formally peer reviewed. Several researchers have commented on the work, and I list those exchanges in the Academic Engagement section and on the pages of the papers they relate to.</p></details>
+</div></section>
 
-<!-- ===== Feedback ===== -->
-<section id="feedback">
-  <div class="container">
-    <div class="section-header">
-      <h2 class="section-label">Feedback</h2>
-      <div class="section-line"></div>
-    </div>
-    <p class="feedback-desc">If you've read my work and have something to say — critical, supportive, or somewhere in between — I want to hear it. Honest feedback only.</p>
-    <div class="form-wrap reveal">
-      <p class="sidebar-title">Email</p>
-      <p><a href="mailto:tirthkapadia.research@gmail.com" style="color:var(--blue);text-decoration:none;font-size:1.05rem;font-weight:500;">tirthkapadia.research@gmail.com</a></p>
-      <p style="font-size:0.85rem;color:var(--muted);margin-top:0.75rem;">Mention which paper you're writing about. I read everything.</p>
-    </div>
-  </div>
-</section>
-
+<section id="feedback"><h2>Feedback</h2><div>
+<p>If you've read my work and have something to say — critical, supportive, or somewhere in between — I want to hear it. Honest feedback only.</p>
+<a href="mailto:tirthkapadia.research@gmail.com">tirthkapadia.research@gmail.com</a>
+<p style="margin-top:14px">Mention which paper you're writing about. I read everything.</p>
+</div></section>
 </main>
 
-<footer>
-  <div class="container">
-    <div class="footer-inner">
-      <span class="footer-left">Tirth Kapadia</span>
-      <span class="footer-right">Independent Researcher · India · 2026</span>
-    </div>
-  </div>
-</footer>
-
-<script>
-  // ===== Scroll Reveal (IntersectionObserver) =====
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-  }, { threshold: 0.05, rootMargin: '0px 0px 80px 0px' });
-
-  document.querySelectorAll('.reveal').forEach((el, i) => {
-    el.style.transitionDelay = (i * 0.025) + 's';
-    revealObserver.observe(el);
-  });
-
-  // ===== Active Nav Highlighting =====
-  const sections = document.querySelectorAll('section[id]');
-  const topLinks = document.querySelectorAll('.nav-links a');
-  const botLinks = document.querySelectorAll('.bottom-nav a');
-
-  const navObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const id = '#' + entry.target.id;
-        topLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === id));
-        botLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === id));
-      }
-    });
-  }, { threshold: 0.3 });
-
-  sections.forEach(s => navObserver.observe(s));
-
-  // ===== Bottom Nav: hide on scroll down, show on scroll up =====
-  const bottomNav = document.getElementById('bottomNav');
-  let lastScrollY = 0;
-
-  window.addEventListener('scroll', () => {
-    if (!bottomNav) return;
-    const y = window.scrollY;
-    if (y > lastScrollY && y > 100) bottomNav.classList.add('hidden');
-    else bottomNav.classList.remove('hidden');
-    lastScrollY = y;
-  }, { passive: true });
-</script>
-
+<footer><span>Tirth Kapadia · Independent Researcher · India · 2026</span><button class="motion" type="button">Pause motion</button><a href="#top">Back to top ↑</a></footer>
+<script src="covers.js"></script>
+<script src="site.js"></script>
+<script src="library.js"></script>
 </body>
 </html>

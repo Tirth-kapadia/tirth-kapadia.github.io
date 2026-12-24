@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#F1E9D8">
+<meta name="theme-color" content="#fafbfc">
 <title>Why Do Rhythms Fall Into Step? A Resonance Simulation — Tirth Kapadia</title>
 <meta name="description" content="Watch scattered rhythms lock together, from atoms and photosynthesis to neurons and brain waves. An interactive simulation of Tirth Kapadia's essay Resonance, with the evidence for each level labelled.">
 <meta name="keywords" content="Tirth Kapadia, resonance, synchronization, Kuramoto model, brain waves, neural oscillations, quantum coherence in photosynthesis, consciousness, interactive simulation">
@@ -37,60 +37,66 @@
 </script>
 <meta name="author" content="Tirth Kapadia">
 <link rel="canonical" href="https://tirth-kapadia.github.io/resonance-simulation.html">
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="brain.webp">
 <style>
-:root{--bg:#F1E9D8;--panel:#F8F2E4;--line:#D6C9AE;--text:#231F1B;--muted:#6B655C;--indigo:#2C3E5E;--vermilion:#C2432B;--ochre:#B58A2B;--olive:#4F6B4A}
+:root{--bg:#fafbfc;--panel:#ffffff;--line:#dce1eb;--text:#16191f;--muted:#515d71;--indigo:#1547ce;--vermilion:#164cbb;--ochre:#9e670c;--olive:#007b72}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
-body{background:var(--bg);color:var(--text);font:16px/1.65 'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--text);font:16px/1.65 'Arial',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .wrap{max-width:1180px;margin:0 auto;padding:28px 18px 60px}
 a{color:var(--indigo)}
 .back{display:inline-block;color:var(--muted);text-decoration:none;font-size:13px;padding:10px 0}
-h1{font:600 clamp(1.8rem,4.5vw,2.8rem)/1.15 'EB Garamond',serif;margin:10px 0}
+h1{font:600 clamp(1.8rem,4.5vw,2.8rem)/1.15 Arial,sans-serif;margin:10px 0}
 .intro{color:var(--muted);max-width:720px}
 .tag{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ochre);border:1px dashed var(--ochre);border-radius:99px;padding:3px 10px}
-.ack{margin:16px 0 24px;border-left:3px solid var(--vermilion);padding:12px 16px;font-size:13.5px;color:#3a342d;background:#EADFC6;border-radius:0 8px 8px 0;max-width:860px}
+.ack{margin:16px 0 24px;border-left:3px solid var(--vermilion);padding:12px 16px;font-size:13.5px;color:#36435b;background:#edf3ff;border-radius:0 8px 8px 0;max-width:860px}
 .ack strong{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--vermilion);font-weight:500;margin-bottom:4px}
 .grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:20px;align-items:start}
 .stage{position:sticky;top:12px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
-.scene{border:1px solid #3a2f2a;border-radius:12px;overflow:hidden;background:#0E0B0A}
+.scene{border:1px solid #122443;border-radius:12px;overflow:hidden;background:#060e1e}
 canvas{display:block;width:100%;aspect-ratio:4/3}
 .steps{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
-.steps button{flex:1 1 auto;font:inherit;font-size:13px;color:var(--text);background:var(--bg);border:1px solid #CDBF9F;border-radius:8px;padding:7px 10px;cursor:pointer;min-height:38px}
-.steps button[aria-pressed=true]{background:var(--indigo);border-color:var(--indigo);color:#F8F2E4}
+.steps button{flex:1 1 auto;font:inherit;font-size:13px;color:var(--text);background:var(--bg);border:1px solid #cdd5e2;border-radius:8px;padding:7px 10px;cursor:pointer;min-height:38px}
+.steps button[aria-pressed=true]{background:var(--indigo);border-color:var(--indigo);color:#ffffff}
 .steps small{display:block;font-size:10.5px;opacity:.75}
 .cap{margin-top:12px}
 .chip{display:inline-block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;border-radius:99px;padding:2px 9px;border:1px solid}
 .chip.est{color:var(--indigo);border-color:var(--indigo)}
 .chip.deb{color:var(--olive);border-color:var(--olive)}
 .chip.spec{color:#8A6516;border-color:var(--ochre);border-style:dashed}
-.cap h3{font:600 1.3rem/1.3 'EB Garamond',serif;margin:8px 0 4px}
-.cap p{font-size:14.5px;color:#3a342d}
+.cap h3{font:600 1.3rem/1.3 Arial,sans-serif;margin:8px 0 4px}
+.cap p{font-size:14.5px;color:#36435b}
 h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:500;margin:0 0 8px}
 .read{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
-.read strong{font:600 2rem 'EB Garamond',serif;color:var(--vermilion)}
-.verdict{font:600 1.15rem/1.35 'EB Garamond',serif;margin-bottom:14px;min-height:1.4em}
+.read strong{font:600 2rem Arial,sans-serif;color:var(--vermilion)}
+.verdict{font:600 1.15rem/1.35 Arial,sans-serif;margin-bottom:14px;min-height:1.4em}
 .presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-button.pre{font:inherit;color:var(--text);background:var(--bg);border:1px solid #CDBF9F;border-radius:999px;cursor:pointer;min-height:36px;padding:5px 13px;font-size:13.5px}
+button.pre{font:inherit;color:var(--text);background:var(--bg);border:1px solid #cdd5e2;border-radius:999px;cursor:pointer;min-height:36px;padding:5px 13px;font-size:13.5px}
 button.pre:hover,button.pre:focus-visible{border-color:var(--vermilion);outline:none}
-button.pre[aria-pressed=true]{background:var(--indigo);border-color:var(--indigo);color:#F8F2E4}
+button.pre[aria-pressed=true]{background:var(--indigo);border-color:var(--indigo);color:#ffffff}
 .ctl{margin:0 0 14px}
 .ctl label{display:flex;align-items:center;gap:8px;font-size:14px;margin-bottom:2px}
 .ctl .val{margin-left:auto;color:var(--muted);font-size:12px}
 input[type=range]{width:100%;accent-color:var(--vermilion);height:30px}
-.i{width:24px;height:24px;border-radius:50%;border:1px solid var(--muted);background:none;color:var(--muted);font:italic 600 13px 'EB Garamond',serif;cursor:pointer;padding:0;flex:none}
+.i{width:24px;height:24px;border-radius:50%;border:1px solid var(--muted);background:none;color:var(--muted);font:600 13px Arial,sans-serif;cursor:pointer;padding:0;flex:none}
 .i:hover,.i:focus-visible,.i.on{border-color:var(--vermilion);color:var(--vermilion);outline:none}
-#pop{position:absolute;z-index:20;max-width:310px;background:#FBF7EC;border:1px solid #CDBF9F;color:var(--text);font-size:13.5px;line-height:1.55;padding:11px 13px;border-radius:10px;box-shadow:0 10px 28px rgba(60,40,20,.22)}
+#pop{position:absolute;z-index:20;max-width:310px;background:#ffffff;border:1px solid #cdd5e2;color:var(--text);font-size:13.5px;line-height:1.55;padding:11px 13px;border-radius:10px;box-shadow:0 10px 28px rgba(60,40,20,.22)}
 .tiers{margin-top:18px;font-size:13px;color:var(--muted)}
 .tiers div{margin-top:6px}
 footer{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px}
 @media(max-width:900px){.grid{grid-template-columns:1fr}.stage{position:static}}
 </style>
+<link rel="stylesheet" href="simulation.css">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>document.documentElement.classList.add('js');(()=>{const follow=()=>{try{const on=localStorage.getItem('lamp')==='on',m=document.querySelector('meta[name=theme-color]');document.documentElement.classList.toggle('night',on);if(m){m.dataset.day=m.dataset.day||m.content;m.content=on?'#121317':m.dataset.day}}catch(e){}};follow();addEventListener('pageshow',e=>{if(e.persisted)follow()});addEventListener('storage',e=>{if(e.key==='lamp'||e.key===null)follow()})})()</script>
 </head>
 <body>
+<nav class="site" aria-label="Main navigation"><a href="/">Tirth Kapadia</a><a href="/#interests">Research</a><a href="/#publications">Preprints</a><a href="/#engagement">Engagement</a><a href="/#about">About</a><a href="/#questions">Questions</a><a href="/#feedback">Feedback</a></nav>
 <div class="wrap">
-  <a class="back" href="/resonance.html">&larr; Back to the essay</a><br>
+  <a class="back" href="resonance.html">&larr; Back to the essay</a><br>
   <span class="tag">A speculative essay · illustrated</span>
   <h1>Why do rhythms fall into step?</h1>
   <p class="intro">In my essay <em>Resonance</em>, I ask why minds made of atoms can describe the universe so well, and suggest that resonance, things at matching frequencies falling into step, runs through everything from atoms to brains. Turn up the coupling and watch scattered rhythms lock together. Turn the outside noise down, as the essay does with the lights off. Then follow the same rule up through the scales, and see where the evidence ends and the speculation begins.</p>
@@ -104,7 +110,7 @@ footer{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);display
         <span class="chip" id="chip"></span>
         <h3 id="capT"></h3>
         <p id="capP"></p>
-        <p id="capQ" style="font-family:'EB Garamond',serif;font-style:italic;font-size:1.1rem;margin-top:8px" hidden></p>
+        <p id="capQ" style="font-family:Arial,sans-serif;font-style:normal;font-size:1.1rem;margin-top:8px" hidden></p>
       </div>
     </div>
 
@@ -114,7 +120,7 @@ footer{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);display
       <p class="verdict" id="verdict"></p>
       <h2>Try a scenario</h2>
       <div class="presets" id="presets" style="margin-bottom:10px"></div>
-      <p id="preD" aria-live="polite" style="font-size:14px;color:#3a342d;background:#EFE5CF;border-radius:8px;padding:10px 12px;margin-bottom:16px"></p>
+      <p id="preD" aria-live="polite" style="font-size:14px;color:#36435b;background:#eef2fa;border-radius:8px;padding:10px 12px;margin-bottom:16px"></p>
 
       <div class="ctl"><label for="k"><span>Coupling</span><button class="i" type="button" data-tip="How strongly each one is pulled toward the group's average rhythm. Below a certain strength nothing happens; past it, the group suddenly locks. That sudden switch is a real, well studied effect.">i</button><span class="val" id="kV"></span></label>
         <input id="k" type="range" min="0" max="100" value="20"></div>
@@ -146,135 +152,14 @@ footer{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);display
 </div>
 <div id="pop" role="tooltip" hidden></div>
 
+<script src="brain.js"></script>
 <script>
 (function(){
 const $=id=>document.getElementById(id);
 
-/* ---- a realistic brain as white line-art on black: lateral view, front at left. Built once. ---- */
-function buildBrain(){
-  const P=new Path2D();
-  P.moveTo(50,245);P.bezierCurveTo(45,180,85,130,150,112);P.bezierCurveTo(200,98,260,98,320,106);
-  P.bezierCurveTo(385,114,435,190,435,262);P.bezierCurveTo(435,300,415,322,385,332);
-  P.bezierCurveTo(350,352,300,358,255,355);P.bezierCurveTo(215,358,175,352,158,334);
-  P.bezierCurveTo(146,314,128,296,112,288);P.bezierCurveTo(78,282,52,268,50,245);P.closePath();
-  const hit=document.createElement('canvas').getContext('2d');
-  /* scalloped rim: the edge of a real brain is bumpy */
-  const pts0=[];
-  for(let d=0;d<360;d+=4){
-    const a=d*Math.PI/180,dx=Math.cos(a),dy=Math.sin(a);let r=0;
-    while(r<320&&hit.isPointInPath(P,240+dx*r,228+dy*r))r+=1;
-    const off=Math.sin(a*29)*2.6+Math.sin(a*13+1)*2.4+Math.sin(a*47+2)*1.4-1.6;
-    pts0.push([240+dx*(r+off),228+dy*(r+off)]);
-  }
-  const Pn=new Path2D(),L0=pts0.length;
-  Pn.moveTo((pts0[L0-1][0]+pts0[0][0])/2,(pts0[L0-1][1]+pts0[0][1])/2);
-  for(let i=0;i<L0;i++){const q=pts0[(i+1)%L0];Pn.quadraticCurveTo(pts0[i][0],pts0[i][1],(pts0[i][0]+q[0])/2,(pts0[i][1]+q[1])/2);}
-  Pn.closePath();
 
-  let rs=777;const rnd=()=>{rs|=0;rs=rs+0x6D2B79F5|0;let t=Math.imul(rs^rs>>>15,1|rs);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
-  const S=1.5,W=480*S,H=460*S,INK='237,227,209',BLACK='#0B0909';
-  const c=document.createElement('canvas');c.width=W;c.height=H;
-  const x=c.getContext('2d');x.scale(S,S);x.lineCap='round';x.lineJoin='round';
-  const line=(ctx,pts,w)=>{
-    ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);
-    for(let i=1;i<pts.length-1;i++)ctx.quadraticCurveTo(pts[i][0],pts[i][1],(pts[i][0]+pts[i+1][0])/2,(pts[i][1]+pts[i+1][1])/2);
-    const l=pts[pts.length-1];ctx.lineTo(l[0],l[1]);ctx.stroke();
-  };
-  const smooth=(a,b,v)=>{const t=Math.max(0,Math.min(1,(v-a)/(b-a)));return t*t*(3-2*t);};
-  const bez=(p0,p1,p2,p3,n)=>{const o=[];for(let i=0;i<=n;i++){const u=i/n,v=1-u;o.push([v*v*v*p0[0]+3*v*v*u*p1[0]+3*v*u*u*p2[0]+u*u*u*p3[0],v*v*v*p0[1]+3*v*v*u*p1[1]+3*v*u*u*p2[1]+u*u*u*p3[1]]);}return o;};
 
-  /* ---- brainstem: pons bulge in front, medulla narrowing below ---- */
-  const BS=new Path2D();
-  BS.moveTo(272,338);BS.bezierCurveTo(256,356,256,392,274,404);BS.bezierCurveTo(279,422,280,440,283,454);
-  BS.lineTo(303,454);BS.bezierCurveTo(303,432,307,398,320,344);BS.closePath();
-  x.fillStyle=BLACK;x.fill(BS);
-  x.save();x.clip(BS);x.strokeStyle='rgba('+INK+',.14)';x.lineWidth=.8;
-  for(let i=0;i<6;i++){const y=356+i*8;x.beginPath();x.moveTo(250,y);x.quadraticCurveTo(285,y+5,322,y-2);x.stroke();}
-  x.strokeStyle='rgba('+INK+',.3)';x.beginPath();x.moveTo(275,406);x.quadraticCurveTo(292,412,312,404);x.stroke();
-  x.restore();
-  x.strokeStyle='rgba('+INK+',.62)';x.lineWidth=1.3;x.stroke(BS);
-
-  /* ---- cerebellum: real lateral shape, tightly packed folia running round its rim ---- */
-  const top=bez([318,340],[350,326],[400,318],[436,322],24);
-  const back=bez([436,322],[456,336],[456,372],[430,390],18);
-  const bot=bez([430,390],[400,410],[350,408],[322,392],24);
-  const front=bez([322,392],[308,382],[306,356],[318,340],14);
-  const rimPts=top.concat(back.slice(1),bot.slice(1),front.slice(1));
-  const CB=new Path2D();CB.moveTo(rimPts[0][0],rimPts[0][1]);rimPts.forEach(p=>CB.lineTo(p[0],p[1]));CB.closePath();
-  x.fillStyle=BLACK;x.fill(CB);
-  x.save();x.clip(CB);
-  /* folia: fine folds running parallel to the back and lower edge, packed tightly */
-  const outer=top.slice(Math.floor(top.length*.25)).concat(back.slice(1),bot.slice(1)),On=outer.length,C0=[378,364];
-  const nrm=outer.map((p,j)=>{
-    const a=outer[Math.max(0,j-1)],b2=outer[Math.min(On-1,j+1)];let nx=-(b2[1]-a[1]),ny=b2[0]-a[0];const l=Math.hypot(nx,ny)||1;nx/=l;ny/=l;
-    if(nx*(C0[0]-p[0])+ny*(C0[1]-p[1])<0){nx=-nx;ny=-ny;}return [nx,ny];
-  });
-  for(let k=1;k<=15;k++){
-    const d=k*2.9;
-    const pts=outer.map((p,j)=>{const w=Math.sin(j*.7+k*1.9)*.7;return [p[0]+nrm[j][0]*(d+w),p[1]+nrm[j][1]*(d+w)];});
-    x.strokeStyle='rgba('+INK+','+(k===6?.58:k===11?.44:.28)+')';
-    line(x,pts,k===6?1.3:k===11?1.05:.75);
-  }
-  /* the middle, where the folds fan in toward the stalk */
-  for(let k=0;k<5;k++){const y=356+k*5;x.strokeStyle='rgba('+INK+',.22)';x.lineWidth=.7;x.beginPath();x.moveTo(326,y);x.quadraticCurveTo(372,y-6+k*2,408,y+2);x.stroke();}
-  x.restore();
-  x.strokeStyle='rgba('+INK+',.65)';x.lineWidth=1.3;x.stroke(CB);
-
-  /* ---- cerebrum: black, with its folds traced in white ---- */
-  const N=W*H;
-  function boxPass(src,dst,w,h,r,horiz){
-    const n=horiz?w:h,m=horiz?h:w,st=horiz?1:w,ls=horiz?w:1,inv=1/(2*r+1);
-    for(let l=0;l<m;l++){
-      const o=l*ls;let s=0;
-      for(let i=-r;i<=r;i++)s+=src[o+Math.min(n-1,Math.max(0,i))*st];
-      for(let i=0;i<n;i++){dst[o+i*st]=s*inv;s+=src[o+Math.min(n-1,i+r+1)*st]-src[o+Math.max(0,i-r)*st];}
-    }
-  }
-  function blur(src,r){
-    const a=Float32Array.from(src),b=new Float32Array(N);
-    for(let p=0;p<3;p++){boxPass(a,b,W,H,r,true);boxPass(b,a,W,H,r,false);}
-    return a;
-  }
-  const mc=document.createElement('canvas');mc.width=W;mc.height=H;const mx=mc.getContext('2d');
-  mx.scale(S,S);mx.fillStyle='#fff';mx.fill(Pn);
-  const md=mx.getImageData(0,0,W,H).data,mask=new Float32Array(N);
-  for(let i=0;i<N;i++)mask[i]=md[i*4+3]/255;
-  /* the big landmark grooves */
-  const fc=document.createElement('canvas');fc.width=W;fc.height=H;const fx=fc.getContext('2d');
-  fx.scale(S,S);fx.lineCap='round';fx.lineJoin='round';fx.strokeStyle='#fff';
-  const wavy=(f,s)=>{const o=[];for(let i=0;i<f.length-1;i++){for(let k=0;k<5;k++){const u=k/5,xx=f[i][0]+(f[i+1][0]-f[i][0])*u,yy=f[i][1]+(f[i+1][1]-f[i][1])*u,w=Math.sin((i*5+k)*1.3+s)*3.4;o.push([xx+w*.7,yy+w]);}}o.push(f[f.length-1]);return o;};
-  [[[160,316],[205,292],[255,272],[305,252],[345,226],[362,198]],
-   [[262,104],[250,150],[238,195],[222,240],[212,268]],
-   [[226,104],[213,150],[199,195],[185,240],[176,262]],
-   [[297,108],[289,150],[275,195],[259,238],[249,262]],
-   [[392,128],[380,170],[372,205],[368,240]],
-   [[185,330],[235,312],[290,296],[345,283],[385,268]],
-   [[228,346],[290,338],[340,326]]
-  ].forEach((f,i)=>line(fx,wavy(f,i*2.1),i===0?2.6:i===1?2.1:1.6));
-  const fd=fx.getImageData(0,0,W,H).data;
-  /* band-pass noise: its zero-lines form a labyrinth spaced like real sulci */
-  const nz=new Float32Array(N);for(let i=0;i<N;i++)nz[i]=rnd()*2-1;
-  const b1=blur(nz,6),b2=blur(nz,13),h=new Float32Array(N);
-  let sum=0,cnt=0;for(let i=0;i<N;i++){h[i]=b1[i]-b2[i];if(mask[i]>.5){sum+=h[i]*h[i];cnt++;}}
-  const sd=Math.sqrt(sum/cnt)||1;
-  const rim=blur(mask,12);
-  const img=x.createImageData(W,H),o=img.data;
-  for(let i=0;i<N;i++){
-    const a=mask[i];if(a<.01)continue;
-    const v=Math.abs(h[i]/sd);
-    const sul=1-smooth(.08,.24,v);                 /* thin line along each groove */
-    const fis=fd[i*4+3]/255;                        /* landmark grooves, a little brighter */
-    const edge=.55+.45*smooth(.45,.9,rim[i]);
-    const k=Math.min(1,Math.max(sul*.42*edge,fis*.72));
-    o[i*4]=11+(237-11)*k;o[i*4+1]=9+(227-9)*k;o[i*4+2]=9+(209-9)*k;o[i*4+3]=a*255;
-  }
-  const cc=document.createElement('canvas');cc.width=W;cc.height=H;cc.getContext('2d').putImageData(img,0,0);
-  x.drawImage(cc,0,0,480,460);
-  x.strokeStyle='rgba('+INK+',.72)';x.lineWidth=1.5;x.stroke(Pn);
-  return {img:c,path:Pn};
-}
-
-const FIRE='255,122,69',BONE='237,227,209',PERS='143,163,255';
+const FIRE='255,135,70',BONE='214,230,255',PERS='52,228,255';
 const TIERS={est:'Established',deb:'Measured, role debated',spec:'Speculative: the essay\u2019s idea'};
 const LEVELS=[
  {short:'Pulses',sub:'the basic effect',n:48,tier:'est',t:'Matching rhythms lock together',
@@ -349,15 +234,15 @@ function step(dt){
 
 /* drawing, virtual 800 x 600 */
 const cv=$('c'),x=cv.getContext('2d');
-function resize(){const r=Math.min(devicePixelRatio||1,2),w=cv.clientWidth||400;cv.width=w*r;cv.height=w*.75*r;}
+function resize(){const r=Math.min(devicePixelRatio||1,1.6),w=cv.clientWidth||400;cv.width=w*r;cv.height=w*.75*r;}
 addEventListener('resize',()=>{resize();if(paused)draw();});
-const glow=(px,py,r,rgb,a)=>{if(a<=.01)return;const q=x.createRadialGradient(px,py,0,px,py,r);q.addColorStop(0,'rgba('+rgb+','+Math.min(1,a)+')');q.addColorStop(1,'rgba('+rgb+',0)');x.fillStyle=q;x.beginPath();x.arc(px,py,r,0,7);x.fill();};
-const label=(t,px,py,a,al)=>{x.fillStyle='rgba('+BONE+','+a+')';x.font='13px "DM Sans",sans-serif';x.textAlign=al||'center';x.fillText(t,px,py);};
+const glow=makeGlow(x);
+const label=(t,px,py,a,al)=>{x.fillStyle='rgba('+BONE+','+a+')';x.font='13px "Arial",sans-serif';x.textAlign=al||'center';x.fillText(t,px,py);};
 const flash=i=>Math.pow(Math.max(0,Math.cos(th[i])),8);
 function hex(px,py,r,rot){x.beginPath();for(let k=0;k<6;k++){const a=rot+k*1.0472;k?x.lineTo(px+Math.cos(a)*r,py+Math.sin(a)*r):x.moveTo(px+Math.cos(a)*r,py+Math.sin(a)*r);}x.closePath();}
 function draw(){
   x.setTransform(cv.width/800,0,0,cv.height/600,0,0);
-  x.fillStyle='#0E0B0A';x.fillRect(0,0,800,600);
+  x.fillStyle='#060e1e';x.fillRect(0,0,800,600);
   if(lvl===0){
     pos.forEach((p,i)=>{const f=flash(i);x.fillStyle='rgba('+BONE+',.22)';x.beginPath();x.arc(p.x,p.y,3,0,7);x.fill();glow(p.x,p.y,8+16*f,FIRE,f);});
   }
@@ -408,8 +293,9 @@ function draw(){
   label('combined signal: all of them added together',22,505,.55,'left');
   const mid=548,amp=40;x.strokeStyle='rgba('+BONE+',.15)';x.beginPath();x.moveTo(20,mid);x.lineTo(780,mid);x.stroke();
   if(sig.length>1){x.strokeStyle='rgba('+FIRE+',.9)';x.lineWidth=1.8;x.beginPath();sig.forEach((v,i)=>{const px=780-(sig.length-1-i)*2;i?x.lineTo(px,mid-v*amp):x.moveTo(px,mid-v*amp);});x.stroke();}
-  $('rV').textContent=Math.round(R*100)+'%';
-  $('verdict').textContent=R<.3?'Each one keeps its own rhythm.':R<.7?'Groups are starting to lock together.':'They move as one.';
+  const value=Math.round(R*100)+'%';if($('rV').textContent!==value)$('rV').textContent=value;
+  const sentence=R<.3?'Each one keeps its own rhythm.':R<.7?'Groups are starting to lock together.':'They move as one.';
+  if($('verdict').textContent!==sentence)$('verdict').textContent=sentence;
 }
 
 /* controls */
@@ -456,8 +342,10 @@ function setPaused(v){paused=v;$('pz').textContent=paused?'Play animation':'Paus
 $('pz').onclick=()=>setPaused(!paused);
 const mq=matchMedia('(prefers-reduced-motion: reduce)');const onMq=e=>setPaused(e.matches);
 if(mq.addEventListener)mq.addEventListener('change',onMq);else if(mq.addListener)mq.addListener(onMq);
+document.addEventListener('brainready',()=>{if(paused)draw()});
 sync();setup();resize();setPaused(mq.matches);
 })();
 </script>
 </body>
 </html>
+

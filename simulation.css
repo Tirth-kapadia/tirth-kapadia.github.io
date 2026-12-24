@@ -1,0 +1,55 @@
+/* Preserve each simulation's original grid, type sizes and spacing. */
+.back{color:#164abc}
+.back:hover{text-decoration:underline}
+h1,.cap h3,.verdict,.read strong,.stats strong{letter-spacing:-.035em}
+.ack{background:#eff4ff;border-left-color:#1547ce;color:#374865}
+.card{box-shadow:0 3px 12px #162f5906}
+.scene{border-color:#102341;background:#060e1e}
+button.pre,.steps button,.alt,.choice,.views button,.presets button{border-radius:7px;transition:background-color .15s,border-color .15s}
+button:not(.i):not([aria-pressed=true]):hover{background:#edf3ff;border-color:#1547ce}
+button:focus-visible{outline:2px solid #396eff;outline-offset:2px}
+.presets button[aria-pressed=true]{background:#1547ce;color:white;border-color:#1547ce}
+input[type=range]{cursor:pointer;accent-color:#1547ce}
+.read strong,.stats strong{font-variant-numeric:tabular-nums}
+.legend i{box-shadow:0 0 0 1px #22365b40!important}
+.t:has(input:checked){background:#f1f6ff;border-color:#a5bde9}
+.t.spec:has(input:checked){border-color:var(--ochre)}
+#pop,.pop{box-shadow:0 10px 35px #071b4626}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+nav.site{display:flex;flex-wrap:wrap;align-items:center;gap:28px;width:min(92%,1340px);margin:auto;padding:24px 0;font:15px/1.2 Arial,sans-serif;letter-spacing:-.025em}
+nav.site a{color:#161719;text-decoration:none}nav.site a:hover{color:#1547ce}
+nav.site a:first-child{margin-right:auto;font-size:21px;font-weight:600;letter-spacing:-.06em}
+@media(max-width:760px){nav.site{gap:10px 16px;font-size:14px}nav.site a:first-child{width:100%}}
+@media(prefers-reduced-motion:no-preference){
+ @view-transition{navigation:auto}
+ h1,.intro,.ack{animation:rise .6s cubic-bezier(.22,.76,.18,1) both}
+ .intro{animation-delay:.05s}.ack{animation-delay:.1s}
+ @keyframes rise{from{opacity:.45;transform:translateY(18px)}}
+}
+
+/* ===== Lamp on (set on the homepage): the simulation pages go dark too ===== */
+html.night{--bg:#121317;--panel:#1a1c21;--line:#30333a;--text:#eceae4;--muted:#a9adb5;--teal:#93b3ff;--amber:#a9c2ff;--indigo:#93b3ff;--vermilion:#a9c2ff;--violet:#b9a0f2;--plum:#b9a0f2;--ochre:#e0ab55;--olive:#5cc9bd;background:#121317;color-scheme:dark}
+.night .back{color:#93b3ff}
+.night nav.site a{color:#eceae4}.night nav.site a:hover{color:#b7ccff}
+.night .ack{background:#1a2136;border-left-color:#5f86e8;color:#c6cede}
+.night .card{box-shadow:none}
+.night .scene{border-color:#2a3654}
+.night button,.night .slider select,.night .alt{border-color:#434854}
+.night .i{border-color:#6d727d}
+.night button:not(.i):not([aria-pressed=true]):hover{background:#222a3f;border-color:#93b3ff}
+.night button[aria-pressed=true],.night .steps button[aria-pressed=true],.night .presets button[aria-pressed=true],.night .choice[aria-pressed=true],.night button.pre[aria-pressed=true]{background:#1547ce;border-color:#5f86e8;color:#fff}
+.night .choice{border-color:#5f86e8}
+.night .track{background:#343842}
+.night .explain p,.night .pop p,.night .cap p,.night .tgrid p{color:#c6cad2}
+.night .props div,.night .how,.night #preD{background:#22262f!important;color:#c6cad2!important}
+.night .pop,.night #pop{background:#22252c;border-color:#434854;box-shadow:0 12px 34px #000a}
+.night .t:has(input:checked){background:#1b2438;border-color:#4a67ad}
+.night .t.spec:has(input:checked){border-color:var(--ochre)}
+.night .t.spec .badge,.night .chip.spec{color:var(--ochre)}
+.night .tgrid svg [fill="#1547ce"]{fill:#93b3ff}.night .tgrid svg [stroke="#1547ce"]{stroke:#93b3ff}
+.night .tgrid svg [fill="#164cbb"]{fill:#ffb877}.night .tgrid svg [stroke="#164cbb"]{stroke:#ffb877}
+.night .tgrid svg [fill="#515d71"]{fill:#a9adb5}.night .tgrid svg [fill="#16191f"]{fill:#eceae4}
+.night .tgrid svg [stroke="#ffffff"]{stroke:#1a1c21}
+html.night input,html.night .slider input,html.night .t input{accent-color:#8fb0ff}
+html.night .t.spec input{accent-color:var(--ochre)}
