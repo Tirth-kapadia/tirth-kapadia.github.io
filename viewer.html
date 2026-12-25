@@ -152,7 +152,22 @@ html.night { --dark: #eceae4; --text: #eceae4; --muted: #a9adb5; --border: #3033
 .night .dl-btn, .night .dl-btn:hover { background: #1547ce; color: #fff; }
 .night .page { background: #fff; border-color: #30333a; box-shadow: 0 2px 18px #0008; }
 .night .page::after { content: ''; position: absolute; inset: 0; background: #4a330f2b; pointer-events: none; }
+
+/* ===== Book view ===== */
+.mode-btn { height: 38px; padding: 0 0.85rem; border: 1px solid var(--border); border-radius: 4px; background: var(--white); color: var(--dark); font: 500 0.8rem Arial, sans-serif; cursor: pointer; flex-shrink: 0; }
+.mode-btn[hidden], #table[hidden] { display: none; }
+#table { min-height: 100vh; min-height: 100dvh; padding-top: calc(var(--bar-h) + env(safe-area-inset-top)); display: flex; flex-direction: column; justify-content: center; }
+#table .rail { padding-bottom: 14px; }
+.turn { background: var(--bg); cursor: pointer; }
+@media (min-width: 1100px) { #table .rail { display: contents; } #table .turn { position: fixed; z-index: 5; top: calc(50% + 5px); left: 12px; } #table #nextPage { left: auto; right: 12px; } }
+@media (hover: hover) and (pointer: fine) { .mode-btn:hover { background: var(--light-blue); } }
+@media (max-width: 640px) { .zoom-pct { display: none; } .mode-btn { padding: 0 0.7rem; } }
+@media (max-width: 380px) { .zoom-group { display: none; } }
+.night .mode-btn { color: #eceae4; }
+/* The outline takes no room, so the page picture fits its box exactly. */
+.page { border: 0; outline: 1px solid var(--border); }
 </style>
+<link rel="stylesheet" href="book.css">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <script>document.documentElement.classList.add('js');(()=>{const follow=()=>{try{const on=localStorage.getItem('lamp')==='on',m=document.querySelector('meta[name=theme-color]');document.documentElement.classList.toggle('night',on);if(m){m.dataset.day=m.dataset.day||m.content;m.content=on?'#121317':m.dataset.day}}catch(e){}};follow();addEventListener('pageshow',e=>{if(e.persisted)follow()});addEventListener('storage',e=>{if(e.key==='lamp'||e.key===null)follow()})})()</script>
 </head>
@@ -165,6 +180,7 @@ html.night { --dark: #eceae4; --text: #eceae4; --muted: #a9adb5; --border: #3033
   <span class="doc-title" id="docTitle"></span>
   <span class="spacer"></span>
   <span class="page-indicator" id="pageIndicator" aria-live="polite">&ndash; / &ndash;</span>
+  <button class="mode-btn" id="modeBtn" type="button" hidden>Scroll</button>
   <div class="zoom-group">
     <button class="zoom-btn" id="zoomOut" aria-label="Zoom out">&minus;</button>
     <button class="zoom-pct" id="zoomPct" title="Fit to width">100%</button>
@@ -173,6 +189,11 @@ html.night { --dark: #eceae4; --text: #eceae4; --muted: #a9adb5; --border: #3033
   <a id="downloadLink" class="dl-btn" download>Download</a>
 </header>
 
+<section id="table" hidden>
+  <div id="flip"></div>
+  <div class="rail"><button class="turn" id="prevPage" type="button" aria-label="Previous page">&lsaquo;</button><button class="turn" id="nextPage" type="button" aria-label="Next page">&rsaquo;</button></div>
+</section>
+
 <main class="doc" id="doc">
   <div class="pages" id="pages">
     <div id="statusMsg" class="status-msg">Loading document&hellip;</div>
@@ -180,6 +201,7 @@ html.night { --dark: #eceae4; --text: #eceae4; --muted: #a9adb5; --border: #3033
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+<script src="book.js" defer></script>
 <script>
 window.addEventListener('load', async () => {
   pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
@@ -209,7 +231,7 @@ window.addEventListener('load', async () => {
   const ZOOMS = [0.5, 0.75, 1, 1.25, 1.5, 2, 2.5, 3];
   let zoomIdx = 2;
   const pages = [];
-  let pdf;
+  let pdf, bookOn = false, bookZoom, rebuild;
 
   try {
     pdf = await pdfjsLib.getDocument(file).promise;
@@ -238,15 +260,23 @@ window.addEventListener('load', async () => {
     return Math.min(window.innerWidth - pad, 860);
   }
 
+  const density = () => Math.min(window.devicePixelRatio || 1, 3);
+  // How much finer to draw while pinch zoomed (never more than 16 million pixels a page).
+  const detail = (w, h) => { const s = window.visualViewport ? visualViewport.scale : 1; return s < 1.05 ? 1 : Math.max(1, Math.min(Math.ceil(s * 2) / 2, 4, Math.sqrt(16e6 / (w * h)))); };
+  // A page picture is only sharp when it starts on a whole screen pixel.
+  const snap = el => { el.style.left = el.style.top = ''; const d = window.devicePixelRatio || 1, r = el.getBoundingClientRect(), x = (r.left + scroller.scrollLeft) * d, y = (r.top + window.scrollY) * d; return [(Math.round(x) - x) / d + .004 + 'px', (Math.round(y) - y) / d + .004 + 'px']; };
+  const place = () => { if (!bookOn) pages.map(p => snap(p.wrap)).forEach((s, i) => { pages[i].wrap.style.left = s[0]; pages[i].wrap.style.top = s[1]; }); };
+  if (window.ResizeObserver) new ResizeObserver(place).observe(docEl);
   function layout() {
     const base = fitWidth();
     const z = ZOOMS[zoomIdx];
     for (const p of pages) {
-      const cssW = Math.round(base * z);
-      p.cssW = cssW;
-      p.wrap.style.width = cssW + 'px';
-      p.wrap.style.height = Math.round(cssW * p.h / p.w) + 'px';
+      const d = density();
+      p.pxW = Math.round(base * z * d); p.pxH = Math.round(p.pxW * p.h / p.w);
+      p.wrap.style.width = p.pxW / d + .004 + 'px';
+      p.wrap.style.height = p.pxH / d + .004 + 'px';
     }
+    place();
     zoomPct.textContent = Math.round(z * 100) + '%';
     zoomOutBtn.disabled = zoomIdx === 0;
     zoomInBtn.disabled = zoomIdx === ZOOMS.length - 1;
@@ -254,20 +284,20 @@ window.addEventListener('load', async () => {
   }
 
   function render(p) {
-    const dpr = Math.min(window.devicePixelRatio || 1, 3);
-    const target = p.cssW * dpr;
+    const box = p.wrap.getBoundingClientRect(), more = box.bottom > 0 && box.top < window.innerHeight ? detail(p.pxW, p.pxH) : 1;
+    const target = Math.round(p.pxW * more), high = Math.round(p.pxH * more);
     if (p.renderedAt === target) return;
     if (p.task) p.task.cancel();
     const viewport = p.page.getViewport({ scale: target / p.w });
     const off = document.createElement('canvas');
-    off.width = Math.floor(viewport.width);
-    off.height = Math.floor(viewport.height);
-    p.task = p.page.render({ canvasContext: off.getContext('2d'), viewport });
+    off.width = target;
+    off.height = high;
+    p.task = p.page.render({ canvasContext: off.getContext('2d', { alpha: false }), viewport });
     p.task.promise.then(() => {
       // Swap in the finished render so pages never flash blank.
       p.canvas.width = off.width;
       p.canvas.height = off.height;
-      p.canvas.getContext('2d').drawImage(off, 0, 0);
+      p.canvas.getContext('2d', { alpha: false }).drawImage(off, 0, 0);
       p.renderedAt = target;
       p.task = null;
     }).catch(() => { p.task = null; });
@@ -283,6 +313,7 @@ window.addEventListener('load', async () => {
   pages.forEach(p => io.observe(p.wrap));
 
   function updateIndicator() {
+    if (bookOn) return;
     const probe = window.innerHeight * 0.35;
     let current = 1;
     for (const p of pages) {
@@ -293,6 +324,7 @@ window.addEventListener('load', async () => {
   }
 
   function setZoom(idx) {
+    if (bookOn) { bookZoom(Math.sign(idx - zoomIdx)); return; }
     idx = Math.max(0, Math.min(ZOOMS.length - 1, idx));
     if (idx === zoomIdx) return;
     // Keep the reader at the same spot in the document.
@@ -323,12 +355,102 @@ window.addEventListener('load', async () => {
   window.addEventListener('resize', () => {
     clearTimeout(t);
     t = setTimeout(() => {
+      if (bookOn) { lastW = window.innerWidth; rebuild(); return; }
       if (window.innerWidth !== lastW) { lastW = window.innerWidth; layout(); updateIndicator(); }
     }, 150);
   });
 
+  // ===== Book view: the same PDF pages, turned like a real book =====
+  const table = document.getElementById('table'), flipHost = document.getElementById('flip'), modeBtn = document.getElementById('modeBtn');
+  const prevBtn = document.getElementById('prevPage'), nextBtn = document.getElementById('nextPage');
+  const shots = [];
+  let shotW = 0, shotH = 0, tome = null, grow = 0;
+  const keep = v => { try { v ? localStorage.setItem('reader', v) : 0; return localStorage.getItem('reader'); } catch (e) { return null; } };
+  function bookSize() {
+    const free = document.documentElement.clientWidth - (window.innerWidth >= 1100 ? 140 : window.innerWidth > 760 ? 70 : 24);
+    const tall = window.innerHeight - 56 - (window.innerWidth >= 1100 ? 60 : 114), r = pages[0].h / pages[0].w, two = free >= 820;
+    const step = two ? 10 : 6, most = Math.min(two ? free / 2 - 10 : free - 12, 900), fit = Math.min(most, Math.max(560, tall / r));
+    const W = Math.floor(Math.min(most, fit * Math.pow(1.18, grow)) / step) * step;
+    zoomPct.textContent = Math.round(W / (Math.floor(fit / step) * step) * 100) + '%'; zoomOutBtn.disabled = grow === 0; zoomInBtn.disabled = false; bookSize.full = W >= most - step;
+    // Whole screen pixels both ways, so the page picture is shown one to one and stays sharp.
+    const d = density(); shotW = Math.round(W * d); shotH = Math.round(shotW * r);
+    return { W: shotW / d + .004, H: shotH / d + .004, two }; // the hair keeps rounding from losing a pixel
+  }
+  // The zoom buttons make the book bigger until it fills the width; past that, the scrolling view takes over.
+  bookZoom = by => {
+    if (by > 0 && bookSize.full) { showScroll(); setZoom(zoomIdx + 1); return; }
+    grow = by ? Math.max(0, grow + by) : 0; rebuild();
+  };
+  // A new size keeps the page that was open.
+  rebuild = () => { tome.rest(); const i = tome.seen()[0]; tome.build(() => tome.of(i)); };
+  function shoot(i, more = 1) {
+    const p = pages[i]; if (!p) return;
+    const want = Math.round(shotW * more), high = Math.round(shotH * more), s = shots[i] || (shots[i] = {});
+    if (s.w === want) return;
+    s.w = want;
+    // One page is drawn at a time; pages the reader has already gone past are skipped.
+    shoot.line = (shoot.line || Promise.resolve()).then(async () => {
+      if (s.w !== want || Math.abs(i - tome.seen()[0]) > 5) throw 0;
+      const viewport = p.page.getViewport({ scale: want / p.w }), c = document.createElement('canvas');
+      c.width = want; c.height = high;
+      await p.page.render({ canvasContext: c.getContext('2d', { alpha: false }), viewport }).promise;
+      const b = await new Promise(r => c.toBlob(r, 'image/png'));
+      if (!b) throw 0;
+      if (s.w !== want) return;
+      const old = s.url, url = s.url = URL.createObjectURL(b), im = new Image();
+      im.onload = () => { tome.refresh(i, e => { e.style.backgroundImage = 'url(' + url + ')'; }); if (old) setTimeout(() => URL.revokeObjectURL(old), 4000); };
+      im.src = url;
+    }).catch(() => { if (s.w === want) s.w = 0; });
+  }
+  function sheet(i) {
+    const e = document.createElement('div'); e.className = 'pg sheet'; e.dataset.page = i;
+    if (document.documentElement.classList.contains('night')) e.classList.add('night-dim');
+    if (shots[i] && shots[i].url) e.style.backgroundImage = 'url(' + shots[i].url + ')';
+    return e;
+  }
+  function moved() {
+    const s = tome.seen();
+    if (moved.at !== undefined && moved.at !== tome.at && window.scrollY > 0) window.scrollTo({ top: 0, behavior: 'smooth' });
+    moved.at = tome.at;
+    pageIndicator.textContent = s.map(i => i + 1).join('\u2013') + ' / ' + pages.length;
+    prevBtn.disabled = tome.at <= 0; nextBtn.disabled = tome.at >= tome.last;
+    const a = s[0];
+    s.forEach(i => shoot(i, detail(shotW, shotH)));
+    [a + 1, a + 2, a + 3, a - 1, a - 2, a + 4].forEach(i => { if (!s.includes(i)) shoot(i); });
+  }
+  // Pinch zoom magnifies the page picture, so what is on screen is drawn again in more detail.
+  if (window.visualViewport) {
+    let wait;
+    const again = () => { clearTimeout(wait); wait = setTimeout(() => { if (bookOn) tome.seen().forEach(i => shoot(i, detail(shotW, shotH))); else pages.forEach(p => { if (p.visible) render(p); }); }, 220); };
+    visualViewport.addEventListener('resize', again); visualViewport.addEventListener('scroll', again);
+  }
+  function showBook(at) {
+    bookOn = true; table.hidden = false; scroller.style.display = 'none'; zoomIdx = 2; grow = 0; modeBtn.textContent = 'Scroll'; modeBtn.setAttribute('aria-label', 'Read as a scrolling page');
+    window.scrollTo(0, 0);
+    if (!tome) tome = Flip(flipHost, { exact: true, size: bookSize, count: () => pages.length, make: sheet, moved });
+    tome.build(two => two ? Math.floor((at + 1) / 2) : at);
+  }
+  function showScroll() {
+    tome.rest();
+    const at = tome.seen()[0];
+    bookOn = false; table.hidden = true; scroller.style.display = ''; modeBtn.textContent = 'Book'; modeBtn.setAttribute('aria-label', 'Read as a book');
+    layout();
+    window.scrollTo(0, window.scrollY + pages[at].wrap.getBoundingClientRect().top - 76);
+    updateIndicator();
+  }
+  modeBtn.addEventListener('click', () => { if (bookOn) { showScroll(); keep('scroll'); } else { showBook(parseInt(pageIndicator.textContent, 10) - 1 || 0); keep('book'); } });
+  prevBtn.addEventListener('click', () => tome.prev());
+  nextBtn.addEventListener('click', () => tome.next());
+  window.addEventListener('keydown', e => {
+    if (!bookOn || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') tome.next(); else if (e.key === 'ArrowLeft' || e.key === 'PageUp') tome.prev();
+    else if (e.key === 'Home') tome.go(0); else if (e.key === 'End') tome.go(tome.last); else return;
+    e.preventDefault();
+  });
+  modeBtn.hidden = false;
   layout();
   updateIndicator();
+  if (keep() !== 'scroll' && window.innerHeight >= 480) showBook(0);
 });
 </script>
 

@@ -1,0 +1,92 @@
+/* The book: used by the paper pages and by Read Online. */
+.flip{--sheet:#f7f1e4;position:relative;display:flex;justify-content:center;padding:14px 0 26px;overflow:hidden;overflow:clip visible}
+.flip .stage{position:relative;perspective:2300px;perspective-origin:50% 42%;touch-action:pan-y pinch-zoom}
+.flip .tome{position:relative;width:calc(var(--W)*2);height:var(--H)}
+.flip.one .tome{width:var(--W)}
+.flip .tome.turning{transform-style:preserve-3d;will-change:transform}
+.flip .half{position:absolute;top:0;width:var(--W);height:var(--H);left:0;overflow:hidden;border-radius:6px 0 0 6px;box-shadow:0 24px 40px -22px #0009}
+.flip .half.r{left:var(--W);border-radius:0 6px 6px 0}
+.flip.one .half.r{left:0}.flip.one .half.l{display:none}
+.flip .half.none{visibility:hidden}
+.flip .edge{position:absolute;top:3px;bottom:3px;right:100%;background:repeating-linear-gradient(90deg,#cfc4ab 0 1px,#f3ecdc 1px 2px);border-radius:3px 0 0 3px;box-shadow:0 20px 30px -18px #0008}
+.flip .edge.r{right:auto;left:100%;border-radius:0 3px 3px 0}
+.flip .cast{position:absolute;inset:0;opacity:0;pointer-events:none;background:linear-gradient(90deg,#1a1206cc,#1a120600 75%)}
+.flip .half.l .cast{background:linear-gradient(270deg,#1a1206cc,#1a120600 75%)}
+/* the leaf in the air: strips joined edge to edge, so the paper bends */
+.flip .leaf{position:absolute;top:0;height:var(--H);transform:translateZ(1px);transform-style:preserve-3d;pointer-events:none}
+.flip .seg{position:absolute;top:0;height:var(--H);transform-origin:0 50%;transform-style:preserve-3d;will-change:transform}
+.flip .f{position:absolute;top:0;left:0;height:var(--H);overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flip .f.k{transform:rotateY(180deg)}
+.flip .slip{position:absolute;top:0;width:var(--W);height:var(--H)}
+.flip .dim{position:absolute;inset:0;opacity:0;background:linear-gradient(90deg,#1a1206,#1a120600)}
+.flip .dim.b{background:linear-gradient(270deg,#1a1206,#1a120600)}
+/* a page */
+.flip .pg{position:absolute;inset:0;width:var(--W);height:var(--H);overflow:hidden;background:linear-gradient(90deg,#4a351830,#0000 9%),linear-gradient(270deg,#4a351812,#0000 5%),var(--sheet);color:#2b251e;font-family:Georgia,'Times New Roman',serif;letter-spacing:0;text-align:left}
+.flip .half.l .pg,.flip .f.k .pg{background:linear-gradient(270deg,#4a351830,#0000 9%),linear-gradient(90deg,#4a351812,#0000 5%),var(--sheet)}
+.flip .pg.probe{height:auto;visibility:hidden;inset:0 auto auto 0;pointer-events:none;overflow:visible}
+.flip .run{position:absolute;top:calc(var(--top) - 38px);left:var(--px);right:var(--px);padding-bottom:7px;border-bottom:1px solid #211d1830;font-size:12.5px;line-height:1.3;font-style:italic;color:#675d50;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flip .half.r .run,.flip .f:not(.k) .run{text-align:right}
+.flip .folio{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:13px;line-height:1.3;color:#675d50}
+.flip .win{position:absolute;left:var(--px);top:var(--top);overflow:hidden;overflow:clip}
+.flip .veil{visibility:hidden}
+.flip .body p,.flip .body li{margin:0 0 .8em;padding:0;max-width:none;font-size:16px;line-height:1.52;letter-spacing:0;color:#2b251e;text-wrap:wrap;hyphens:manual;overflow-wrap:break-word}
+.flip .body h3,.flip .body h4,.flip .body h5{margin:0;font-weight:700;letter-spacing:-.01em;line-height:1.25;color:#1d1812;text-wrap:balance}
+.flip .body h3{font-size:22px;padding:20px 0 10px}
+.flip .body h4{font-size:17.5px;padding:10px 0 7px}
+.flip .body h5{font-size:16px;font-style:italic;padding:8px 0 6px}
+.flip .body ol,.flip .body ul{margin:0 0 .8em;padding-left:1.5em}
+.flip .body li{margin-bottom:.45em}
+.flip .body .ref{font-size:14px;line-height:1.42;margin-bottom:.6em}
+.flip .body .first:first-letter{float:left;font-size:3.3em;line-height:.8;padding:.07em .08em 0 0;color:#1345bb}
+.flip.one .body p,.flip.one .body li{line-height:1.5}
+@media(max-width:520px){.flip .body p,.flip .body li{font-size:15.5px}.flip .body h3{font-size:20px;padding:16px 0 8px}.flip .body h4{font-size:16.5px}}
+.flip .half .pg.plate,.flip .f .pg.plate{background:linear-gradient(270deg,#0006,#0000 9%),var(--paper);color:var(--ink)}
+.flip .by{position:absolute;left:9%;bottom:6%;font:15px Arial,sans-serif;letter-spacing:-.03em}
+.flip .pg.list{padding:46px var(--px) 24px;box-sizing:border-box;overflow:auto;touch-action:pan-y pinch-zoom}
+.flip.free .stage,.flip.free .pg.list{touch-action:auto}
+.flip .name{font-size:clamp(22px,calc(var(--W)*.056),31px);line-height:1.15;letter-spacing:-.018em;color:#1d1812;padding-bottom:16px;border-bottom:1px solid #211d1830}
+.flip .cap{margin:16px 0 8px;font-size:13px;font-style:italic;color:#675d50}
+.flip .index{list-style:none;margin:0;padding:0}
+.flip .index a,.night .flip .index a{display:flex;align-items:baseline;gap:8px;padding:5px 0;font-size:15.5px;line-height:1.3;color:#2b251e;text-decoration:none}
+.flip .index a:before{content:"";order:1;flex:1;min-width:14px;border-bottom:2px dotted #211d1850;transform:translateY(-3px)}
+.flip .index small{order:2;font-size:14px;color:#675d50}
+.flip .index a:hover,.night .flip .index a:hover{color:#1345bb;text-decoration:none}
+.flip.one .index a{font-size:14.5px;padding:4px 0}.flip.one .pg.list{padding-top:26px}
+/* the cover: the same art as at the top of the page */
+.flip .jacket.book{position:absolute;inset:0;top:0;left:0;width:var(--W);height:var(--H);aspect-ratio:auto;transform:none;transition:none;opacity:1;box-shadow:none;border-radius:0 6px 6px 0;view-transition-name:none;cursor:pointer}
+.flip .leaf.hard .f{border-radius:0 6px 6px 0}.flip .leaf.hard .f.k{border-radius:6px 0 0 6px}
+/* PDF pages in Read Online */
+.flip .half .pg.sheet,.flip .f .pg.sheet{-webkit-print-color-adjust:exact;print-color-adjust:exact;background-color:#fff;background-size:100% 100%;background-repeat:no-repeat}
+.flip .pg.sheet:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#4a351826,#0000 7%)}
+.flip .half.l .pg.sheet:after,.flip .f.k .pg.sheet:after{background:linear-gradient(270deg,#4a351826,#0000 7%)}
+.flip .pg.sheet.night-dim:before{content:"";position:absolute;inset:0;background:#4a330f2b}
+/* around it, on a paper page */
+.reader[hidden]{display:none}
+#full-text.asbook{display:block}
+#full-text.asbook .side{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;position:static;max-height:none;overflow:visible;margin-bottom:14px}
+#full-text.asbook .toc{display:none}
+#full-text .tools{display:flex;gap:10px;margin-top:20px}
+#full-text.asbook .tools{margin-top:0}
+.tools button,#desk .shut{padding:10px 16px;border:1px solid #c6c9cc;border-radius:999px;font-size:15px;line-height:1.2;transition:background .2s,color .2s}
+.tools button:hover{background:#161719;color:#fff}
+.tools button[hidden]{display:none}
+.rail{display:flex;align-items:center;justify-content:center;gap:18px;font-size:15px;color:#585e68}
+.rail .where{min-width:168px;text-align:center;font-variant-numeric:tabular-nums}
+.rail .turn{width:46px;height:46px;border:1px solid #c6c9cc;border-radius:50%;font-size:25px;line-height:1;color:#161719;transition:background .2s,color .2s}
+.rail .turn:hover:not(:disabled){background:#161719;color:#fff}
+.rail .turn:disabled{opacity:.35;cursor:default}
+#desk{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0e1014;color:#eceae4;overflow:hidden}
+#desk[open]{display:flex;align-items:center;justify-content:center}
+#desk .reader{width:100%}
+#desk .rail{color:#a4a7ae}#desk .rail .turn{color:#eceae4;border-color:#4a4e57}
+#desk .shut{position:absolute;bottom:20px;right:24px;z-index:3;background:#fdfcf9;color:#161719;border-color:#fdfcf9}
+#desk .shut:hover{background:#1547ce;color:#fff}
+.night .flip{--sheet:#ebe1cc}
+.night .flip .body p,.night .flip .body li{color:#2b251e}
+.night .tools button,.night .rail .turn{border-color:#4a4e57;color:#eceae4}
+.night .rail{color:#a4a7ae}
+.night .tools button:hover,.night .rail .turn:hover:not(:disabled){background:#eceae4;color:#161719}
+@media(max-width:760px){.flip{padding:6px 0 18px}.rail{gap:12px}#desk .shut{bottom:auto;top:12px;right:14px}#desk .reader{padding-top:52px}}
+#desk .rail .turn:hover:not(:disabled){background:#eceae4;color:#161719}
+@media(max-height:560px){#desk{overflow:hidden auto}#desk[open]{align-items:flex-start}#desk .reader{margin:auto 0}#desk .shut{position:fixed}}
+@media print{.reader,.tools,#desk{display:none!important}#full-text .fulltext[hidden]{display:block!important;content-visibility:visible!important}}

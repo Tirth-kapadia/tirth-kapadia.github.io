@@ -347,3 +347,25 @@ html.night{background:#121317;color-scheme:dark}
  #open.flat:not(.blank) .plate{view-transition-name:none}
  #open.flat:not(.blank) .band{view-transition-name:cover}
 }
+
+/* ===== The whole paper as text, below the buttons ===== */
+#full-text{margin-top:44px}
+.toc{list-style:none;margin:26px 0 0;padding:0;font-size:15px;line-height:1.35}
+.toc li{margin:0 0 9px}
+article .toc a{color:#585e68}
+article .toc a:hover{color:var(--blue)}
+.fulltext{min-width:0;overflow-wrap:break-word}
+.fulltext h3,.fulltext h4,.fulltext h5{margin:0;letter-spacing:-.03em;line-height:1.2;text-wrap:balance;scroll-margin-top:22px}
+.fulltext h3{font-size:clamp(23px,2.1vw,29px);font-weight:600;padding:42px 0 14px}
+.fulltext h3:first-child{padding-top:0}
+.fulltext h4{font-size:clamp(18px,1.55vw,21px);font-weight:600;padding:20px 0 9px}
+.fulltext h3+h4{padding-top:0}
+.fulltext h5{font-size:17px;font-weight:600;padding:12px 0 8px}
+.fulltext ol,.fulltext ul{margin:0 0 1.1em;padding-left:1.5em}
+.fulltext li{margin:0 0 .6em;padding-left:.2em;line-height:1.56;font-size:clamp(17px,1.4vw,20px);letter-spacing:-.017em;color:#35383d}
+.fulltext .ref{font-size:16px;line-height:1.45;margin-bottom:.7em}
+@media(min-width:761px){.side{align-self:start;position:sticky;top:26px;max-height:calc(100vh - 52px);overflow:auto;scrollbar-width:thin}}
+@media(max-width:760px){.toc{display:none}#full-text{margin-top:28px}}
+.night .fulltext li{color:#c3c4c8}
+.night article .toc a{color:#a4a7ae}.night article .toc a:hover{color:#b7ccff}
+@media print{.toc{display:none}}
